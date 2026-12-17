@@ -1,0 +1,481 @@
+[
+ {
+  "id": "GA1",
+  "project": "google-auth-library-python",
+  "commit": "https://github.com/googleapis/google-auth-library-python/commit/d1b887c",
+  "title": "impersonated IDTokenCredentials: `exp` converted with local-time fromtimestamp, compared with utcnow",
+  "bug_class": "wrong clock",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:6] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew"
+  ],
+  "errors_at_stale_use": [
+   "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:5] 't' may have no timestamp (Unknown); use check",
+   "[main:6] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew",
+   "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "GA2",
+  "project": "google-auth-library-python",
+  "commit": "https://github.com/googleapis/google-auth-library-python/commit/56a6159",
+  "title": "compute_engine IDTokenCredentials: same local-time/UTC mix-up",
+  "bug_class": "wrong clock",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:6] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew"
+  ],
+  "errors_at_stale_use": [
+   "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:5] 't' may have no timestamp (Unknown); use check",
+   "[main:6] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew",
+   "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "GA3",
+  "project": "google-auth-library-python",
+  "commit": "https://github.com/googleapis/google-auth-library-python/commit/dfad661",
+  "title": "downscoped credentials: response without `expires_in` -> timedelta(None) crash",
+  "bug_class": "unknown age",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:1] 'tok' may have no timestamp (Unknown); use check"
+  ],
+  "errors_at_stale_use": [
+   "[main:2] sink api_request needs data at most 3.6e+06 ms old, but 'tok' (from sts@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:1] 'tok' may have no timestamp (Unknown); use check",
+   "[main:2] sink api_request needs data at most 3.6e+06 ms old, but 'tok' (from sts@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "BC1",
+  "project": "botocore",
+  "commit": "https://github.com/boto/botocore/commit/49aa86af",
+  "title": "SigV4Auth stored self.timestamp at construction; endpoints held > 5 min sent expired signatures",
+  "bug_class": "stored proof",
+  "verdict": "caught at stale use",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [
+   "[add_auth:1] sink aws_request needs data at most 300000 ms old, but 'ts' (from cell signer_ts) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[add_auth:1] sink aws_request needs data at most 300000 ms old, but 'ts' (from cell signer_ts) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at stale use",
+   "no_pc": "caught at stale use",
+   "min_derive": "caught at stale use"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "CC1",
+  "project": "cachecontrol",
+  "commit": "https://github.com/psf/cachecontrol/commit/6b223e4",
+  "title": "RedisCache.set called SETEX with a non-positive TTL for responses already expired on arrival",
+  "bug_class": "unchecked use",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:1] sink redis_setex needs data at most 60000 ms old, but 'resp' (from origin@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:1] sink redis_setex needs data at most 60000 ms old, but 'resp' (from origin@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:1] sink redis_setex needs data at most 60000 ms old, but 'resp' (from origin@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "RC1",
+  "project": "requests-cache",
+  "commit": "https://github.com/requests-cache/requests-cache/commit/b1d1740",
+  "title": "expires_unix rebuilt as time() + round(expires - utcnow()): two clocks and rounding",
+  "bug_class": "wrong clock",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:3] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew"
+  ],
+  "errors_at_stale_use": [
+   "[main:5] sink redis_ttl needs data at most 60000 ms old, but 'r' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2] 'r' may have no timestamp (Unknown); use check",
+   "[main:3] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew",
+   "[main:5] sink redis_ttl needs data at most 60000 ms old, but 'r' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "RC2",
+  "project": "requests-cache",
+  "commit": "https://github.com/requests-cache/requests-cache/commit/7ed709a",
+  "title": "`Expires: 0` parsed as no expiration; response served from cache indefinitely",
+  "bug_class": "unknown age",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:4] sink serve needs data at most 0 ms old, but 'c' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:4] sink serve needs data at most 0 ms old, but 'c' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:4] sink serve needs data at most 0 ms old, but 'c' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 297,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "AIO1",
+  "project": "aiohttp",
+  "commit": "https://github.com/aio-libs/aiohttp/commit/d65f5cb",
+  "title": "CookieJar stored Expires as epoch seconds but expired cookies against loop.time()",
+  "bug_class": "wrong clock",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:6] subtracting instants from different clocks (unknown and mono); use check, which applies the declared skew"
+  ],
+  "errors_at_stale_use": [
+   "[main:9.then.0] sink send_cookie needs data at most 8.64e+07 ms old, but 'c' (from cell jar) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:5] 'c' may have no timestamp (Unknown); use check",
+   "[main:6] subtracting instants from different clocks (unknown and mono); use check, which applies the declared skew",
+   "[main:9.then.0] sink send_cookie needs data at most 8.64e+07 ms old, but 'c' (from cell jar) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "SWR1",
+  "project": "swr",
+  "commit": "https://github.com/vercel/swr/commit/a33fba7",
+  "title": "with suspense and cacheData, remounts never revalidated: stale data shown indefinitely",
+  "bug_class": "missing refresh (liveness)",
+  "verdict": "missed",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [],
+  "all_errors_before": [],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "missed",
+   "no_pc": "missed",
+   "min_derive": "missed"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "TQ1",
+  "project": "TanStack Query",
+  "commit": "https://github.com/TanStack/query/commit/8a28904",
+  "title": "QueryCache.remove() destroyed and announced removal of a query already replaced under its hash",
+  "bug_class": "superseded",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:4] sink remove_and_notify needs data at most 3.6e+06 ms old, but 'old' (from cell held_query) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:4] sink remove_and_notify needs data at most 3.6e+06 ms old, but 'old' (from cell held_query) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:4] sink remove_and_notify needs data at most 3.6e+06 ms old, but 'old' (from cell held_query) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "TQ2",
+  "project": "TanStack Query",
+  "commit": "https://github.com/TanStack/query/commit/34f7cee",
+  "title": "select error computed from the previous query's data leaked into the new query's result",
+  "bug_class": "derived value outlives input",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:6] sink observer_result needs data at most 3.6e+06 ms old, but 'e' (from cell select_error) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:6] sink observer_result needs data at most 3.6e+06 ms old, but 'e' (from cell select_error) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:6] sink observer_result needs data at most 3.6e+06 ms old, but 'e' (from cell select_error) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "PX1",
+  "project": "PX4-Autopilot",
+  "commit": "https://github.com/PX4/PX4-Autopilot/commit/4f69ba40",
+  "title": "vtol_att_control: stale-airspeed timeout sat inside `if (updated())`, so it never fired when data stopped",
+  "bug_class": "stored proof",
+  "verdict": "caught at stale use",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [
+   "[main:0.4] sink vtol_control needs data at most 1000 ms old, but 'as' (from cell calibrated_airspeed) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:0.4] sink vtol_control needs data at most 1000 ms old, but 'as' (from cell calibrated_airspeed) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at stale use",
+   "no_pc": "caught at stale use",
+   "min_derive": "caught at stale use"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 113,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "AP1",
+  "project": "ArduPilot",
+  "commit": "https://github.com/ArduPilot/ardupilot/commit/b534a42ed",
+  "title": "terrain data from DAT files made before the database fix was used without a version check",
+  "bug_class": "superseded",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:1] sink terrain_following needs data at most 3.1536e+11 ms old, but 'blk' (from terrain_dat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:1] sink terrain_following needs data at most 3.1536e+11 ms old, but 'blk' (from terrain_dat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:1] sink terrain_following needs data at most 3.1536e+11 ms old, but 'blk' (from terrain_dat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "AP2",
+  "project": "ArduPilot",
+  "commit": "https://github.com/ArduPilot/ardupilot/commit/3b2820e9b",
+  "title": "Copter used RC inputs until the radio failsafe flag was raised, including bind-time values",
+  "bug_class": "unchecked use",
+  "verdict": "caught at stale use",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [
+   "[main:0.3.else.0] sink pilot_lean_angles (decision taken under a branch) needs data at most 500 ms old, but 'branch condition' (from cell failsafe_radio) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:0.3.else.0] sink pilot_lean_angles needs data at most 500 ms old, but 'rc' (from rc_input@0.1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:0.3.else.0] sink pilot_lean_angles (decision taken under a branch) needs data at most 500 ms old, but 'branch condition' (from cell failsafe_radio) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:0.3.else.0] sink pilot_lean_angles needs data at most 500 ms old, but 'rc' (from rc_input@0.1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at stale use",
+   "no_pc": "caught at stale use",
+   "min_derive": "caught at stale use"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 243,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "AP3",
+  "project": "ArduPilot",
+  "commit": "https://github.com/ArduPilot/ardupilot/commit/935fad54a",
+  "title": "ESC telemetry: time-wrap and `last_update_us > 0` tests let a silent ESC's old RPM be used",
+  "bug_class": "manual age test",
+  "verdict": "caught at stale use",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [
+   "[main:2.7.then.0] sink motor_frequencies needs data at most 1000 ms old, but 'rd' (from cell rpm_data) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.3] 'rd' may have no timestamp (Unknown); use check",
+   "[main:2.4] subtracting instants from different clocks (mono and unknown); use check, which applies the declared skew",
+   "[main:2.7.then.0] sink motor_frequencies needs data at most 1000 ms old, but 'rd' (from cell rpm_data) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at stale use",
+   "no_pc": "caught at stale use",
+   "min_derive": "caught at stale use"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "HA1",
+  "project": "Home Assistant (here_travel_time)",
+  "commit": "https://github.com/home-assistant/core/commit/872d804eb",
+  "title": "restored readings from before a restart stayed published as current when updates failed",
+  "bug_class": "stored proof",
+  "verdict": "caught at stale use",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [
+   "[main:3] sink entity_state needs data at most 600000 ms old, but 'v' (from cell restored, here_api@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:3] sink entity_state needs data at most 600000 ms old, but 'v' (from cell restored, here_api@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at stale use",
+   "no_pc": "caught at stale use",
+   "min_derive": "caught at stale use"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 69,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "HA2",
+  "project": "Home Assistant (home_connect)",
+  "commit": "https://github.com/home-assistant/core/commit/d11c5f7d2",
+  "title": "program progress and finish time from the previous run survived the data merge",
+  "bug_class": "superseded",
+  "verdict": "caught at stale use",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [
+   "[main:5] sink entity_state needs data at most 3.6e+06 ms old, but 'prog' (from cell events) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:5] sink entity_state needs data at most 3.6e+06 ms old, but 'prog' (from cell events) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught at stale use",
+   "no_pc": "caught at stale use",
+   "min_derive": "caught at stale use"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ },
+ {
+  "id": "HA3",
+  "project": "Home Assistant (smarttub)",
+  "commit": "https://github.com/home-assistant/core/commit/3cb08289a",
+  "title": "error sensor reported past errors whose `active` flag the server had left set",
+  "bug_class": "stale at the source",
+  "verdict": "caught, other reason",
+  "errors_at_faulty_line": [],
+  "errors_at_stale_use": [
+   "[main:2] sink entity_state needs data at most 600000 ms old, but 'first' (from errors_endpoint@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2] sink entity_state needs data at most 600000 ms old, but 'first' (from errors_endpoint@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after_accepted": true,
+  "after_errors": [],
+  "ablation": {
+   "no_time": "caught, other reason",
+   "no_pc": "caught, other reason",
+   "min_derive": "caught, other reason"
+  },
+  "simulated_runs": 300,
+  "before_runs_with_violation": 0,
+  "after_runs_with_violation": 0
+ }
+]

@@ -1,0 +1,146 @@
+[
+ {
+  "id": "GA1",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "clock rule (manual arithmetic on timestamps whose clock cannot be shown to match)",
+  "reasoning": "The checker cannot see that fromtimestamp() used local time; it refuses the subtraction because the stored expiry's clock is unknown after storage. The fixed manual code would be refused too. With check, the library compares on the token's own declared clock, so this mix-up cannot be written.",
+  "residual_risk_in_discipline": "Low inside the discipline; a wrong skew declaration would still be possible.",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "GA2",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "clock rule (as GA1)",
+  "reasoning": "Same pattern as GA1 in a second credentials class.",
+  "residual_risk_in_discipline": "As GA1.",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "GA3",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "Unknown timestamp rule",
+  "reasoning": "The source is declared as sometimes lacking an expiry, so reading its timestamp directly is refused and check must handle Unknown; the project's fallback (source credentials' expiry) is the Unknown arm.",
+  "residual_risk_in_discipline": "A developer can still handle Unknown as 'fresh', but must write that choice explicitly.",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "BC1",
+  "verdict": "caught at stale use",
+  "rule_responsible": "storage drops proofs; every use needs a check",
+  "reasoning": "The timestamp kept in the signer is loaded and sent without a check. The fix (take a new timestamp per request) needs a trivial check on a just-read clock, which is noise.",
+  "residual_risk_in_discipline": "Low. Usability cost: reading the local clock should not need a check (proposal P1).",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "CC1",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "every use needs a check",
+  "reasoning": "The fix's own comment ('Already stale on arrival') is the Expired arm. The setex sink models the requirement that the TTL be positive.",
+  "residual_risk_in_discipline": "Low, if storing into a TTL cache is declared as a sink with a freshness need.",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "RC1",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "clock rule (as GA1)",
+  "reasoning": "Re-deriving an absolute expiry from time() and utcnow() is manual wall-clock arithmetic and is refused; the fix passes the stored absolute expiry through.",
+  "residual_risk_in_discipline": "Low.",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "RC2",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "every use needs a check; storage drops proofs",
+  "reasoning": "`Expires: 0` parsed to 'no expiration' is equivalent to skipping the check on serve; the checker reports the serve. It does not point at the parsing code.",
+  "residual_risk_in_discipline": "Medium: the parser could still turn an unparseable header into a far-future timestamp, which the checker would trust. Header parsing needs its own validation.",
+  "simulator_reproduced_bug": true
+ },
+ {
+  "id": "AIO1",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "clock rule",
+  "reasoning": "The jar compared epoch-second expiries with loop.time(). The checker refuses the subtraction (stored value's clock unknown; now is monotonic).",
+  "residual_risk_in_discipline": "Low inside the discipline.",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "SWR1",
+  "verdict": "missed",
+  "rule_responsible": "none",
+  "reasoning": "The bug is a missing refresh: stale-while-revalidate shows old data on purpose and must start a revalidation. The checker bounds the age of data at a use; it has no rule that a refresh eventually happens.",
+  "residual_risk_in_discipline": "High: liveness is outside the design. Proposal P3 (refresh obligations).",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "TQ1",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "every use needs a check (Superseded arm)",
+  "reasoning": "The held query object was replaced under its hash. Modelled as a versioned source; the identity test in the fix is the Superseded arm. A one-hour time bound is a stand-in to force the check.",
+  "residual_risk_in_discipline": "Medium: versions are modelled with a time-bound stand-in (proposal P2).",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "TQ2",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "storage drops proofs; Superseded",
+  "reasoning": "A select error derived from old data was kept after the input changed. Derived values carry their inputs' observations, so the stored error is as stale as the data it came from.",
+  "residual_risk_in_discipline": "Medium (as TQ1).",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "PX1",
+  "verdict": "caught at stale use",
+  "rule_responsible": "storage drops proofs; every use needs a check",
+  "reasoning": "The timeout test sat inside `if (updated())`; when data stopped, the member variable kept the last airspeed. The checker flags the use of the member each cycle; the fix's 1 s timeout is the check.",
+  "residual_risk_in_discipline": "Low.",
+  "simulator_reproduced_bug": true
+ },
+ {
+  "id": "AP1",
+  "verdict": "caught at faulty line",
+  "rule_responsible": "every use needs a check (Superseded arm)",
+  "reasoning": "Old DAT files are superseded data. Modelled with a versioned source and a ten-year time bound stand-in.",
+  "residual_risk_in_discipline": "Medium (as TQ1).",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "AP2",
+  "verdict": "caught at stale use",
+  "rule_responsible": "every use needs a check; decisions under a branch",
+  "reasoning": "Using RC input until a separately-set failsafe flag rises lets stale and bind-time values through. Both the input and the flag it was gated on are reported. The 500 ms requirement is an assumed value, not taken from the code.",
+  "residual_risk_in_discipline": "Low.",
+  "simulator_reproduced_bug": true
+ },
+ {
+  "id": "AP3",
+  "verdict": "caught at stale use",
+  "rule_responsible": "every use needs a check",
+  "reasoning": "The uint32 wrap itself is not modelled (the model's monotonic clock does not wrap). The use of a stored RPM after a manual age test is flagged; the checker gives no credit for the manual test.",
+  "residual_risk_in_discipline": "Medium: if the library's own age computation mishandled wrap, the checker would trust it. Wrap must be handled once, in the library.",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "HA1",
+  "verdict": "caught at stale use",
+  "rule_responsible": "storage drops proofs",
+  "reasoning": "A restored reading from before a restart is published as current when the update fails. Both paths are flagged.",
+  "residual_risk_in_discipline": "Low.",
+  "simulator_reproduced_bug": true
+ },
+ {
+  "id": "HA2",
+  "verdict": "caught at stale use",
+  "rule_responsible": "storage drops proofs; Superseded",
+  "reasoning": "Progress keys from the previous run survived a dict merge. Modelled as a versioned source.",
+  "residual_risk_in_discipline": "Medium (as TQ1).",
+  "simulator_reproduced_bug": false
+ },
+ {
+  "id": "HA3",
+  "verdict": "caught, other reason",
+  "rule_responsible": "other reason",
+  "reasoning": "The server kept an old error's `active` flag set; the data was fetched just before use and was semantically stale. The checker's complaint (never checked) is not the bug; after adding a check on fetch time the bug remains.",
+  "residual_risk_in_discipline": "High: freshness of a record's content is not the age of its fetch.",
+  "simulator_reproduced_bug": false
+ }
+]

@@ -1,0 +1,30 @@
+{
+  "upload_type": "software",
+  "title": "Reasoned Freshness: values that carry their age and origin",
+  "version": "0.1.0",
+  "description": "<p>Reasoned Freshness is a research prototype in which values from outside a program (sensor readings, cached responses, tokens, replica rows) carry their observations: when the fact was true at its source, on which clock that time was recorded, where it came from and its version. A checker refuses any program that could hand such a value to an action that needs fresh data without first proving, with a check, that the value is young enough, and without handling every way the check can fail (Expired, Unknown, Future, Superseded). Unlike a null check, a freshness proof decays: after a slow call, an await or a loop iteration it may no longer hold, and the checker tracks this.</p><p>Release 0.1.0 contains a model-language checker, a simulator, a small run-time library for Python, and their test results: 24 example programs; 50,000 random programs with 0 stale uses in 351,220 runs of accepted programs; four planted checker bugs, all found. It also contains a study of 18 real, already-fixed stale-data bugs from 10 open-source projects, scored by a method written down with the checker frozen before scoring: 16 caught, 1 refused for an unrelated reason, 1 missed, and all 18 fixes accepted.</p><p>Limitations, stated in the concept note: the checker runs on a model language, not on real Python or TypeScript code; there is no soundness proof yet, only testing; the catches come from requiring a check on every use of outside data, and none of the 18 bugs needed the decaying-proof rule; and the same person built the checker and scored the cases.</p><p>Developed with the assistance of Claude (Anthropic), directed and reviewed by the author.</p>",
+  "creators": [
+    {
+      "name": "Sampathkumar, Keerthikumar",
+      "affiliation": "Independent Researcher, Chengalpattu, India",
+      "orcid": "0009-0005-5615-015X"
+    }
+  ],
+  "license": "Apache-2.0",
+  "access_right": "open",
+  "keywords": ["stale data", "data freshness", "type systems", "static analysis", "time-of-check to time-of-use", "caching", "software reliability"],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25045018",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25232783",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "software"
+    }
+  ]
+}

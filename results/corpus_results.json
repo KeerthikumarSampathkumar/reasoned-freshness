@@ -1,0 +1,271 @@
+[
+ {
+  "id": "F01",
+  "description": "sensor value used without a check",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 95,
+  "errors": [
+   "[main:1] sink motor needs data at most 100 ms old, but 'a' (from imu@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F02",
+  "description": "check, then use at once",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F03",
+  "description": "check, then an unbounded await, then use (time-of-check/time-of-use)",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 124,
+  "errors": [
+   "[main:1.fresh.1] sink motor needs data at most 100 ms old, but 'a' (from imu@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F04",
+  "description": "check <= 50 ms, sleep 30 ms, sink needs <= 100 ms: still covered",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F05",
+  "description": "check <= 50 ms, sleep 60 ms: proof no longer covers the 100 ms sink",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 5,
+  "errors": [
+   "[main:1.fresh.1] sink motor needs data at most 100 ms old, but 'a' (from imu@0) is not proven fresh: it may be 110 ms old here"
+  ]
+ },
+ {
+  "id": "F06",
+  "description": "source can lack timestamps but Unknown is not handled",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 67,
+  "errors": [
+   "[main:1] check on 'a' does not handle Unknown (from legacy_feed@0)"
+  ]
+ },
+ {
+  "id": "F07",
+  "description": "Unknown and Expired degrade to a display that shows the age",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F08",
+  "description": "a derived value is as old as its oldest input",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 2,
+  "errors": [
+   "[main:2.fresh.1] sink trade needs data at most 1000 ms old, but 'x' (from imu@0, price_api@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F09",
+  "description": "a constant sent under a branch on unchecked data (stale decision)",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 66,
+  "errors": [
+   "[main:2.then.0] sink motor (decision taken under a branch) needs data at most 100 ms old, but 'branch condition' (from price_api@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F10",
+  "description": "checked, cached, later loaded and used: the proof does not survive storage",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 124,
+  "errors": [
+   "[main:4] sink motor needs data at most 100 ms old, but 'b' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F11",
+  "description": "loaded from cache, then checked, then used",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F12",
+  "description": "re-stamping a value with the current time",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 27,
+  "errors": [
+   "[main:1] re-stamping 'p' with the current time hides how old it is (from price_api@0); keep its observation time"
+  ]
+ },
+ {
+  "id": "F13",
+  "description": "manual wall-clock age test instead of check",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 17,
+  "errors": [
+   "[main:3] subtracting instants from different clocks (wall and wall@exchange); use check, which applies the declared skew",
+   "[main:6.then.0] sink trade needs data at most 1000 ms old, but 'p' (from price_api@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F14",
+  "description": "checked once before a loop, used on every iteration",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": [
+   "[main:1.fresh.0.1] sink motor needs data at most 100 ms old, but 'a' (from imu@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F15",
+  "description": "read and checked inside the loop",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F16",
+  "description": "freshness contract on a parameter, kept by caller and callee",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F17",
+  "description": "callee spends longer than the parameter contract allows",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": [
+   "[steer:1] sink motor needs data at most 100 ms old, but 'x' (from param x) is not proven fresh: it may be 110 ms old here"
+  ]
+ },
+ {
+  "id": "F18",
+  "description": "unchecked legacy call between check and use",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 101,
+  "errors": [
+   "[main:1.fresh.1] sink motor needs data at most 100 ms old, but 'a' (from imu@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ]
+ },
+ {
+  "id": "F19",
+  "description": "versioned replica: Superseded not handled",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": [
+   "[main:1] check on 'r' does not handle Superseded (from replica@0)"
+  ]
+ },
+ {
+  "id": "F20",
+  "description": "versioned replica: all reasons handled",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F21",
+  "description": "repeat 3 x 20 ms after a 30 ms check: 30+60+sink time <= 100",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F22",
+  "description": "repeat 4 x 20 ms after a 30 ms check exceeds 100 ms",
+  "expected": "reject",
+  "verdict": "reject",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 29,
+  "errors": [
+   "[main:1.fresh.0.3.1] sink motor needs data at most 100 ms old, but 'a' (from imu@0) is not proven fresh: it may be 116 ms old here"
+  ]
+ },
+ {
+  "id": "F23",
+  "description": "decision under a checked branch condition",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "F24",
+  "description": "monotonic elapsed time is allowed (and needs no check)",
+  "expected": "accept",
+  "verdict": "accept",
+  "match": true,
+  "runs": 300,
+  "runs_with_violation": 0,
+  "errors": []
+ }
+]

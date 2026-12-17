@@ -1,0 +1,18 @@
+{
+ "sound": {
+  "programs": 20000,
+  "accepted": 7074,
+  "rejected": 12926,
+  "runs_of_accepted": 141480,
+  "violating_runs_of_accepted": 0,
+  "accepted_programs_with_violation": 0,
+  "runs_of_accepted_reaching_a_fresh_sink": 27950,
+  "fresh_sink_uses_in_accepted_runs": 40643,
+  "runs_of_rejected": 38778,
+  "violating_runs_of_rejected": 6426,
+  "seconds": 9.1,
+  "examples": [],
+  "contract_breach_runs": 141480,
+  "contract_breach_violations": 23
+ }
+}

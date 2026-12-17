@@ -1,0 +1,108 @@
+# Reasoned Freshness
+
+<!-- After the Zenodo release, add the DOI badge here:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.NNNNNNN.svg)](https://doi.org/10.5281/zenodo.NNNNNNN) -->
+
+**Values that carry how old they are and where they came from, and a checker that makes code
+handle stale data.**
+
+Programs use readings, cached responses, tokens and replica rows as if they were current.
+Reasoned Freshness gives every outside value its observations (time, clock, origin, version).
+A checker refuses any program that could hand a value to an action that needs fresh data
+without first proving, with `check`, that it is young enough, and handling every way the check
+can fail:
+
+```
+check reading <= 50 ms {
+  fresh      -> steer(reading)          # proof covers 50 ms of age
+  Expired    -> hold_position()
+  Unknown    -> hold_position()         # source sometimes sends no timestamp
+}
+```
+
+Unlike a null check, a freshness proof decays: after a slow call, an `await` or another loop
+iteration it may no longer hold, and the checker knows that.
+
+> **Status: research prototype.** A model-language checker with a simulator, its test results,
+> a real-bug study, and a small run-time library for Python. Part of a family with
+> [Reasoned Absence](https://doi.org/10.5281/zenodo.25045018) and [Keyed Values](https://doi.org/10.5281/zenodo.25232783).
+
+## Read first
+
+- [Concept note](docs/CONCEPT_NOTE.md): prior work, design, results, limitations
+- [Results](RESULTS.md): all figures
+- [Real-bug study](evaluation/real-bugs/RESULTS.md): 18 fixed bugs from 10 projects
+
+## Results at a glance
+
+| Test | Result |
+| --- | --- |
+| 24 example programs × 300 simulated runs | All verdicts as expected; 0 violations in accepted programs |
+| 50,000 random programs | 0 stale uses in 351,220 runs of accepted programs |
+| Four planted checker bugs | All four found by the randomised test |
+| 18 real stale-data bugs (google-auth, botocore, cachecontrol, requests-cache, aiohttp, SWR, TanStack Query, PX4, ArduPilot, Home Assistant) | 16 caught, 1 for an unrelated reason, 1 missed; all 18 fixes accepted. Existing type checkers: 0 |
+
+What the real-bug numbers do and do not show is spelled out in the
+[study](evaluation/real-bugs/RESULTS.md#headline): the catches come from the discipline
+(every use of outside data needs a `check`), and none of them depended on the time rule.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `rf/ir.py` | Model language: sources, sinks, cells, statements, staleness reasons |
+| `rf/checker.py` | The checker: forward dataflow over age bounds |
+| `rf/runtime.py` | Simulator with a seeded environment and a test oracle |
+| `rf/lib.py` | Run-time library for ordinary Python (written after the real-bug study) |
+| `examples/corpus.py` | 24 example programs |
+| `tests/` | Corpus run, randomised soundness test, library tests |
+| `results/` | JSON output of the last runs |
+| `evaluation/real-bugs/` | Method, cases, scoring script, results, per-case review |
+| `docs/CONCEPT_NOTE.md` | Concept note |
+
+## Running the tests
+
+Python 3.10 or later, no other packages.
+
+```
+python3 tests/run_corpus.py
+python3 tests/fuzz_soundness.py 50000
+python3 tests/fuzz_soundness.py 50000 --weakened
+python3 tests/fuzz_soundness.py 20000 --contract-breach
+python3 tests/test_lib.py
+python3 evaluation/real-bugs/evaluate.py
+```
+
+`--weakened` plants four bugs in the checker or library to confirm the randomised test can
+find violations. `--contract-breach` breaks the declared clock skew on purpose.
+
+## Feedback wanted
+
+1. Prior work that overlaps and is not cited.
+2. Real stale-data bugs, especially a correct check followed by a slow step.
+3. Problems with the soundness argument.
+
+## Related projects
+
+Three projects by the same author apply one method (a value carries the context it would
+otherwise hide, and a checker makes code handle it) to three questions:
+
+| Project | Question | Link |
+| --- | --- | --- |
+| Reasoned Absence | *Why* is this value missing? | https://github.com/KeerthikumarSampathkumar/reasoned-absence ([DOI](https://doi.org/10.5281/zenodo.25045018)) |
+| Keyed Values | *What* does this cached value depend on? | https://github.com/KeerthikumarSampathkumar/keyed-values ([DOI](https://doi.org/10.5281/zenodo.25232783)) |
+| Reasoned Freshness | *How old* is this value? | this repository |
+
+## Citing
+
+Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
+(Version 0.1.0). See [CITATION.cff](CITATION.cff).
+
+## License
+
+Code: [Apache License 2.0](LICENSE). Documentation: CC BY 4.0.
+
+Author: Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
+([ORCID 0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)).
+Developed with the assistance of Claude (Anthropic), directed and reviewed by the author; see
+the concept note's acknowledgements.

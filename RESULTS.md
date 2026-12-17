@@ -1,0 +1,53 @@
+# Results
+
+All figures from the last run (14 December 2026). Raw output in `results/`; real-bug study in [evaluation/real-bugs/RESULTS.md](evaluation/real-bugs/RESULTS.md).
+
+## Example programs (`tests/run_corpus.py`)
+
+| Id | Description | Expected | Verdict | Runs with violation (of 300) |
+| --- | --- | --- | --- | --- |
+| F01 | sensor value used without a check | reject | reject | 95 |
+| F02 | check, then use at once | accept | accept | 0 |
+| F03 | check, then an unbounded await, then use (time-of-check/time-of-use) | reject | reject | 124 |
+| F04 | check <= 50 ms, sleep 30 ms, sink needs <= 100 ms: still covered | accept | accept | 0 |
+| F05 | check <= 50 ms, sleep 60 ms: proof no longer covers the 100 ms sink | reject | reject | 5 |
+| F06 | source can lack timestamps but Unknown is not handled | reject | reject | 67 |
+| F07 | Unknown and Expired degrade to a display that shows the age | accept | accept | 0 |
+| F08 | a derived value is as old as its oldest input | reject | reject | 2 |
+| F09 | a constant sent under a branch on unchecked data (stale decision) | reject | reject | 66 |
+| F10 | checked, cached, later loaded and used: the proof does not survive storage | reject | reject | 124 |
+| F11 | loaded from cache, then checked, then used | accept | accept | 0 |
+| F12 | re-stamping a value with the current time | reject | reject | 27 |
+| F13 | manual wall-clock age test instead of check | reject | reject | 17 |
+| F14 | checked once before a loop, used on every iteration | reject | reject | 0 |
+| F15 | read and checked inside the loop | accept | accept | 0 |
+| F16 | freshness contract on a parameter, kept by caller and callee | accept | accept | 0 |
+| F17 | callee spends longer than the parameter contract allows | reject | reject | 0 |
+| F18 | unchecked legacy call between check and use | reject | reject | 101 |
+| F19 | versioned replica: Superseded not handled | reject | reject | 0 |
+| F20 | versioned replica: all reasons handled | accept | accept | 0 |
+| F21 | repeat 3 x 20 ms after a 30 ms check: 30+60+sink time <= 100 | accept | accept | 0 |
+| F22 | repeat 4 x 20 ms after a 30 ms check exceeds 100 ms | reject | reject | 29 |
+| F23 | decision under a checked branch condition | accept | accept | 0 |
+| F24 | monotonic elapsed time is allowed (and needs no check) | accept | accept | 0 |
+
+24/24 verdicts as expected. Accepted programs: 0 violations. Three rejected programs showed no violation in 300 runs: F14 (the loop rarely ran long enough to exceed 100 ms with 10 ms steps), F17 (the callee breaks its own contract, but this caller passes a younger value than the contract requires) and F19 (an unhandled `Superseded` arm; the simulated replica rarely changed between read and check). These are rejections of real rule violations that the simulator's environment seldom triggers.
+
+## Randomised soundness test (`tests/fuzz_soundness.py`)
+
+| Checker | Programs | Accepted | Runs of accepted | Violating runs | Programs with a violation | Fresh-sink uses |
+| --- | --- | --- | --- | --- | --- | --- |
+| sound | 50,000 | 17,561 | 351,220 | **0** | 0 | 98,499 |
+| planted bug: no_time (proofs never expire) | 50,000 | 21,294 | 425,880 | 2,942 | 642 | 171,130 |
+| planted bug: no_pc (decisions ignored) | 50,000 | 18,140 | 362,800 | 675 | 171 | 104,812 |
+| planted bug: min_derive (youngest input wins) | 50,000 | 17,647 | 352,940 | 187 | 34 | 99,691 |
+| planted bug: no_skew (library ignores clock skew) | 50,000 | 17,561 | 351,220 | 103 | 80 | 111,292 |
+
+Rejected programs (sound checker): 15,909 of 97,317 sampled runs actually misbehave; the rest are rejected for paths or timings the few sampled runs did not hit, or are false alarms (the checker is conservative).
+
+Clock contract broken on purpose (`--contract-breach`, 20,000 programs): 23 violating runs of 141,480 runs of accepted programs. The declared skew is a real assumption; the `Future` reason catches only part of its breaches.
+
+## Run-time library (`tests/test_lib.py`)
+
+15/15 unit tests pass. The library was written after the real-bug study and was not part of it.
+

@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use or discuss this work, please cite it as below."
+title: "Reasoned Freshness: values that carry their age and origin"
+type: software
+authors:
+  - given-names: Keerthikumar
+    family-names: Sampathkumar
+    affiliation: "Independent Researcher, Chengalpattu, India"
+    orcid: "https://orcid.org/0009-0005-5615-015X"
+version: 0.1.0
+date-released: 2026-12-17
+license: Apache-2.0
+references:
+  - type: software
+    title: "Reasoned Absence: null values that carry a reason and an origin"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+    doi: 10.5281/zenodo.25045018
+  - type: software
+    title: "Keyed Values: checking that cache keys cover what cached values depend on"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+    doi: 10.5281/zenodo.25232783
+keywords:
+  - stale data
+  - data freshness
+  - type systems
+  - static analysis
+  - time-of-check to time-of-use

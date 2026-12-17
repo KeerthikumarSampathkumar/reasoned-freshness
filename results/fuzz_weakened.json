@@ -1,0 +1,218 @@
+{
+ "no_time (proofs never expire)": {
+  "programs": 50000,
+  "accepted": 21294,
+  "rejected": 28706,
+  "runs_of_accepted": 425880,
+  "violating_runs_of_accepted": 2942,
+  "accepted_programs_with_violation": 642,
+  "runs_of_accepted_reaching_a_fresh_sink": 100227,
+  "fresh_sink_uses_in_accepted_runs": 171130,
+  "runs_of_rejected": 86118,
+  "violating_runs_of_rejected": 15468,
+  "seconds": 16.0,
+  "examples": [
+   {
+    "program": 109,
+    "seed": 109017,
+    "stale_uses": [
+     [
+      "fast",
+      "c5",
+      40.9,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 142,
+    "seed": 142003,
+    "stale_uses": [
+     [
+      "fast",
+      "c4",
+      35.5,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 142,
+    "seed": 142004,
+    "stale_uses": [
+     [
+      "fast",
+      "c4",
+      30.1,
+      30
+     ]
+    ],
+    "unhandled": []
+   }
+  ]
+ },
+ "no_pc (decisions ignored)": {
+  "programs": 50000,
+  "accepted": 18140,
+  "rejected": 31860,
+  "runs_of_accepted": 362800,
+  "violating_runs_of_accepted": 675,
+  "accepted_programs_with_violation": 171,
+  "runs_of_accepted_reaching_a_fresh_sink": 73216,
+  "fresh_sink_uses_in_accepted_runs": 104812,
+  "runs_of_rejected": 95580,
+  "violating_runs_of_rejected": 15805,
+  "seconds": 15.6,
+  "examples": [
+   {
+    "program": 109,
+    "seed": 109017,
+    "stale_uses": [
+     [
+      "fast",
+      "c5",
+      40.9,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 142,
+    "seed": 142003,
+    "stale_uses": [
+     [
+      "fast",
+      "c4",
+      35.5,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 142,
+    "seed": 142004,
+    "stale_uses": [
+     [
+      "fast",
+      "c4",
+      30.1,
+      30
+     ]
+    ],
+    "unhandled": []
+   }
+  ]
+ },
+ "min_derive (youngest input wins)": {
+  "programs": 50000,
+  "accepted": 17647,
+  "rejected": 32353,
+  "runs_of_accepted": 352940,
+  "violating_runs_of_accepted": 187,
+  "accepted_programs_with_violation": 34,
+  "runs_of_accepted_reaching_a_fresh_sink": 69644,
+  "fresh_sink_uses_in_accepted_runs": 99691,
+  "runs_of_rejected": 97059,
+  "violating_runs_of_rejected": 15885,
+  "seconds": 16.0,
+  "examples": [
+   {
+    "program": 38,
+    "seed": 38000,
+    "stale_uses": [
+     [
+      "fast",
+      "d10",
+      917.3,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 38,
+    "seed": 38009,
+    "stale_uses": [
+     [
+      "fast",
+      "d10",
+      64.6,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 38,
+    "seed": 38013,
+    "stale_uses": [
+     [
+      "fast",
+      "d10",
+      49.3,
+      30
+     ]
+    ],
+    "unhandled": []
+   }
+  ]
+ },
+ "no_skew (library ignores clock skew)": {
+  "programs": 50000,
+  "accepted": 17561,
+  "rejected": 32439,
+  "runs_of_accepted": 351220,
+  "violating_runs_of_accepted": 103,
+  "accepted_programs_with_violation": 80,
+  "runs_of_accepted_reaching_a_fresh_sink": 76769,
+  "fresh_sink_uses_in_accepted_runs": 111292,
+  "runs_of_rejected": 97317,
+  "violating_runs_of_rejected": 15909,
+  "seconds": 16.6,
+  "examples": [
+   {
+    "program": 68,
+    "seed": 68008,
+    "stale_uses": [
+     [
+      "fast",
+      "c5",
+      56.7,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 68,
+    "seed": 68016,
+    "stale_uses": [
+     [
+      "fast",
+      "c5",
+      36.3,
+      30
+     ]
+    ],
+    "unhandled": []
+   },
+   {
+    "program": 485,
+    "seed": 485004,
+    "stale_uses": [
+     [
+      "fast",
+      "a2",
+      30.3,
+      30
+     ]
+    ],
+    "unhandled": []
+   }
+  ]
+ }
+}

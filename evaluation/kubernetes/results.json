@@ -1,0 +1,413 @@
+[
+ {
+  "id": "CO-402",
+  "project": "instaclustr/cassandra-operator",
+  "issue": "https://github.com/instaclustr/cassandra-operator/issues/402",
+  "commit": "https://github.com/instaclustr/cassandra-operator/commit/91535eb",
+  "title": "stale deletion timestamp of a deleted datacenter; PVCs of a new datacenter with the same names deleted",
+  "mechanism": "V",
+  "fix_group": 2,
+  "fix_reverted": false,
+  "after_status_declared": "written",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cdc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cdc@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cdc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cdc@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cdc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cdc@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "rejected",
+  "after_errors": [
+   "[main:1.fresh.1.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cdc@0, pvcs@1.fresh.1.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": 21
+ },
+ {
+  "id": "CO-407",
+  "project": "instaclustr/cassandra-operator",
+  "issue": "https://github.com/instaclustr/cassandra-operator/issues/407",
+  "commit": "https://github.com/instaclustr/cassandra-operator/commit/34e1e04",
+  "title": "stale view of a pod tagged for deletion; the PVC of the live pod with the same name deleted",
+  "mechanism": "V",
+  "fix_group": 2,
+  "fix_reverted": false,
+  "after_status_declared": "written",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_pvc (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pods@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvc needs data at most 0 ms old, but 'targets' (from pods@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_pvc (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pods@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvc needs data at most 0 ms old, but 'targets' (from pods@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_pvc (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pods@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvc needs data at most 0 ms old, but 'targets' (from pods@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "rejected",
+  "after_errors": [
+   "[main:1.fresh.1.then.2] sink delete_pvc needs data at most 0 ms old, but 'targets' (from pods@0, pvcs@1.fresh.1.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": 21
+ },
+ {
+  "id": "CK-316",
+  "project": "Orange-OpenSource/casskop",
+  "issue": "https://github.com/Orange-OpenSource/casskop/issues/316",
+  "commit": "https://github.com/Orange-OpenSource/casskop/commit/2b265f0",
+  "title": "stale deletion timestamp of an earlier cluster; the new cluster's PVCs deleted (fix later reverted)",
+  "mechanism": "V",
+  "fix_group": 2,
+  "fix_reverted": true,
+  "after_status_declared": "written",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cc@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cc@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cc@0, pvcs@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "rejected",
+  "after_errors": [
+   "[main:1.fresh.1.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from cc@0, pvcs@1.fresh.1.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": 21
+ },
+ {
+  "id": "ECK-5249",
+  "project": "elastic/cloud-on-k8s",
+  "issue": "https://github.com/elastic/cloud-on-k8s/issues/5249",
+  "commit": "https://github.com/elastic/cloud-on-k8s/commit/a1f1f001",
+  "title": "stale view shows the cluster as deleted; secrets used by the re-created cluster garbage-collected",
+  "mechanism": "V",
+  "fix_group": 1,
+  "fix_reverted": false,
+  "after_status_declared": "fix not expressible in v0.1 (METHOD 5.4: UID precondition on delete)",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_secrets (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from es@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_secrets needs data at most 0 ms old, but 'targets' (from es@0, secrets@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_secrets (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from es@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_secrets needs data at most 0 ms old, but 'targets' (from es@0, secrets@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_secrets (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from es@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_secrets needs data at most 0 ms old, but 'targets' (from es@0, secrets@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "not expressible",
+  "after_errors": [],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": null
+ },
+ {
+  "id": "PSMDB-430",
+  "project": "percona/percona-server-mongodb-operator",
+  "issue": "https://jira.percona.com/browse/K8SPSMDB-430",
+  "commit": "https://github.com/percona/percona-server-mongodb-operator/commit/1334430a",
+  "title": "stale deletion timestamp of an earlier cluster; the new cluster's statefulsets deleted (paper Figure 5)",
+  "mechanism": "V",
+  "fix_group": 2,
+  "fix_reverted": false,
+  "after_status_declared": "written",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_statefulsets (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cr@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_statefulsets needs data at most 0 ms old, but 'targets' (from cr@0, statefulsets@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_statefulsets (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cr@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_statefulsets needs data at most 0 ms old, but 'targets' (from cr@0, statefulsets@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_statefulsets (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cr@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_statefulsets needs data at most 0 ms old, but 'targets' (from cr@0, statefulsets@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "rejected",
+  "after_errors": [
+   "[main:1.fresh.1.then.2] sink delete_statefulsets needs data at most 0 ms old, but 'targets' (from cr@0, statefulsets@1.fresh.1.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": 21
+ },
+ {
+  "id": "RMQ-648",
+  "project": "rabbitmq/cluster-operator",
+  "issue": "https://github.com/rabbitmq/cluster-operator/issues/648",
+  "commit": "https://github.com/rabbitmq/cluster-operator/commit/a621a6a",
+  "title": "stale deletion timestamp of an earlier cluster; the re-created cluster's StatefulSet deleted",
+  "mechanism": "V",
+  "fix_group": 1,
+  "fix_reverted": false,
+  "after_status_declared": "fix not expressible in v0.1 (METHOD 5.4: UID precondition on delete)",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.3] sink delete_sts (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.3] sink delete_sts needs data at most 0 ms old, but 'targets' (from children@2.then.0, rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.3] sink delete_sts (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.3] sink delete_sts needs data at most 0 ms old, but 'targets' (from children@2.then.0, rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink label_pods (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink label_pods needs data at most 0 ms old, but 'targets' (from children@2.then.0, rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.3] sink delete_sts (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.3] sink delete_sts needs data at most 0 ms old, but 'targets' (from children@2.then.0, rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "not expressible",
+  "after_errors": [],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 224,
+  "after_runs_with_violation": null
+ },
+ {
+  "id": "RMQ-653",
+  "project": "rabbitmq/cluster-operator",
+  "issue": "https://github.com/rabbitmq/cluster-operator/issues/653",
+  "commit": "https://github.com/rabbitmq/cluster-operator/commit/bf3f55a",
+  "title": "stale spec (10Gi) after the PVC grew to 15Gi read as a resize request; StatefulSet deleted",
+  "mechanism": "V",
+  "fix_group": 3,
+  "fix_reverted": false,
+  "after_status_declared": "written as the project wrote it (monotonicity, no v0.1 construct)",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:3.then.0] sink delete_sts_for_resize (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0, sts@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:3.then.0] sink delete_sts_for_resize needs data at most 0 ms old, but 'desired' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:3.then.0] sink delete_sts_for_resize (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0, sts@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:3.then.0] sink delete_sts_for_resize needs data at most 0 ms old, but 'desired' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:3.then.0] sink delete_sts_for_resize (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0, sts@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:3.then.0] sink delete_sts_for_resize needs data at most 0 ms old, but 'desired' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "rejected",
+  "after_errors": [
+   "[main:4.then.0] sink delete_sts_for_resize (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from rmq@0, sts@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:4.then.0] sink delete_sts_for_resize needs data at most 0 ms old, but 'desired' (from rmq@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 113,
+  "after_runs_with_violation": 103
+ },
+ {
+  "id": "PXC-716",
+  "project": "percona/percona-xtradb-cluster-operator",
+  "issue": "https://jira.percona.com/browse/K8SPXC-716",
+  "commit": "https://github.com/percona/percona-xtradb-cluster-operator/commit/a8da61ad",
+  "title": "stale deletion timestamp of an earlier cluster; the re-created cluster's StatefulSets deleted",
+  "mechanism": "V",
+  "fix_group": 1,
+  "fix_reverted": false,
+  "after_status_declared": "fix not expressible in v0.1 (METHOD 5.4: ownership test plus UID precondition on delete)",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_sts (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_sts needs data at most 0 ms old, but 'targets' (from pxc@0, sts@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_sts (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_sts needs data at most 0 ms old, but 'targets' (from pxc@0, sts@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_sts (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_sts needs data at most 0 ms old, but 'targets' (from pxc@0, sts@2.then.0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "not expressible",
+  "after_errors": [],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": null
+ },
+ {
+  "id": "PXC-725",
+  "project": "percona/percona-xtradb-cluster-operator",
+  "issue": "https://jira.percona.com/browse/K8SPXC-725 (and K8SPXC-763)",
+  "commit": "https://github.com/percona/percona-xtradb-cluster-operator/commit/838fb303",
+  "title": "stale spec says the proxy is disabled after it was re-enabled; the new proxy and its PVCs deleted",
+  "mechanism": "V",
+  "fix_group": 1,
+  "fix_reverted": false,
+  "after_status_declared": "fix not expressible in v0.1 (METHOD 5.4: UID precondition on delete)",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_proxy (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_proxy needs data at most 0 ms old, but 'targets' (from proxy_objects@2.then.0, pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_proxy (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_proxy needs data at most 0 ms old, but 'targets' (from proxy_objects@2.then.0, pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_proxy (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_proxy needs data at most 0 ms old, but 'targets' (from proxy_objects@2.then.0, pxc@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "not expressible",
+  "after_errors": [],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": null
+ },
+ {
+  "id": "ZK-312",
+  "project": "pravega/zookeeper-operator",
+  "issue": "https://github.com/pravega/zookeeper-operator/issues/312",
+  "commit": "https://github.com/pravega/zookeeper-operator/commit/c25d193",
+  "title": "stale deletion timestamp of an earlier cluster; the new cluster's PVCs deleted",
+  "mechanism": "V",
+  "fix_group": 2,
+  "fix_reverted": false,
+  "after_status_declared": "written",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from pvcs@2.then.0, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from pvcs@2.then.0, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:2.then.2] sink delete_pvcs (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from pvcs@2.then.0, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "rejected",
+  "after_errors": [
+   "[main:1.fresh.1.then.2] sink delete_pvcs needs data at most 0 ms old, but 'targets' (from pvcs@1.fresh.1.then.0, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 218,
+  "after_runs_with_violation": 21
+ },
+ {
+  "id": "ZK-314",
+  "project": "pravega/zookeeper-operator",
+  "issue": "https://github.com/pravega/zookeeper-operator/issues/314",
+  "commit": "https://github.com/pravega/zookeeper-operator/commit/b087a7f",
+  "title": "frozen API-server cache shows replicas=1 after a scale back to 2; StatefulSet scaled down",
+  "mechanism": "V",
+  "fix_group": 2,
+  "fix_reverted": false,
+  "after_status_declared": "written",
+  "verdict": "caught at faulty line",
+  "errors_at_faulty_line": [
+   "[main:3] sink update_sts needs data at most 0 ms old, but 'desired_sts' (from sts@1, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "errors_at_stale_use": [
+   "[main:3] sink update_sts needs data at most 0 ms old, but 'desired_sts' (from sts@1, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "all_errors_before": [
+   "[main:3] sink update_sts needs data at most 0 ms old, but 'desired_sts' (from sts@1, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "after": "rejected",
+  "after_errors": [
+   "[main:2.Unknown.1] sink update_sts needs data at most 0 ms old, but 'desired_sts' (from sts@1, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.fresh.1] sink update_sts needs data at most 0 ms old, but 'desired_sts' (from sts@1, zk@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+  ],
+  "weakenings": {
+   "no_time": "caught at faulty line",
+   "no_pc": "caught at faulty line",
+   "min_derive": "caught at faulty line"
+  },
+  "sensitivity_10x": "caught at faulty line",
+  "time_rule_needed": false,
+  "simulated_runs": 300,
+  "before_runs_with_violation": 293,
+  "after_runs_with_violation": 94
+ }
+]

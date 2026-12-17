@@ -1,0 +1,101 @@
+[
+ {
+  "id": "CO-402",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug.",
+  "fix_review": "Stand-in (check with Superseded) rejected: the PVC list read inside the fresh arm is not checked. The project's fix (UID in the label selector) is not a freshness test.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "CO-407",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug.",
+  "fix_review": "Stand-in rejected for the same reason as CO-402 (children read unchecked).",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "CK-316",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug. The project later reverted its fix.",
+  "fix_review": "Stand-in rejected (children read unchecked). Reported separately: the project's own fix was reverted.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "ECK-5249",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug.",
+  "fix_review": "Not expressible (METHOD 5.4): the fix is a UID precondition on delete.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "PSMDB-430",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug.",
+  "fix_review": "Stand-in rejected (children read unchecked). The project's fix filters statefulsets by owner (IsControlledBy).",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "RMQ-648",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug. Two actions are flagged (pod relabelling and the StatefulSet delete); the delete is the marked line.",
+  "fix_review": "Not expressible (METHOD 5.4): UID precondition on delete.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "RMQ-653",
+  "catch_review": "Flagged because the stale spec value 'desired' reaches the delete unchecked, and the branch deciding it depends on it. The reason matches the bug (the spec read is the stale value), but again any unchecked use would be flagged.",
+  "fix_review": "Written as the project wrote it (refuse shrink requests). Rejected: v0.1 has no notion that a value which would decrease a monotone quantity must be stale, so the project's correct fix is a false alarm.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "PXC-716",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug.",
+  "fix_review": "Not expressible (METHOD 5.4): ownership test plus UID precondition on delete.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "PXC-725",
+  "catch_review": "Flagged because the stale spec ('proxy disabled') decides the delete unchecked. Reason matches; catch comes from the discipline.",
+  "fix_review": "Not expressible (METHOD 5.4): UID precondition on delete.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "ZK-312",
+  "catch_review": "The checker flags the delete because neither the owner object nor the decision based on it (its deletion timestamp) was checked. The error names the owner read, which is the stale value in the real bug, so the reason matches. But the checker would flag any unchecked use of cache data here, stale or not: the catch comes from the discipline, not from detecting this bug.",
+  "fix_review": "Stand-in rejected (children read unchecked).",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ },
+ {
+  "id": "ZK-314",
+  "catch_review": "Flagged because the stale spec reaches the StatefulSet update unchecked. Reason matches; catch comes from the discipline.",
+  "fix_review": "Stand-in rejected: the Unknown arm updates the StatefulSet, as the project's fix does when the recorded version is missing, and the StatefulSet read is unchecked.",
+  "reason_matches": true,
+  "catch_depends_on_time_rule": false,
+  "residual_risk": "Following the v0.1 discipline, a developer must check the cache value before acting. Informer objects carry no observation time, so the check returns Unknown and the developer must choose an action for Unknown; acting there (as ZK-314's real fix does when its label is missing) is still flagged, so the only accepted code never acts on cache data. The bug cannot be written, but neither can a working controller.",
+  "simulator_note": "Violations come from age (random source lag versus a 0 ms bound), not from the version staleness of the real bug; see RESULTS.md."
+ }
+]

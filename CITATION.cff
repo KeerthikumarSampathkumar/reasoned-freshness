@@ -11,6 +11,13 @@ version: 0.1.0
 date-released: 2026-12-17
 license: Apache-2.0
 doi: 10.5281/zenodo.25330423
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25330422
+    description: All versions (always resolves to the newest release)
+  - type: doi
+    value: 10.5281/zenodo.25330423
+    description: Zenodo archive of version 0.1.0
 references:
   - type: software
     title: "Reasoned Absence: null values that carry a reason and an origin"

@@ -1,0 +1,18 @@
+name: unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Unzip and commit
+        run: |
+          unzip -o reasoned-freshness-0.1.0-upload.zip -d .
+          rm -f reasoned-freshness-0.1.0-upload.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Reasoned Freshness v0.1.0" || echo "nothing to commit"
+          git push

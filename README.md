@@ -1,7 +1,6 @@
 # Reasoned Freshness
 
-<!-- After the Zenodo release, add the DOI badge here:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.NNNNNNN.svg)](https://doi.org/10.5281/zenodo.NNNNNNN) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25330423.svg)](https://doi.org/10.5281/zenodo.25330423)
 
 **Values that carry how old they are and where they came from, and a checker that makes code
 handle stale data.**
@@ -96,7 +95,9 @@ otherwise hide, and a checker makes code handle it) to three questions:
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
-(Version 0.1.0). See [CITATION.cff](CITATION.cff).
+(Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25330423
+
+See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
 
 ## License
 

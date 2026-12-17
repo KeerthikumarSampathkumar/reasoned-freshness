@@ -1,0 +1,38 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Checker, library and real-bug study
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Frozen checker hashes
+        run: sha256sum -c evaluation/real-bugs/FROZEN_CHECKER.sha256
+      - run: python3 tests/run_corpus.py
+      - run: python3 tests/test_lib.py
+      - run: python3 tests/fuzz_soundness.py 5000
+      - run: python3 tests/fuzz_soundness.py 5000 --weakened
+      - run: python3 evaluation/real-bugs/evaluate.py
+      - name: Real-bug results match the published figures
+        run: |
+          python3 - <<'EOF'
+          import collections, json, sys
+          rows = json.load(open("evaluation/real-bugs/results.json"))
+          tally = collections.Counter(r["verdict"] for r in rows)
+          want = {"caught at faulty line": 10, "caught at stale use": 6,
+                  "missed": 1, "caught, other reason": 1}
+          accepted = sum(r["after_accepted"] for r in rows)
+          print(dict(tally), "fixes accepted:", accepted, "/", len(rows))
+          sys.exit(0 if dict(tally) == want and accepted == len(rows) == 18 else 1)
+          EOF

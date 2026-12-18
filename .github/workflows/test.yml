@@ -36,3 +36,19 @@ jobs:
           print(dict(tally), "fixes accepted:", accepted, "/", len(rows))
           sys.exit(0 if dict(tally) == want and accepted == len(rows) == 18 else 1)
           EOF
+      - name: Kubernetes study cases unchanged since the freeze
+        run: sha256sum -c evaluation/kubernetes/CASES.sha256
+      - run: python3 evaluation/kubernetes/evaluate.py
+      - name: Kubernetes study results match the published figures
+        run: |
+          python3 - <<'EOF'
+          import collections, json, sys
+          rows = json.load(open("evaluation/kubernetes/results.json"))
+          verdicts = collections.Counter(r["verdict"] for r in rows)
+          after = collections.Counter(r["after"] for r in rows)
+          m1 = sum(r["time_rule_needed"] for r in rows)
+          print(dict(verdicts), dict(after), "M1:", m1)
+          ok = (len(rows) == 11 and dict(verdicts) == {"caught at faulty line": 11}
+                and dict(after) == {"rejected": 7, "not expressible": 4} and m1 == 0)
+          sys.exit(0 if ok else 1)
+          EOF

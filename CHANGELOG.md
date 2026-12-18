@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased: study 3 method registered (18 December 2026)
+
+- `evaluation/study3/METHOD.md`: pre-registered method for study 3. Part T tests the time rule on
+  check-then-wait bugs (timeout studies, TaxDC); part V tests the v0.2 rules on fresh identity and
+  version bugs (Acto and OAT bug lists). Committed before any of these lists was opened, and
+  before the v0.2 checker exists. The v0.2 checker must be built and frozen before screening.
+
 ## Unreleased: v0.2 design registered (18 December 2026)
 
 Documents only; no code changed. The v0.1 checker hashes still match.

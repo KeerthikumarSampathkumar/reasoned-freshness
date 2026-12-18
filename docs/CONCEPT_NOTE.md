@@ -1,7 +1,8 @@
 # Reasoned Freshness: Concept Note
 
 Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
-(ORCID 0009-0005-5615-015X). Version 0.1, 14 December 2026. Companion to
+(ORCID 0009-0005-5615-015X). Version 0.1.1, 17 December 2026 (first version 0.1, 14 December
+2026). Companion to
 [Reasoned Absence](https://doi.org/10.5281/zenodo.25045018).
 
 ## Abstract
@@ -20,7 +21,10 @@ accepted programs; four planted checker bugs all detected), and on 18 real, alre
 stale-data bugs from 10 projects, where code written in the discipline could not contain 16 of
 them. The study also shows the limits: the catches come from the discipline (every use needs a
 check), not from finding the specific mistake in existing code, and no real bug in the sample
-exercised the new time rule.
+exercised the new time rule. A second, pre-registered study on 11 Kubernetes controller bugs
+(version 0.1.1) confirmed both limits and added a third: every bug was staleness by version,
+not by elapsed time, the time rule again changed no verdict, and v0.1 could accept none of the
+projects' fixes, which tie an action to an object's identity or version rather than its age.
 
 ## The problem
 
@@ -56,6 +60,8 @@ language-level discipline that combines them.** The closest work:
 | Uncertain\<T\> (Bornholt et al., ASPLOS 2014); RemoteData (Elm) | First-class types that force code to face uncertainty or loading states | No notion of age |
 | Age of Information (Yates et al., survey 2021) | Theory of freshness as a metric of status-update systems | Not a programming-language mechanism |
 | Libraries (TTL caches, TanStack Query `staleTime`, SWR) | Run-time staleness flags and refresh policies | Nothing forces code to consult them |
+| Time-graded modal types (Ahman, Žajdela, FoSSaCS 2023) | Passage of time modelled in a type system; a temporal resource can be used only once enough time has passed since its creation | The mirror image of a freshness bound (a lower bound on age, not an upper one); no origins, clocks or staleness reasons. The closest formal relative; added in 0.1.1 |
+| Session guarantees (Terry et al., PDIS 1994); bounded staleness (e.g. Azure Cosmos DB) | Guarantees from the storage system on how far reads may lag writes, in versions or time | Promises made by the database, not checks on how a program uses what it read |
 
 What appears to be new is the combination, for ordinary programs: (1) freshness proofs that
 **expire with elapsed time inside the checker**, with time treated as an effect of slow steps;
@@ -65,7 +71,8 @@ What appears to be new is the combination, for ordinary programs: (1) freshness 
 failures and use tracking, Grove's expiring invariants, MixT's information flow, Lingua
 Franca's deadline handlers). The search was done with web search on 14 December 2026; full
 texts behind paywalls and industrial tools (for example timing tools for AUTOSAR or Simulink)
-were not examined, so overlap there is possible.
+were not examined, so overlap there is possible. A short follow-up search on 17 December 2026
+added the two rows marked above and found nothing that removes the gap.
 
 ## The design
 
@@ -126,15 +133,40 @@ TanStack Query, PX4, ArduPilot and Home Assistant: 16 caught (10 at the line the
 6 at the stale use), 1 rejected for an unrelated reason, 1 missed; 18/18 fixes, written with
 `check`, accepted. The baseline (existing type checkers) is no warning in any case.
 
+## Results: Kubernetes controller study (pre-registered, added in 0.1.1)
+
+Method, screening, frozen cases and full results are in
+[evaluation/kubernetes](../evaluation/kubernetes/RESULTS.md). The method was committed before
+Sieve's bug list (Sun et al., OSDI 2022) was opened; the 11 converted cases were committed
+before the checker ran on any of them. Of 46 bugs, 11 qualified. All 11 are staleness by
+version: after a restart, a controller reads from an API server whose cache is behind and acts
+at once on an older version of an object. The only check-then-wait bug in the list had no fix
+that could be found.
+
+- **Time rule needed: 0 of 11**, as the method predicted.
+- **All 11 buggy versions flagged, from the discipline:** any unchecked use of cache data is
+  flagged, stale or not.
+- **Project fixes: 0 of 11 accepted.** Four use UID preconditions on delete, which v0.1 cannot
+  express; six compare identities or versions, which v0.1 can only approximate with a time
+  bound, and these approximations were rejected; one relies on a monotone quantity (volumes
+  only grow), which v0.1 cannot express either.
+- Informer caches carry no observation time, so a v0.1 `check` on cached data can only report
+  `Unknown`. The only code v0.1 accepts never acts on cached data.
+
 ## Limitations
 
 - **The catches come from the discipline.** The checker refuses any use of outside data
   without `check` and any manual timestamp arithmetic. It would also refuse the projects' fixed
   code in its original manual form. The study shows that code written this way cannot contain
   these bugs, not that the checker finds them in existing code.
-- **The time rule was not exercised by real bugs.** Removing it changes no verdict in the
-  study. It is needed for soundness (the randomised test shows this), and check-then-await
-  bugs are known in principle, but this sample contained none.
+- **The time rule was not exercised by real bugs.** Removing it changes no verdict in either
+  study (29 real bugs in all). It is needed for soundness (the randomised test shows this), and
+  check-then-await bugs are known in principle (for example the AWS outage of October 2025),
+  but neither sample contained one with a public fix.
+- **Staleness by version and identity is not expressible.** Real fixes for stale views bind an
+  action to an object's identity (UID) or version, often with a conditional write that the
+  server rejects if the object changed. v0.1 has only time bounds and a `Superseded` reason, so
+  it accepted none of the 11 Kubernetes fixes.
 - **Declarations are assumptions.** Skews, read durations and sink requirements are stated by
   the programmer; if they are wrong, the guarantee is void. Several requirements in the study
   are scenario values, marked as such.
@@ -154,12 +186,17 @@ freshness, unlike presence, is not stable once checked.
 
 ## Next steps
 
-1. Version 0.2 with the five proposals from the study (known-lag sources, version
-   requirements, refresh obligations, clock of stored values, per-value lifetimes).
-2. A static checker for TypeScript or Python on top of the run-time library, as was done for
+1. Version 0.2, led by what the Kubernetes study showed: requirements on identity and version
+   independent of time; conditional writes (UID or version preconditions) counted as safe on old
+   data; sources that are versioned but have no age (informer caches); and monotone quantities
+   as evidence of staleness. Plus the five proposals from the first study (known-lag sources,
+   version requirements, refresh obligations, clock of stored values, per-value lifetimes).
+2. A pre-registered study aimed directly at check-then-wait bugs (timeouts, retries, delayed
+   apply), the only remaining fair test of the time rule.
+3. A static checker for TypeScript or Python on top of the run-time library, as was done for
    Reasoned Absence.
-3. A second real-bug study, converted by someone other than the author, including
-   check-then-await bugs searched for directly.
+4. An independent conversion of a sample of cases from both studies, by someone who has not
+   seen the verdicts.
 
 ## Acknowledgements and use of AI tools
 
@@ -193,5 +230,9 @@ the assistance of Claude (Anthropic), directed and reviewed by the author.
 - J. Bornholt, T. Mytkowicz, K. S. McKinley. Uncertain\<T\>: A First-Order Type for Uncertain
   Data. ASPLOS 2014. https://doi.org/10.1145/2541940.2541958
 - R. D. Yates et al. Age of Information: An Introduction and Survey. IEEE JSAC, 2021.
-- X. Sun et al. Automatic Reliability Testing for Cluster Management Controllers (Sieve).
-  OSDI 2022 (stale-state bugs in Kubernetes controllers; a source for a second study).
+- X. Sun et al. Automatic Reliability Testing For Cluster Management Controllers (Sieve).
+  OSDI 2022. https://www.usenix.org/conference/osdi22/presentation/sun (source of the second
+  study's bugs).
+- D. Ahman, M. Žajdela. When Programs Have to Watch Paint Dry. FoSSaCS 2023.
+  https://doi.org/10.1007/978-3-031-30829-1_1
+- D. B. Terry et al. Session Guarantees for Weakly Consistent Replicated Data. PDIS 1994.

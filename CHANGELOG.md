@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased: v0.2 checker, phase 0b stage 1 (18 December 2026)
+
+New files only; the v0.1 checker files are unchanged (hashes still match).
+
+- `rf/ir2.py`, `rf/checker2.py`, `rf/runtime2.py`: v0.2 model language (objects, links, version
+  witnesses, monotone guards, actions with preconditions), checker, and simulator with ground
+  truth (incarnations, revisions, lagging views, snapshot groups, an oracle for Age, Inc,
+  NoRollback and Mono).
+- `examples/corpus2.py`, `tests/run_corpus2.py`: 24 v0.2 example programs, all verdicts as
+  expected, 0 violations in accepted ones.
+- `tests/fuzz_soundness2.py`: 50,000 random programs, 0 violations in 96,440 runs of 4,822
+  accepted programs; planted bugs W1–W8 and broken assumptions A3, A5, A7 all found.
+- `tests/test_conservative.py`: v0.2 gives every v0.1 program tested the same verdict, the same
+  error locations and the same simulator runs; messages differ only where P4 now names clocks.
+- `docs/DESIGN-v0.2.md` section 11 and `docs/FORMAL-v0.2.md`: four amendments found while
+  building, before study 3 opens any bug (NoRollback needs `pre ver`; only a set stable field
+  is stable; a timestamped view cannot be in a snapshot; clarifications).
+- CI runs the v0.2 tests too.
+
 ## Unreleased: study 3 method registered (18 December 2026)
 
 - `evaluation/study3/METHOD.md`: pre-registered method for study 3. Part T tests the time rule on

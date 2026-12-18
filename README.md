@@ -54,6 +54,29 @@ older copy of an object), not by elapsed time. The time rule again changed no ve
 could accept none of the projects' fixes, which bind actions to an object's identity or version
 rather than its age. These findings shape version 0.2 (see the concept note).
 
+## Version 0.2 (in progress, not released)
+
+Version 0.2 adds requirements about an object's *identity* and *version*, not only its age:
+stable facts, links between objects, conditional writes as proofs, version witnesses and
+quantities that only grow. Its rules were registered before any code was written
+([design](docs/DESIGN-v0.2.md), [formal core](docs/FORMAL-v0.2.md)), and its first fair test,
+[study 3](evaluation/study3/METHOD.md), was registered before its bug lists were opened.
+
+The v0.2 checker (`rf/checker2.py`) and simulator (`rf/runtime2.py`) are new files; the v0.1
+files are unchanged and still frozen. Current test results (figures in `results/`):
+
+- 24 v0.2 example programs: all verdicts as expected, 0 violations in accepted programs;
+  almost every rejected one shows a concrete failure in the simulator.
+- Random programs with objects: 0 violations in runs of accepted programs; each of eight planted
+  checker bugs (W1–W8) and each of three broken assumptions (A3, A5, A7) is found.
+- Same verdicts as v0.1 for every v0.1 program tested (78 named, 20,000 random), and identical
+  simulator runs. Error messages differ only where values come back from storage, which now
+  name their clocks (proposal P4).
+
+Building the checker led to four recorded amendments to the registered rules
+([design, section 11](docs/DESIGN-v0.2.md#11-changes-after-registration)), all made before
+study 3 opens any bug. Study 3 is the only evidence that will count for v0.2.
+
 ## Repository layout
 
 | Path | Contents |
@@ -67,8 +90,12 @@ rather than its age. These findings shape version 0.2 (see the concept note).
 | `results/` | JSON output of the last runs |
 | `evaluation/real-bugs/` | Method, cases, scoring script, results, per-case review |
 | `evaluation/kubernetes/` | Pre-registered second study: method, screening of all 46 Sieve bugs, frozen cases, results |
+| `rf/ir2.py`, `rf/checker2.py`, `rf/runtime2.py` | v0.2 (in progress): objects, actions, checker, simulator with ground truth |
+| `examples/corpus2.py` | 24 v0.2 example programs |
+| `evaluation/study3/` | Pre-registered third study (method only so far) |
 | `CHANGELOG.md` | What changed in each version |
 | `docs/CONCEPT_NOTE.md` | Concept note |
+| `docs/DESIGN-v0.2.md`, `docs/FORMAL-v0.2.md` | v0.2 rules (registered) and formal core, with amendments |
 
 ## Running the tests
 
@@ -86,6 +113,16 @@ python3 evaluation/kubernetes/evaluate.py
 
 `--weakened` plants four bugs in the checker or library to confirm the randomised test can
 find violations. `--contract-breach` breaks the declared clock skew on purpose.
+
+Version 0.2 (in progress):
+
+```
+python3 tests/run_corpus2.py
+python3 tests/fuzz_soundness2.py 50000
+python3 tests/fuzz_soundness2.py 20000 --weakened
+python3 tests/fuzz_soundness2.py 20000 --contract-breach
+python3 tests/test_conservative.py 5000
+```
 
 ## Feedback wanted
 

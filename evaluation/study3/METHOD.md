@@ -244,4 +244,34 @@ direction. The author directs the work and reviews the results.
 
 ## Amendments
 
-None yet.
+### Amendment 1 (18 December 2026): part T sources replaced; list versions pinned
+
+Made at the start of phase 1, after the v0.2 checker was frozen and **before any entry of any
+bug list was read**. Only list availability, sizes and column headings were looked at. Details
+of every attempt are in `SOURCES.md`.
+
+1. **T1, T2 and T3 cannot be obtained.** Section 4 says to record this and use the next list.
+   - T1: the IC2E 2018 paper gives only per-system counts and about 30 example IDs, and has no
+     artifact.
+   - T2: the TFix+ paper says its 91 bugs come from T1, and lists only the 16 it reproduced.
+   - T3: the TaxDC database page says the database could not be restored, and neither the paper
+     nor the first author's dissertation lists the 104 bugs.
+
+   No registered part-T list is left, so the author added one (decision of 18 December 2026).
+2. **New source T4:** the retry-related issues studied in Stoica et al., "If At First You Don't
+   Succeed, Try, Try, Again...? Insights and LLM-informed Tooling for Detecting Retry Bugs in
+   Software Systems", SOSP 2024. The list used is the sheet "Issue set" of
+   `wasabi-static/retry_issue_set_artifact.xlsx` in `github.com/bastoica/wasabi` at commit
+   `e64238cf632b04a80c9a7c42f233538e16b829aa`: 70 issues from 8 Java systems, screened in the
+   sheet's row order. Reasons: it is the only published list found whose subject (retry,
+   back-off and re-execution after failure) matches check-then-wait; and it was chosen on that
+   ground alone, before any entry was read. The list's own labels (category, subcategory) are
+   not used for screening decisions; each decision rests on the issue report and its fix, under
+   section 5.1.
+3. **Part V lists pinned:** V1 is `bugs.md` in `github.com/xlab-uiuc/acto` at commit
+   `a0d0fb7bb8404023af9d2e42da4c494d6bd0ab8d`. V2 (OAT) will be pinned the same way when it is
+   located, before it is read.
+4. **Unchanged:** the qualification rules, caps (15 qualifying per part, 400 candidates), measures,
+   interpretation and expectations in section 2 (including "fewer than 20% of T candidates
+   qualify"). Because T4 is a retry list rather than a timeout list, the report will say which
+   expectations were registered for a different source.

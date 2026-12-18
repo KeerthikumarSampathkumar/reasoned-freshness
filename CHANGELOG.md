@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased: v0.2 design registered (18 December 2026)
+
+Documents only; no code changed. The v0.1 checker hashes still match.
+
+- `docs/DESIGN-v0.2.md`: v0.2 rules (identity, version, stable facts, conditional writes,
+  monotone quantities, P4, P5), what is checked statically and at run time, security model
+  (assumptions A1–A8), test plan, conversion rules, and predicted verdicts. Committed before the
+  v0.2 checker is written and before any study-3 bug is opened.
+- `docs/FORMAL-v0.2.md`: formal core: world model, syntax, discharge rules, meaning of each
+  requirement, soundness and conservative-extension statements with proof sketches.
+- Reading the 11 Kubernetes fix commits showed that a UID link binds the child that was observed,
+  not the one deleted: 5 of the 11 fixes delete by name without a precondition. v0.2 requires both
+  bindings.
+
 ## 0.1.1 (17 December 2026)
 
 Documentation and evaluation only. **The checker, simulator and library are unchanged**: the

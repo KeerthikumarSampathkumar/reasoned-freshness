@@ -945,8 +945,12 @@ class _FnChecker:
             return ("these facts can change; only stable facts (a set stable field, the uid, "
                     "a link) survive, otherwise read fresh")
         if pre not in ("uid", "ver"):
-            return ("a link binds the object that was read, not the one the server acts on; "
-                    "add pre uid (R3 step 2)")
+            if any(f[0] == "link" and f[1] == o_y and f[2] == o for f in self.facts(st)):
+                return ("a link binds the object that was read, not the one the server acts on; "
+                        "add pre uid (R3 step 2)")
+            return ("the target is chosen by name, so the server may act on another incarnation: "
+                    "tie it to the one observed (check_link with a strong link, or a shared "
+                    "snapshot) and write with pre uid")
         return ("the target is not tied to that incarnation: check_link with a strong link, "
                 "or declare a shared snapshot (A7)")
 

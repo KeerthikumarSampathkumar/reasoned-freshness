@@ -571,6 +571,12 @@ class Runner(r1.Runner):
                     break
             # (b) the action hits that incarnation or a child linked to it
             if o.uid is None:
+                # the decision saw the owner absent: the child acted on must belong to an
+                # owner incarnation that is gone, not to one that is alive now
+                if self.objs[y.src].owner == o.src and cur["owner_uid"] is not None \
+                        and cur["owner_uid"] == self.cur(o.src)["uid"]:
+                    self.rep.inc_violations.append((name, "acted on a child of a living owner seen absent",
+                                                    o.src))
                 continue
             if o.src == y.src and cur["uid"] != o.uid:
                 self.rep.inc_violations.append((name, "acted on another incarnation", o.src))

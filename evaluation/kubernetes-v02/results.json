@@ -1,0 +1,422 @@
+[
+ {
+  "id": "CO-402",
+  "kind": "L",
+  "project": "instaclustr/cassandra-operator",
+  "commit": "https://github.com/instaclustr/cassandra-operator/commit/91535eb",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of owner@0, but a link binds the object that was read, not the one the server acts on; add pre uid (R3 step 2)",
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on owner_ref of child@2.then.0, but the target may have changed since it was read; write with pre ver"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "rejected",
+  "predicted_why": "strong link, but delete by name (R3 step 2)",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "22/300",
+  "simulated_after": "18/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 167,
+   "first": {
+    "seed": 10001,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "owner"
+     ],
+     [
+      "delete",
+      "acted on another incarnation",
+      "child"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "CK-316",
+  "kind": "L",
+  "project": "Orange-OpenSource/casskop",
+  "commit": "https://github.com/Orange-OpenSource/casskop/commit/2b265f0",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of owner@0, but a link binds the object that was read, not the one the server acts on; add pre uid (R3 step 2)",
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on owner_ref of child@2.then.0, but the target may have changed since it was read; write with pre ver"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "rejected",
+  "predicted_why": "strong link, but delete by name (R3 step 2)",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "22/300",
+  "simulated_after": "18/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 167,
+   "first": {
+    "seed": 10001,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "owner"
+     ],
+     [
+      "delete",
+      "acted on another incarnation",
+      "child"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "ZK-312",
+  "kind": "L",
+  "project": "pravega/zookeeper-operator",
+  "commit": "https://github.com/pravega/zookeeper-operator/commit/c25d193",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of owner@0, but a link binds the object that was read, not the one the server acts on; add pre uid (R3 step 2)",
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on owner_ref of child@2.then.0, but the target may have changed since it was read; write with pre ver"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "rejected",
+  "predicted_why": "strong link, but delete by name (R3 step 2)",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "22/300",
+  "simulated_after": "18/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 167,
+   "first": {
+    "seed": 10001,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "owner"
+     ],
+     [
+      "delete",
+      "acted on another incarnation",
+      "child"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "PSMDB-430",
+  "kind": "L",
+  "project": "percona/percona-server-mongodb-operator",
+  "commit": "https://github.com/percona/percona-server-mongodb-operator/commit/1334430a",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of owner@0, but a link binds the object that was read, not the one the server acts on; add pre uid (R3 step 2)",
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on owner_ref of child@2.then.0, but the target may have changed since it was read; write with pre ver"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "rejected",
+  "predicted_why": "strong link, but delete by name (R3 step 2)",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "22/300",
+  "simulated_after": "18/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 167,
+   "first": {
+    "seed": 10001,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "owner"
+     ],
+     [
+      "delete",
+      "acted on another incarnation",
+      "child"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "CO-407",
+  "kind": "L*",
+  "project": "instaclustr/cassandra-operator",
+  "commit": "https://github.com/instaclustr/cassandra-operator/commit/34e1e04",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of owner@0, but a link binds the object that was read, not the one the server acts on; add pre uid (R3 step 2)",
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on pod_uid of child@2.then.0, but the target may have changed since it was read; write with pre ver"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "rejected",
+  "predicted_why": "weak link and delete by name",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "16/300",
+  "simulated_after": "18/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 151,
+   "first": {
+    "seed": 10026,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "owner"
+     ],
+     [
+      "delete",
+      "acted on another incarnation",
+      "child"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "RMQ-648",
+  "kind": "L+P",
+  "project": "rabbitmq/cluster-operator",
+  "commit": "https://github.com/rabbitmq/cluster-operator/commit/a621a6a",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action label_pods on 'pd' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid",
+   "[main:2.then.3] action delete on 'c' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:2.then.1] action label_pods on 'pd' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "accepted",
+  "predicted_why": "link plus UID precondition",
+  "prediction_held": false,
+  "note": "the registered prediction considered only the statefulset delete; the pod-labelling step, modelled in study 2 and unchanged by the fix, selects pods by name",
+  "simulated_before": "21/300",
+  "simulated_after": "19/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 168,
+   "first": {
+    "seed": 10024,
+    "inc": [
+     [
+      "label_pods",
+      "acted on a child of another incarnation",
+      "owner"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "PXC-716",
+  "kind": "L+P",
+  "project": "percona/percona-xtradb-cluster-operator",
+  "commit": "https://github.com/percona/percona-xtradb-cluster-operator/commit/a8da61ad",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "accepted",
+  "after_assumptions": [],
+  "after_errors": [],
+  "after_without_snapshot": "accepted",
+  "predicted": "accepted",
+  "predicted_why": "link plus UID precondition",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "22/300",
+  "simulated_after": "0/300",
+  "search_after": null
+ },
+ {
+  "id": "ECK-5249",
+  "kind": "P",
+  "project": "elastic/cloud-on-k8s",
+  "commit": "https://github.com/elastic/cloud-on-k8s/commit/a1f1f001",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.else.1] action delete on 'c' needs Inc: it relies on uid of owner@0, but the target is chosen by name, so the server may act on another incarnation: tie it to the one observed (check_link with a strong link, or a shared snapshot) and write with pre uid"
+  ],
+  "after": "accepted under A7 snapshot",
+  "after_assumptions": [
+   "A7 snapshot (S)"
+  ],
+  "after_errors": [],
+  "after_without_snapshot": "rejected",
+  "predicted": "accepted under A7",
+  "predicted_why": "UID precondition; owner bound by the snapshot",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "19/300",
+  "simulated_after": "0/300",
+  "search_after": null
+ },
+ {
+  "id": "PXC-725",
+  "kind": "P",
+  "project": "percona/percona-xtradb-cluster-operator",
+  "commit": "https://github.com/percona/percona-xtradb-cluster-operator/commit/838fb303",
+  "before": "rejected",
+  "before_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on spec of owner@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on spec of owner@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "accepted under A7",
+  "predicted_why": "UID precondition; owner bound by the snapshot",
+  "prediction_held": false,
+  "note": "the decision is a spec field, which can change back; R3 and amendment 2 do not let a snapshot make it a lasting fact",
+  "simulated_before": "41/300",
+  "simulated_after": "11/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 102,
+   "first": {
+    "seed": 10019,
+    "inc": [
+     [
+      "delete",
+      "field changed",
+      "owner",
+      "spec"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "ZK-314",
+  "kind": "V",
+  "project": "pravega/zookeeper-operator",
+  "commit": "https://github.com/pravega/zookeeper-operator/commit/b087a7f",
+  "before": "rejected",
+  "before_errors": [
+   "[main:3] action apply on 't' needs Inc: it relies on spec of owner@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh",
+   "[main:3] action apply on 't' needs NoRollback: owner@0 is not proven at least as new as the version recorded on the target (use check_version)"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:3] owner does not declare ordered versions; only equality (a precondition) is allowed (A6)"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "rejected",
+  "predicted_why": "fails open; resourceVersion not ordered; no pre ver",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "82/300",
+  "simulated_after": "79/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 872,
+   "first": {
+    "seed": 10004,
+    "inc": [
+     [
+      "apply",
+      "field changed",
+      "child",
+      "witness"
+     ]
+    ],
+    "rollback": [],
+    "mono": []
+   }
+  }
+ },
+ {
+  "id": "RMQ-653",
+  "kind": "M",
+  "project": "rabbitmq/cluster-operator",
+  "commit": "https://github.com/rabbitmq/cluster-operator/commit/bf3f55a",
+  "before": "rejected",
+  "before_errors": [
+   "[main:3] action resize on 't' needs Mono: 'n' is not proven >= the observed size (use check_ge)"
+  ],
+  "after": "rejected",
+  "after_assumptions": [],
+  "after_errors": [
+   "[main:3.Ok.0] action resize on 't' needs Mono: an old observation of size is only a lower bound; write with pre ver, read the target fresh, or have the server enforce it"
+  ],
+  "after_without_snapshot": "rejected",
+  "predicted": "rejected",
+  "predicted_why": "a cached lower bound allows the write",
+  "prediction_held": true,
+  "note": "",
+  "simulated_before": "170/300",
+  "simulated_after": "15/300",
+  "search_after": {
+   "runs": 3000,
+   "runs_with_violation": 117,
+   "first": {
+    "seed": 10003,
+    "inc": [],
+    "rollback": [],
+    "mono": [
+     [
+      "resize",
+      "3",
+      "10"
+     ]
+    ]
+   }
+  }
+ }
+]

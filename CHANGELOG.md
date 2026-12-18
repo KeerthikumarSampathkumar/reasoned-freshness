@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: v0.2 checker frozen, phase 0b stage 2 (18 December 2026)
+
+- `evaluation/kubernetes-v02/`: the 11 study-2 cases in v0.2 form, re-scored (design data, not
+  evidence). Buggy versions 11/11 flagged; fixes 1 accepted, 1 accepted under A7, 9 rejected,
+  each rejection matched by a failure in the simulated model; 9 of 11 registered predictions
+  held (misses: RMQ-648, PXC-725, both stricter than predicted).
+- `rf/runtime2.py`: the oracle also checks actions taken because an owner was seen absent.
+  `rf/checker2.py`: clearer message when a target is chosen by name. All v0.2 tests re-run.
+- `evaluation/study3/FROZEN_CHECKER_V02.sha256`: the v0.2 checker, simulator and the v0.1 files
+  they import, frozen before study 3 opens any bug list. CI checks it.
+
 ## Unreleased: v0.2 checker, phase 0b stage 1 (18 December 2026)
 
 New files only; the v0.1 checker files are unchanged (hashes still match).

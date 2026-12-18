@@ -73,6 +73,13 @@ files are unchanged and still frozen. Current test results (figures in `results/
   simulator runs. Error messages differ only where values come back from storage, which now
   name their clocks (proposal P4).
 
+Re-scoring the 11 study-2 Kubernetes cases under v0.2 (design data, not evidence;
+[results](evaluation/kubernetes-v02/RESULTS.md)): all 11 buggy versions flagged; of the project
+fixes, 1 accepted, 1 accepted under the snapshot assumption, 9 rejected, and every rejected fix
+also fails in the simulated model. Of the 11 registered predictions, 9 held; both misses were
+stricter than predicted. The v0.2 checker is now frozen
+(`evaluation/study3/FROZEN_CHECKER_V02.sha256`) for study 3.
+
 Building the checker led to four recorded amendments to the registered rules
 ([design, section 11](docs/DESIGN-v0.2.md#11-changes-after-registration)), all made before
 study 3 opens any bug. Study 3 is the only evidence that will count for v0.2.
@@ -92,7 +99,8 @@ study 3 opens any bug. Study 3 is the only evidence that will count for v0.2.
 | `evaluation/kubernetes/` | Pre-registered second study: method, screening of all 46 Sieve bugs, frozen cases, results |
 | `rf/ir2.py`, `rf/checker2.py`, `rf/runtime2.py` | v0.2 (in progress): objects, actions, checker, simulator with ground truth |
 | `examples/corpus2.py` | 24 v0.2 example programs |
-| `evaluation/study3/` | Pre-registered third study (method only so far) |
+| `evaluation/kubernetes-v02/` | Study-2 cases re-scored under v0.2 (design data, not evidence) |
+| `evaluation/study3/` | Pre-registered third study: method, and the frozen v0.2 checker hashes |
 | `CHANGELOG.md` | What changed in each version |
 | `docs/CONCEPT_NOTE.md` | Concept note |
 | `docs/DESIGN-v0.2.md`, `docs/FORMAL-v0.2.md` | v0.2 rules (registered) and formal core, with amendments |
@@ -122,6 +130,8 @@ python3 tests/fuzz_soundness2.py 50000
 python3 tests/fuzz_soundness2.py 20000 --weakened
 python3 tests/fuzz_soundness2.py 20000 --contract-breach
 python3 tests/test_conservative.py 5000
+python3 evaluation/kubernetes-v02/evaluate.py
+sha256sum -c evaluation/study3/FROZEN_CHECKER_V02.sha256
 ```
 
 ## Feedback wanted

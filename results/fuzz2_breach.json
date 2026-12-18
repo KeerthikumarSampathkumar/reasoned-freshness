@@ -15,8 +15,8 @@
   },
   "accepted_programs_using_rule": {
    "I-ver": 747,
-   "I-link": 275,
    "I-uid": 458,
+   "I-link": 275,
    "I-fresh": 178,
    "NoRollback": 159,
    "Mono-server": 370,
@@ -25,7 +25,7 @@
   },
   "runs_of_rejected": 54366,
   "violating_runs_of_rejected": 7617,
-  "seconds": 38.2,
+  "seconds": 38.1,
   "examples": [
    {
     "program": 49,
@@ -93,8 +93,8 @@
   },
   "accepted_programs_using_rule": {
    "I-ver": 747,
-   "I-link": 275,
    "I-uid": 458,
+   "I-link": 275,
    "I-fresh": 178,
    "NoRollback": 159,
    "Mono-server": 370,
@@ -103,7 +103,7 @@
   },
   "runs_of_rejected": 54366,
   "violating_runs_of_rejected": 7617,
-  "seconds": 37.6,
+  "seconds": 36.2,
   "examples": [
    {
     "program": 1301,
@@ -171,8 +171,8 @@
   },
   "accepted_programs_using_rule": {
    "I-ver": 747,
-   "I-link": 275,
    "I-uid": 458,
+   "I-link": 275,
    "I-fresh": 178,
    "NoRollback": 159,
    "Mono-server": 370,
@@ -181,7 +181,7 @@
   },
   "runs_of_rejected": 54366,
   "violating_runs_of_rejected": 7617,
-  "seconds": 38.4,
+  "seconds": 36.5,
   "examples": [
    {
     "program": 367,

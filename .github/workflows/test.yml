@@ -52,6 +52,22 @@ jobs:
                 and dict(after) == {"rejected": 7, "not expressible": 4} and m1 == 0)
           sys.exit(0 if ok else 1)
           EOF
+      - name: "v0.2 checker unchanged since the freeze (study 3, phase 0b)"
+        run: sha256sum -c evaluation/study3/FROZEN_CHECKER_V02.sha256
+      - name: "v0.2 re-scoring of the study-2 cases (design data) matches the report"
+        run: |
+          python3 evaluation/kubernetes-v02/evaluate.py
+          python3 - <<'EOF'
+          import json, sys
+          rows = json.load(open("evaluation/kubernetes-v02/results.json"))
+          after = {r["id"]: r["after"] for r in rows}
+          ok = (len(rows) == 11 and all(r["before"] == "rejected" for r in rows)
+                and after["PXC-716"] == "accepted"
+                and after["ECK-5249"].startswith("accepted under A7")
+                and sum(v == "rejected" for v in after.values()) == 9
+                and sum(r["prediction_held"] for r in rows) == 9)
+          sys.exit(0 if ok else 1)
+          EOF
       - name: "v0.2 (in progress): example programs"
         run: python3 tests/run_corpus2.py
       - name: "v0.2: same verdicts as v0.1 for v0.1 programs"

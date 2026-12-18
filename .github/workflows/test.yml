@@ -52,3 +52,13 @@ jobs:
                 and dict(after) == {"rejected": 7, "not expressible": 4} and m1 == 0)
           sys.exit(0 if ok else 1)
           EOF
+      - name: "v0.2 (in progress): example programs"
+        run: python3 tests/run_corpus2.py
+      - name: "v0.2: same verdicts as v0.1 for v0.1 programs"
+        run: python3 tests/test_conservative.py 2000
+      - name: "v0.2: randomised soundness test"
+        run: python3 tests/fuzz_soundness2.py 5000
+      - name: "v0.2: planted checker bugs W1-W8 are found"
+        run: python3 tests/fuzz_soundness2.py 5000 --weakened
+      - name: "v0.2: broken assumptions A3, A5, A7 are visible"
+        run: python3 tests/fuzz_soundness2.py 5000 --contract-breach

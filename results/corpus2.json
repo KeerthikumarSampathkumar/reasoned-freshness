@@ -1,0 +1,289 @@
+[
+ {
+  "id": "K01",
+  "description": "owner is deleting, delete the child it names, no checks",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 27,
+  "errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of own@0, but a link binds the object that was read, not the one the server acts on; add pre uid (R3 step 2)"
+  ]
+ },
+ {
+  "id": "K02",
+  "description": "link check, then delete with a UID precondition (RMQ-648, PXC-716 pattern)",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K03",
+  "description": "link check, then delete by name (CO-402 pattern): R3 step 2 fails",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 5,
+  "errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of own@0, but a link binds the object that was read, not the one the server acts on; add pre uid (R3 step 2)",
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on owner_ref of kid@2.then.0, but the target may have changed since it was read; write with pre ver"
+  ]
+ },
+ {
+  "id": "K04",
+  "description": "UID precondition on the child only, no snapshot (ECK-5249 pattern)",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 19,
+  "errors": [
+   "[main:2.then.1] action delete on 'c' needs Inc: it relies on deleting of own@0, but the target is not tied to that incarnation: check_link with a strong link, or declare a shared snapshot (A7)"
+  ]
+ },
+ {
+  "id": "K05",
+  "description": "the same with owner and child in one snapshot",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [
+   "A7 snapshot (S)"
+  ],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K06",
+  "description": "decision on a plain spec field, link and precondition (PXC-725-like decision)",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 8,
+  "errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on spec, uid of own@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh"
+  ]
+ },
+ {
+  "id": "K07",
+  "description": "acting in the else branch: 'not deleting' is not a stable fact",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 10,
+  "errors": [
+   "[main:2.else.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of own@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh"
+  ]
+ },
+ {
+  "id": "K08",
+  "description": "version witness, then apply the owner's spec with pre ver",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [
+   "A6 ordered versions (own)"
+  ],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K09",
+  "description": "version witness without pre ver (ZK-314 pattern; amendment 1)",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [
+   "A6 ordered versions (own)"
+  ],
+  "runs": 400,
+  "runs_with_violation": 7,
+  "errors": [
+   "[main:3.NotOlder.1] action apply_spec on 't' needs NoRollback: the witness was read from a view of the target that may be old; write with pre ver so the server confirms it"
+  ]
+ },
+ {
+  "id": "K10",
+  "description": "version order on a source that does not declare it",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 21,
+  "errors": [
+   "[main:3] own does not declare ordered versions; only equality (a precondition) is allowed (A6)"
+  ]
+ },
+ {
+  "id": "K11",
+  "description": "fail open: apply when the witness is missing (ZK-314 pattern)",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [
+   "A6 ordered versions (own)"
+  ],
+  "runs": 400,
+  "runs_with_violation": 15,
+  "errors": [
+   "[main:3.Unknown.1] action apply_spec on 't' needs NoRollback: own@0 is not proven at least as new as the version recorded on the target (use check_version)"
+  ]
+ },
+ {
+  "id": "K12",
+  "description": "monotone guard, then resize with pre ver",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K13",
+  "description": "monotone guard on a cached size, resize without pre (RMQ-653 pattern)",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 16,
+  "errors": [
+   "[main:2.Ok.0] action resize on 't' needs Mono: an old observation of size is only a lower bound; write with pre ver, read the target fresh, or have the server enforce it"
+  ]
+ },
+ {
+  "id": "K14",
+  "description": "server-enforced monotone field: no guard needed",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [
+   "A8 server-enforced monotone field (size)"
+  ],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K15",
+  "description": "a direct read checked at 0 ms, decision on a plain field (I-fresh)",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K16",
+  "description": "an action inside a function called under a branch (model limitation)",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 19,
+  "errors": [
+   "[main:2.then.0] call to cleanup under a branch reaches an action with identity or version requirements; v0.2 checks those only inside one function"
+  ]
+ },
+ {
+  "id": "K17",
+  "description": "a second read of the child replaces the one the link was checked on",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 1,
+  "errors": [
+   "[main:2.then.1.Linked.1] action delete on 'c' needs Inc: it relies on deleting, uid of own@0, but the target is not tied to that incarnation: check_link with a strong link, or declare a shared snapshot (A7)",
+   "[main:2.then.1.Linked.1] action delete on 'c' needs Inc: it relies on owner_ref of kid@2.then.0, but the target is not tied to that incarnation: check_link with a strong link, or declare a shared snapshot (A7)"
+  ]
+ },
+ {
+  "id": "K18",
+  "description": "decision through a derived value of a stable field (conservative)",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": [
+   "[main:3.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of own@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh"
+  ]
+ },
+ {
+  "id": "K19",
+  "description": "Age requirement on an action, data never checked",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 125,
+  "errors": [
+   "[main:2.then.0] action delete_fast on 'c' (decision taken under a branch) needs data at most 100 ms old, but 'branch condition' (from sensor@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+   "[main:2.then.0] action delete_fast on 'c' needs Inc: it relies on * of sensor@0, but it is not an object observation, so only a fresh (0 ms) value is enough"
+  ]
+ },
+ {
+  "id": "K20",
+  "description": "weak (name) link without a shared snapshot",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 19,
+  "errors": [
+   "[main:2.then.1.Linked.0] action delete on 'c' needs Inc: it relies on deleting, uid of own@0, but the target is not tied to that incarnation: check_link with a strong link, or declare a shared snapshot (A7)"
+  ]
+ },
+ {
+  "id": "K21",
+  "description": "weak (name) link with a shared snapshot",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [
+   "A7 snapshot (S)"
+  ],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K22",
+  "description": "check_link that does not handle Unknown",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 37,
+  "errors": [
+   "[main:2.then.1] does not handle Unknown"
+  ]
+ },
+ {
+  "id": "K23",
+  "description": "pre ver on the target covers facts about the target itself",
+  "expected": "accept",
+  "verdict": "accept",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 0,
+  "errors": []
+ },
+ {
+  "id": "K24",
+  "description": "pre uid covers only identity facts about the target, not a plain field",
+  "expected": "reject",
+  "verdict": "reject",
+  "assumptions": [],
+  "runs": 400,
+  "runs_with_violation": 10,
+  "errors": [
+   "[main:2.then.0] action delete on 't' needs Inc: it relies on data of kid@0, but the target may have changed since it was read; write with pre ver"
+  ]
+ }
+]

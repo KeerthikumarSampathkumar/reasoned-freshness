@@ -1,0 +1,624 @@
+{
+ "W1 server ignores preconditions": {
+  "programs": 20000,
+  "accepted": 1878,
+  "rejected": 18122,
+  "runs_of_accepted": 37560,
+  "violating_runs_of_accepted": 711,
+  "accepted_programs_with_violation": 371,
+  "actions_applied_in_accepted_runs": 11114,
+  "runs_of_accepted_applying_an_action": 9238,
+  "accepted_relying_on": {
+   "A6 ordered versions": 160,
+   "A8 server-enforced monotone field": 370,
+   "A7 snapshot": 97
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 747,
+   "I-link": 275,
+   "I-uid": 458,
+   "I-fresh": 178,
+   "NoRollback": 159,
+   "Mono-server": 370,
+   "Mono-guard": 326,
+   "I-snap": 97
+  },
+  "runs_of_rejected": 54366,
+  "violating_runs_of_rejected": 7617,
+  "seconds": 37.4,
+  "examples": [
+   {
+    "program": 49,
+    "seed": 49004,
+    "inc": [
+     [
+      "delete",
+      "acted on another incarnation",
+      "kid2"
+     ],
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 49,
+    "seed": 49005,
+    "inc": [
+     [
+      "delete",
+      "acted on another incarnation",
+      "kid2"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 100,
+    "seed": 100013,
+    "inc": [
+     [
+      "delete",
+      "acted on another incarnation",
+      "kid2"
+     ],
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "W2 plain fields treated as stable": {
+  "programs": 20000,
+  "accepted": 2212,
+  "rejected": 17788,
+  "runs_of_accepted": 44240,
+  "violating_runs_of_accepted": 83,
+  "accepted_programs_with_violation": 49,
+  "actions_applied_in_accepted_runs": 10064,
+  "runs_of_accepted_applying_an_action": 8660,
+  "accepted_relying_on": {
+   "A8 server-enforced monotone field": 403,
+   "A6 ordered versions": 173,
+   "A7 snapshot": 136
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 846,
+   "I-link": 367,
+   "I-uid": 816,
+   "Mono-server": 403,
+   "NoRollback": 172,
+   "I-fresh": 96,
+   "Mono-guard": 354,
+   "I-snap": 136
+  },
+  "runs_of_rejected": 53364,
+  "violating_runs_of_rejected": 7613,
+  "seconds": 36.9,
+  "examples": [
+   {
+    "program": 1509,
+    "seed": 1509004,
+    "inc": [
+     [
+      "delete",
+      "field changed",
+      "own",
+      "spec"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 1733,
+    "seed": 1733010,
+    "inc": [
+     [
+      "delete",
+      "field changed",
+      "own",
+      "spec"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 1733,
+    "seed": 1733017,
+    "inc": [
+     [
+      "delete",
+      "field changed",
+      "own",
+      "spec"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "W3 weak link without snapshot": {
+  "programs": 20000,
+  "accepted": 2014,
+  "rejected": 17986,
+  "runs_of_accepted": 40280,
+  "violating_runs_of_accepted": 99,
+  "accepted_programs_with_violation": 62,
+  "actions_applied_in_accepted_runs": 9166,
+  "runs_of_accepted_applying_an_action": 7985,
+  "accepted_relying_on": {
+   "A6 ordered versions": 165,
+   "A7 snapshot": 234,
+   "A8 server-enforced monotone field": 376
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 823,
+   "I-link": 280,
+   "I-uid": 540,
+   "I-fresh": 183,
+   "NoRollback": 164,
+   "I-snap": 233,
+   "Mono-server": 376,
+   "Mono-guard": 332
+  },
+  "runs_of_rejected": 53958,
+  "violating_runs_of_rejected": 7603,
+  "seconds": 37.9,
+  "examples": [
+   {
+    "program": 248,
+    "seed": 248018,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 251,
+    "seed": 251004,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 251,
+    "seed": 251008,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "W4 version order on unordered source": {
+  "programs": 20000,
+  "accepted": 1953,
+  "rejected": 18047,
+  "runs_of_accepted": 39060,
+  "violating_runs_of_accepted": 36,
+  "accepted_programs_with_violation": 22,
+  "actions_applied_in_accepted_runs": 8846,
+  "runs_of_accepted_applying_an_action": 7688,
+  "accepted_relying_on": {
+   "A6 ordered versions": 160,
+   "A8 server-enforced monotone field": 375,
+   "A7 snapshot": 100
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 755,
+   "I-link": 278,
+   "I-uid": 470,
+   "I-fresh": 182,
+   "NoRollback": 229,
+   "Mono-server": 375,
+   "Mono-guard": 329,
+   "I-snap": 100
+  },
+  "runs_of_rejected": 54141,
+  "violating_runs_of_rejected": 7611,
+  "seconds": 38.7,
+  "examples": [
+   {
+    "program": 512,
+    "seed": 512005,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "37",
+      "68"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 1650,
+    "seed": 1650001,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "41",
+      "66"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 1650,
+    "seed": 1650007,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "31",
+      "48"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "W5 lower bound allows a write": {
+  "programs": 20000,
+  "accepted": 2412,
+  "rejected": 17588,
+  "runs_of_accepted": 48240,
+  "violating_runs_of_accepted": 247,
+  "accepted_programs_with_violation": 178,
+  "actions_applied_in_accepted_runs": 12351,
+  "runs_of_accepted_applying_an_action": 10393,
+  "accepted_relying_on": {
+   "A6 ordered versions": 172,
+   "A8 server-enforced monotone field": 370,
+   "A7 snapshot": 104
+  },
+  "accepted_programs_using_rule": {
+   "Mono-guard": 860,
+   "I-ver": 841,
+   "I-link": 309,
+   "I-uid": 509,
+   "I-fresh": 199,
+   "NoRollback": 171,
+   "Mono-server": 370,
+   "I-snap": 104
+  },
+  "runs_of_rejected": 52764,
+  "violating_runs_of_rejected": 7583,
+  "seconds": 40.2,
+  "examples": [
+   {
+    "program": 55,
+    "seed": 55004,
+    "inc": [],
+    "rollback": [],
+    "mono": [
+     [
+      "resize",
+      "3",
+      "5"
+     ]
+    ],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 64,
+    "seed": 64001,
+    "inc": [],
+    "rollback": [],
+    "mono": [
+     [
+      "resize",
+      "1",
+      "3"
+     ]
+    ],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 64,
+    "seed": 64014,
+    "inc": [],
+    "rollback": [],
+    "mono": [
+     [
+      "resize",
+      "1",
+      "3"
+     ]
+    ],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "W6 fail open": {
+  "programs": 20000,
+  "accepted": 1924,
+  "rejected": 18076,
+  "runs_of_accepted": 38480,
+  "violating_runs_of_accepted": 23,
+  "accepted_programs_with_violation": 18,
+  "actions_applied_in_accepted_runs": 8761,
+  "runs_of_accepted_applying_an_action": 7622,
+  "accepted_relying_on": {
+   "A6 ordered versions": 206,
+   "A8 server-enforced monotone field": 372,
+   "A7 snapshot": 98
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 752,
+   "I-link": 278,
+   "I-uid": 463,
+   "I-fresh": 179,
+   "NoRollback": 205,
+   "Mono-server": 372,
+   "I-snap": 98,
+   "Mono-guard": 327
+  },
+  "runs_of_rejected": 54228,
+  "violating_runs_of_rejected": 7612,
+  "seconds": 38.6,
+  "examples": [
+   {
+    "program": 2149,
+    "seed": 2149017,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "56",
+      "69"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 3139,
+    "seed": 3139008,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "82",
+      "83"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 3655,
+    "seed": 3655001,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "76",
+      "77"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "W7 link without precondition": {
+  "programs": 20000,
+  "accepted": 1889,
+  "rejected": 18111,
+  "runs_of_accepted": 37780,
+  "violating_runs_of_accepted": 10,
+  "accepted_programs_with_violation": 6,
+  "actions_applied_in_accepted_runs": 8483,
+  "runs_of_accepted_applying_an_action": 7375,
+  "accepted_relying_on": {
+   "A6 ordered versions": 160,
+   "A8 server-enforced monotone field": 371,
+   "A7 snapshot": 108
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 751,
+   "I-link": 277,
+   "I-uid": 459,
+   "I-fresh": 178,
+   "NoRollback": 159,
+   "Mono-server": 371,
+   "Mono-guard": 328,
+   "I-snap": 108
+  },
+  "runs_of_rejected": 54333,
+  "violating_runs_of_rejected": 7613,
+  "seconds": 38.5,
+  "examples": [
+   {
+    "program": 2746,
+    "seed": 2746001,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 2746,
+    "seed": 2746008,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 2746,
+    "seed": 2746014,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "W8 witness without pre ver": {
+  "programs": 20000,
+  "accepted": 2130,
+  "rejected": 17870,
+  "runs_of_accepted": 42600,
+  "violating_runs_of_accepted": 109,
+  "accepted_programs_with_violation": 58,
+  "actions_applied_in_accepted_runs": 11318,
+  "runs_of_accepted_applying_an_action": 9460,
+  "accepted_relying_on": {
+   "A6 ordered versions": 412,
+   "A8 server-enforced monotone field": 390,
+   "A7 snapshot": 99
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 787,
+   "I-link": 290,
+   "I-uid": 480,
+   "NoRollback": 411,
+   "I-fresh": 190,
+   "Mono-server": 390,
+   "Mono-guard": 338,
+   "I-snap": 99
+  },
+  "runs_of_rejected": 53610,
+  "violating_runs_of_rejected": 7602,
+  "seconds": 39.1,
+  "examples": [
+   {
+    "program": 769,
+    "seed": 769000,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "75",
+      "80"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 769,
+    "seed": 769003,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "85",
+      "91"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 769,
+    "seed": 769005,
+    "inc": [],
+    "rollback": [
+     [
+      "apply_spec",
+      "own",
+      "61",
+      "74"
+     ]
+    ],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ }
+}

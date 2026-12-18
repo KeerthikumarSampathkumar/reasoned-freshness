@@ -1,0 +1,447 @@
+{
+ "named": {
+  "F01": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F02": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F03": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F04": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F05": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F06": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F07": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F08": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F09": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F10": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "F11": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F12": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F13": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F14": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F15": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F16": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F17": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F18": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F19": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F20": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F21": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F22": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F23": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "F24": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "GA1/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "GA1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "GA2/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "GA2/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "GA3/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "GA3/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "BC1/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "BC1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CC1/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CC1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "RC1/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "RC1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "RC2/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "RC2/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "AIO1/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "AIO1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "SWR1/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "SWR1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "TQ1/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "TQ1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "TQ2/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "TQ2/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "PX1/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "PX1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "AP1/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "AP1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "AP2/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "AP2/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "AP3/before": {
+   "checker": "location",
+   "same_runs": true
+  },
+  "AP3/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "HA1/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "HA1/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "HA2/before": {
+   "checker": "message",
+   "same_runs": true
+  },
+  "HA2/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "HA3/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "HA3/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CO-402/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CO-402/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CO-407/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CO-407/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CK-316/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "CK-316/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "ECK-5249/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "PSMDB-430/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "PSMDB-430/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "RMQ-648/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "RMQ-653/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "RMQ-653/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "PXC-716/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "PXC-725/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "ZK-312/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "ZK-312/after": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "ZK-314/before": {
+   "checker": "same",
+   "same_runs": true
+  },
+  "ZK-314/after": {
+   "checker": "same",
+   "same_runs": true
+  }
+ },
+ "random": {
+  "sound": {
+   "same": 4921,
+   "message": 79,
+   "location": 0,
+   "verdict": 0,
+   "programs": 5000,
+   "runs_differ": 0
+  },
+  "no_time": {
+   "same": 4941,
+   "message": 59,
+   "location": 0,
+   "verdict": 0,
+   "programs": 5000,
+   "runs_differ": null
+  },
+  "no_pc": {
+   "same": 4926,
+   "message": 74,
+   "location": 0,
+   "verdict": 0,
+   "programs": 5000,
+   "runs_differ": null
+  },
+  "min_derive": {
+   "same": 4923,
+   "message": 77,
+   "location": 0,
+   "verdict": 0,
+   "programs": 5000,
+   "runs_differ": null
+  }
+ },
+ "named_location_or_message_differences": {
+  "F10": {
+   "v0.1": [
+    "[main:4] sink motor needs data at most 100 ms old, but 'b' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:4] sink motor needs data at most 100 ms old, but 'b' (from cell cache, imu@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "GA1/before": {
+   "v0.1": [
+    "[main:5] 't' may have no timestamp (Unknown); use check",
+    "[main:6] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew",
+    "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:5] 't' may have no timestamp (Unknown); use check",
+    "[main:6] subtracting instants from different clocks (wall@google and wall); use check, which applies the declared skew",
+    "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds, iam@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "GA2/before": {
+   "v0.1": [
+    "[main:5] 't' may have no timestamp (Unknown); use check",
+    "[main:6] subtracting instants from different clocks (unknown and wall); use check, which applies the declared skew",
+    "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:5] 't' may have no timestamp (Unknown); use check",
+    "[main:6] subtracting instants from different clocks (wall@google and wall); use check, which applies the declared skew",
+    "[main:9.then.0] sink api_request needs data at most 3.6e+06 ms old, but 't' (from cell creds, iam@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "RC2/before": {
+   "v0.1": [
+    "[main:4] sink serve needs data at most 0 ms old, but 'c' (from cell cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:4] sink serve needs data at most 0 ms old, but 'c' (from cell cache, origin@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "AIO1/before": {
+   "v0.1": [
+    "[main:5] 'c' may have no timestamp (Unknown); use check",
+    "[main:6] subtracting instants from different clocks (unknown and mono); use check, which applies the declared skew",
+    "[main:9.then.0] sink send_cookie needs data at most 8.64e+07 ms old, but 'c' (from cell jar) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:5] 'c' may have no timestamp (Unknown); use check",
+    "[main:6] subtracting instants from different clocks (wall@server and mono); use check, which applies the declared skew",
+    "[main:9.then.0] sink send_cookie needs data at most 8.64e+07 ms old, but 'c' (from cell jar, set_cookie@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "TQ1/before": {
+   "v0.1": [
+    "[main:4] sink remove_and_notify needs data at most 3.6e+06 ms old, but 'old' (from cell held_query) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:4] sink remove_and_notify needs data at most 3.6e+06 ms old, but 'old' (from cell held_query, query_cache@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "TQ2/before": {
+   "v0.1": [
+    "[main:6] sink observer_result needs data at most 3.6e+06 ms old, but 'e' (from cell select_error) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:6] sink observer_result needs data at most 3.6e+06 ms old, but 'e' (from cell select_error, query_data@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "PX1/before": {
+   "v0.1": [
+    "[main:0.4] sink vtol_control needs data at most 1000 ms old, but 'as' (from cell calibrated_airspeed) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:0.4] sink vtol_control needs data at most 1000 ms old, but 'as' (from airspeed_validated@0.1~, cell calibrated_airspeed) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "AP3/before": {
+   "v0.1": [
+    "[main:2.3] 'rd' may have no timestamp (Unknown); use check",
+    "[main:2.4] subtracting instants from different clocks (mono and unknown); use check, which applies the declared skew",
+    "[main:2.7.then.0] sink motor_frequencies needs data at most 1000 ms old, but 'rd' (from cell rpm_data) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:2.3] 'rd' may have no timestamp (Unknown); use check",
+    "[main:2.7.then.0] sink motor_frequencies needs data at most 1000 ms old, but 'rd' (from cell rpm_data, esc_rpm@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  },
+  "HA2/before": {
+   "v0.1": [
+    "[main:5] sink entity_state needs data at most 3.6e+06 ms old, but 'prog' (from cell events) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2": [
+    "[main:5] sink entity_state needs data at most 3.6e+06 ms old, but 'prog' (from appliance_events@0~, cell events) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ]
+  }
+ }
+}

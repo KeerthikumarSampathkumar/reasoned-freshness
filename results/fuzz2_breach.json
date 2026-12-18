@@ -1,0 +1,238 @@
+{
+ "A3 broken (stable fields cleared)": {
+  "programs": 20000,
+  "accepted": 1878,
+  "rejected": 18122,
+  "runs_of_accepted": 37560,
+  "violating_runs_of_accepted": 51,
+  "accepted_programs_with_violation": 44,
+  "actions_applied_in_accepted_runs": 8472,
+  "runs_of_accepted_applying_an_action": 7366,
+  "accepted_relying_on": {
+   "A6 ordered versions": 160,
+   "A8 server-enforced monotone field": 370,
+   "A7 snapshot": 97
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 747,
+   "I-link": 275,
+   "I-uid": 458,
+   "I-fresh": 178,
+   "NoRollback": 159,
+   "Mono-server": 370,
+   "Mono-guard": 326,
+   "I-snap": 97
+  },
+  "runs_of_rejected": 54366,
+  "violating_runs_of_rejected": 7617,
+  "seconds": 38.2,
+  "examples": [
+   {
+    "program": 49,
+    "seed": 49002,
+    "inc": [
+     [
+      "delete",
+      "a stable fact did not last",
+      "own",
+      "deleting"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 281,
+    "seed": 281005,
+    "inc": [
+     [
+      "delete",
+      "a stable fact did not last",
+      "own",
+      "deleting"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 367,
+    "seed": 367012,
+    "inc": [
+     [
+      "touch",
+      "a stable fact did not last",
+      "own",
+      "deleting"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "A5 broken (links rewritten)": {
+  "programs": 20000,
+  "accepted": 1878,
+  "rejected": 18122,
+  "runs_of_accepted": 37560,
+  "violating_runs_of_accepted": 20,
+  "accepted_programs_with_violation": 19,
+  "actions_applied_in_accepted_runs": 8230,
+  "runs_of_accepted_applying_an_action": 7155,
+  "accepted_relying_on": {
+   "A6 ordered versions": 160,
+   "A8 server-enforced monotone field": 370,
+   "A7 snapshot": 97
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 747,
+   "I-link": 275,
+   "I-uid": 458,
+   "I-fresh": 178,
+   "NoRollback": 159,
+   "Mono-server": 370,
+   "Mono-guard": 326,
+   "I-snap": 97
+  },
+  "runs_of_rejected": 54366,
+  "violating_runs_of_rejected": 7617,
+  "seconds": 37.6,
+  "examples": [
+   {
+    "program": 1301,
+    "seed": 1301007,
+    "inc": [
+     [
+      "delete",
+      "a stable fact did not last",
+      "kid2",
+      "owner_ref"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 2574,
+    "seed": 2574014,
+    "inc": [
+     [
+      "delete",
+      "a stable fact did not last",
+      "kid",
+      "owner_ref"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 2676,
+    "seed": 2676007,
+    "inc": [
+     [
+      "delete",
+      "a stable fact did not last",
+      "kid",
+      "owner_ref"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ },
+ "A7 broken (snapshot views lag separately)": {
+  "programs": 20000,
+  "accepted": 1878,
+  "rejected": 18122,
+  "runs_of_accepted": 37560,
+  "violating_runs_of_accepted": 85,
+  "accepted_programs_with_violation": 53,
+  "actions_applied_in_accepted_runs": 8573,
+  "runs_of_accepted_applying_an_action": 7450,
+  "accepted_relying_on": {
+   "A6 ordered versions": 160,
+   "A8 server-enforced monotone field": 370,
+   "A7 snapshot": 97
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 747,
+   "I-link": 275,
+   "I-uid": 458,
+   "I-fresh": 178,
+   "NoRollback": 159,
+   "Mono-server": 370,
+   "Mono-guard": 326,
+   "I-snap": 97
+  },
+  "runs_of_rejected": 54366,
+  "violating_runs_of_rejected": 7617,
+  "seconds": 38.4,
+  "examples": [
+   {
+    "program": 367,
+    "seed": 367009,
+    "inc": [
+     [
+      "touch",
+      "acted on a child of another incarnation",
+      "own"
+     ],
+     [
+      "touch",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 367,
+    "seed": 367013,
+    "inc": [
+     [
+      "touch",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   },
+   {
+    "program": 561,
+    "seed": 561001,
+    "inc": [
+     [
+      "delete",
+      "acted on a child of another incarnation",
+      "own"
+     ]
+    ],
+    "rollback": [],
+    "mono": [],
+    "stale": [],
+    "unhandled": []
+   }
+  ]
+ }
+}

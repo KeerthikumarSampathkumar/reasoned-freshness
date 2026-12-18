@@ -1,0 +1,31 @@
+{
+ "sound": {
+  "programs": 50000,
+  "accepted": 4822,
+  "rejected": 45178,
+  "runs_of_accepted": 96440,
+  "violating_runs_of_accepted": 0,
+  "accepted_programs_with_violation": 0,
+  "actions_applied_in_accepted_runs": 21036,
+  "runs_of_accepted_applying_an_action": 18222,
+  "accepted_relying_on": {
+   "A6 ordered versions": 422,
+   "A8 server-enforced monotone field": 898,
+   "A7 snapshot": 250
+  },
+  "accepted_programs_using_rule": {
+   "I-ver": 1908,
+   "I-link": 685,
+   "I-uid": 1184,
+   "I-fresh": 496,
+   "NoRollback": 415,
+   "Mono-server": 898,
+   "Mono-guard": 806,
+   "I-snap": 250
+  },
+  "runs_of_rejected": 135534,
+  "violating_runs_of_rejected": 19072,
+  "seconds": 93.1,
+  "examples": []
+ }
+}

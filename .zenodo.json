@@ -1,8 +1,8 @@
 {
   "upload_type": "software",
   "title": "Reasoned Freshness: values that carry their age and origin",
-  "version": "0.1.0",
-  "description": "<p>Reasoned Freshness is a research prototype in which values from outside a program (sensor readings, cached responses, tokens, replica rows) carry their observations: when the fact was true at its source, on which clock that time was recorded, where it came from and its version. A checker refuses any program that could hand such a value to an action that needs fresh data without first proving, with a check, that the value is young enough, and without handling every way the check can fail (Expired, Unknown, Future, Superseded). Unlike a null check, a freshness proof decays: after a slow call, an await or a loop iteration it may no longer hold, and the checker tracks this.</p><p>Release 0.1.0 contains a model-language checker, a simulator, a small run-time library for Python, and their test results: 24 example programs; 50,000 random programs with 0 stale uses in 351,220 runs of accepted programs; four planted checker bugs, all found. It also contains a study of 18 real, already-fixed stale-data bugs from 10 open-source projects, scored by a method written down with the checker frozen before scoring: 16 caught, 1 refused for an unrelated reason, 1 missed, and all 18 fixes accepted.</p><p>Limitations, stated in the concept note: the checker runs on a model language, not on real Python or TypeScript code; there is no soundness proof yet, only testing; the catches come from requiring a check on every use of outside data, and none of the 18 bugs needed the decaying-proof rule; and the same person built the checker and scored the cases.</p><p>Developed with the assistance of Claude (Anthropic), directed and reviewed by the author.</p>",
+  "version": "0.1.1",
+  "description": "<p>Reasoned Freshness is a research prototype in which values from outside a program (sensor readings, cached responses, tokens, replica rows) carry their observations: when the fact was true at its source, on which clock that time was recorded, where it came from and its version. A checker refuses any program that could hand such a value to an action that needs fresh data without first proving, with a check, that the value is young enough, and without handling every way the check can fail (Expired, Unknown, Future, Superseded). Unlike a null check, a freshness proof decays: after a slow call, an await or a loop iteration it may no longer hold, and the checker tracks this.</p><p>Release 0.1.0 contains a model-language checker, a simulator, a small run-time library for Python, and their test results: 24 example programs; 50,000 random programs with 0 stale uses in 351,220 runs of accepted programs; four planted checker bugs, all found. It also contains a study of 18 real, already-fixed stale-data bugs from 10 open-source projects, scored by a method written down with the checker frozen before scoring: 16 caught, 1 refused for an unrelated reason, 1 missed, and all 18 fixes accepted.</p><p>Release 0.1.1 adds a second, pre-registered study on 11 Kubernetes controller bugs from the Sieve list (OSDI 2022), with the method committed before the bug list was opened and the cases committed before scoring. All 11 were staleness by version rather than by elapsed time. The decaying-proof rule changed no verdict (0 of 11), every buggy version was flagged by the discipline, and v0.1 accepted none of the projects' fixes, which bind actions to an object's identity or version, often through conditional writes. The checker itself is unchanged from 0.1.0. These results set the direction for version 0.2.</p><p>Limitations, stated in the concept note: the checker runs on a model language, not on real Python or TypeScript code; there is no soundness proof yet, only testing; the catches come from requiring a check on every use of outside data, and none of the 29 real bugs across both studies needed the decaying-proof rule; and the same person built the checker and scored the cases.</p><p>Developed with the assistance of Claude (Anthropic), directed and reviewed by the author.</p>",
   "creators": [
     {
       "name": "Sampathkumar, Keerthikumar",
@@ -12,7 +12,18 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "keywords": ["stale data", "data freshness", "type systems", "static analysis", "time-of-check to time-of-use", "caching", "software reliability"],
+  "keywords": [
+    "stale data",
+    "data freshness",
+    "type systems",
+    "static analysis",
+    "time-of-check to time-of-use",
+    "caching",
+    "software reliability",
+    "Kubernetes controllers",
+    "pre-registered study",
+    "negative result"
+  ],
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25045018",

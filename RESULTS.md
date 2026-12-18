@@ -1,6 +1,6 @@
 # Results
 
-All figures from the last run (14 December 2026). Raw output in `results/`; real-bug study in [evaluation/real-bugs/RESULTS.md](evaluation/real-bugs/RESULTS.md).
+All figures from the last run (14 December 2026; re-run unchanged on 17 December 2026). Raw output in `results/`; real-bug study in [evaluation/real-bugs/RESULTS.md](evaluation/real-bugs/RESULTS.md); Kubernetes controller study in [evaluation/kubernetes/RESULTS.md](evaluation/kubernetes/RESULTS.md).
 
 ## Example programs (`tests/run_corpus.py`)
 
@@ -51,3 +51,19 @@ Clock contract broken on purpose (`--contract-breach`, 20,000 programs): 23 viol
 
 15/15 unit tests pass. The library was written after the real-bug study and was not part of it.
 
+## Kubernetes controller study (17 December 2026, added in 0.1.1)
+
+Pre-registered (method committed before the bug list was opened), on Sieve's list of 46
+controller bugs: 11 qualified, all staleness by version, none check-then-wait. Frozen v0.1.0
+checker, cases frozen before scoring.
+
+| Measure | Result |
+| --- | --- |
+| M1: time rule needed | 0 of 11 |
+| M2: buggy versions | 11 caught at the faulty line (all from the discipline: any unchecked use of cache data is flagged) |
+| M3: project fixes | 0 accepted, 7 rejected, 4 not expressible in v0.1 (UID preconditions on delete) |
+| M4: weakenings | no verdict changes |
+| M5: simulator | no evidence either way (cannot model a lagging API server) |
+| M6: bounds ×10 | no change (all bounds are 0 ms) |
+
+Full report: [evaluation/kubernetes/RESULTS.md](evaluation/kubernetes/RESULTS.md).

@@ -31,6 +31,8 @@ iteration it may no longer hold, and the checker knows that.
 - [Concept note](docs/CONCEPT_NOTE.md): prior work, design, results, limitations
 - [Results](RESULTS.md): all figures
 - [Real-bug study](evaluation/real-bugs/RESULTS.md): 18 fixed bugs from 10 projects
+- [Kubernetes controller study](evaluation/kubernetes/RESULTS.md): 11 pre-registered bugs from
+  Sieve's list; a negative result for v0.1 (new in 0.1.1)
 
 ## Results at a glance
 
@@ -40,10 +42,17 @@ iteration it may no longer hold, and the checker knows that.
 | 50,000 random programs | 0 stale uses in 351,220 runs of accepted programs |
 | Four planted checker bugs | All four found by the randomised test |
 | 18 real stale-data bugs (google-auth, botocore, cachecontrol, requests-cache, aiohttp, SWR, TanStack Query, PX4, ArduPilot, Home Assistant) | 16 caught, 1 for an unrelated reason, 1 missed; all 18 fixes accepted. Existing type checkers: 0 |
+| 11 Kubernetes controller bugs (Sieve, OSDI 2022), pre-registered | Time rule needed: **0**. All 11 flagged by the discipline; **0 of 11 project fixes accepted** (7 rejected, 4 not expressible in v0.1) |
 
 What the real-bug numbers do and do not show is spelled out in the
 [study](evaluation/real-bugs/RESULTS.md#headline): the catches come from the discipline
 (every use of outside data needs a `check`), and none of them depended on the time rule.
+
+The [Kubernetes study](evaluation/kubernetes/RESULTS.md), registered before its bug list was
+opened, found that all 11 usable bugs were staleness by *version* (a controller acting on an
+older copy of an object), not by elapsed time. The time rule again changed no verdict, and v0.1
+could accept none of the projects' fixes, which bind actions to an object's identity or version
+rather than its age. These findings shape version 0.2 (see the concept note).
 
 ## Repository layout
 
@@ -57,6 +66,8 @@ What the real-bug numbers do and do not show is spelled out in the
 | `tests/` | Corpus run, randomised soundness test, library tests |
 | `results/` | JSON output of the last runs |
 | `evaluation/real-bugs/` | Method, cases, scoring script, results, per-case review |
+| `evaluation/kubernetes/` | Pre-registered second study: method, screening of all 46 Sieve bugs, frozen cases, results |
+| `CHANGELOG.md` | What changed in each version |
 | `docs/CONCEPT_NOTE.md` | Concept note |
 
 ## Running the tests
@@ -70,6 +81,7 @@ python3 tests/fuzz_soundness.py 50000 --weakened
 python3 tests/fuzz_soundness.py 20000 --contract-breach
 python3 tests/test_lib.py
 python3 evaluation/real-bugs/evaluate.py
+python3 evaluation/kubernetes/evaluate.py
 ```
 
 `--weakened` plants four bugs in the checker or library to confirm the randomised test can
@@ -95,9 +107,10 @@ otherwise hide, and a checker makes code handle it) to three questions:
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
-(Version 0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25330423
+(Version 0.1.1). Zenodo. https://doi.org/10.5281/zenodo.25330422
 
-To cite all versions, use https://doi.org/10.5281/zenodo.25330422, which always resolves to the newest release.
+That DOI covers all versions and always resolves to the newest release. Version 0.1.0 has its
+own DOI: https://doi.org/10.5281/zenodo.25330423.
 
 See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
 

@@ -334,8 +334,45 @@ handles.
 
 ## 11. Changes after registration
 
-None yet. Any change to sections 3–10 after this commit is listed here with its date and reason,
-and the registered version is the one study 3 tests.
+Any change to sections 3–10 after the registration commit is listed here with its date and
+reason. The registered text above is left as it was. Study 3 tests the rules **as amended
+here**, because every amendment below was made before any study-3 bug was opened (phase 0b of
+`evaluation/study3/METHOD.md`) and came from building and testing the checker, not from new bugs.
+None of them changes a predicted verdict in section 8.
+
+**Amendment 1 (18 December 2026): NoRollback needs the server to confirm the witness.** R6 and
+FORMAL section 5 let `NotOlder` discharge `NoRollback` on its own. That is unsound: the witness
+is read from a view of the target, and if that view is old, the witness is old too, so "newer
+than the witness" does not mean "newer than the last update". Found while writing the
+simulator's oracle; the example K09 (ZK-314 pattern) shows the failure in 7 of 400 runs.
+`NoRollback` is now discharged only by `NotOlder` **plus** `pre ver` on the target (or a 0 ms
+read of the target). The planted bug W8 (the registered rule) is found by the randomised test.
+
+**Amendment 2 (18 December 2026): only a *set* stable field is a stable fact.** R3 said a value
+computed from stable fields is a stable fact. But `deleting = false` is not stable; only
+`deleting = true` is. The checker treats a stable field as a lasting fact only inside the
+`then` branch of an `if` that tests that field directly. A value derived from it (for example
+through `derive`) loses this, which is conservative (example K18).
+
+**Amendment 3 (18 December 2026): a timestamped view cannot be in a snapshot group.** Found by
+the randomised test: a program was accepted under A7 while one of its "snapshot" views was a
+direct read that showed the current state. A view that records its observation time shows the
+state at that time, so it cannot also show a shared past state, or its timestamp would be
+false. Such a declaration is now rejected.
+
+**Amendment 4 (18 December 2026): clarifications of the formal core.**
+- The new checks are decisions. Inside an arm of `check_link`, `check_version` or `check_ge`,
+  the compared data counts as a branch condition (as `if` does), so actions in those arms must
+  meet their requirements for it too. In an `Unknown` arm the whole objects count.
+- Inc for an input that is not an object observation is met only by a 0 ms proof (I-fresh).
+- A7 includes that, in any consistent state, a child found by name belongs to the owner
+  incarnation of that same state (children are removed with their owner).
+- Link fields never change for an incarnation (A5). "Weak" means the program can compare them
+  only by name, which cannot tell incarnations apart; a weak link check therefore yields a link
+  only inside a declared snapshot (as registered).
+- Model limitation: an action with Inc, NoRollback or Mono requirements inside a function called
+  under a branch is rejected, because the callee cannot see the caller's decisions. Actions in
+  functions called outside any branch are checked normally.
 
 ## 12. Related work this design moves towards
 

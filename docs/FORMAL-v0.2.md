@@ -204,6 +204,23 @@ Breaking one assumption at a time (W-runs and contract-breach runs in the design
 violations, which shows the assumptions are load-bearing. Passing the test is evidence, not proof:
 it covers the histories the generator draws.
 
+## Amendments (18 December 2026, before study 3; see DESIGN section 11)
+
+1. **`NoRollback`** (section 5) is discharged by `NotOlder(o, w) ∈ Π` **together with**
+   `κ = pre ver` on the target `y` from which `w` was read (or a 0 ms proof for `o_y`). In
+   Theorem 1 the `NoRollback` case becomes: Lemma 4 gives `v_a = v(o_y)`, so the witness `w`
+   read from `o_y` is the witness of the applied version, i.e. it records the input of the last
+   effect on `u_a`; `NotOlder` and A6 then give the order. Without `pre ver`, `w` may be older
+   than that record, and the registered rule was unsound.
+2. **Identity-only** (section 2) depends on the value, not only the field: `(o, F)` is
+   identity-only if every `f ∈ F` is `uid`, a link field, or a stable field **observed as set**.
+   The checker knows a stable field is set only in the `then` branch of `if` on that field.
+   Lemma 1 holds as stated for such dependencies.
+3. **Well-formed declarations:** a view with `has_ts` has no snapshot tag.
+4. **Arms of the new checks are decisions:** each arm of `check_link`, `check_version` and
+   `check_ge` adds a branch condition depending on the compared data (in an `Unknown` arm, on the
+   whole objects); `In(σ)` includes it.
+
 ## 9. Not covered
 
 Functions and requirement polymorphism (treated as in v0.1: modes on parameters, extended with

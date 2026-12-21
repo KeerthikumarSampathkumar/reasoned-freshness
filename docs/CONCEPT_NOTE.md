@@ -1,7 +1,7 @@
 # Reasoned Freshness: Concept Note
 
 Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
-(ORCID 0009-0005-5615-015X). Version 0.1.1, 17 December 2026 (first version 0.1, 14 December
+(ORCID 0009-0005-5615-015X). Version 0.2.0, 21 December 2026 (first version 0.1, 14 December
 2026). Companion to
 [Reasoned Absence](https://doi.org/10.5281/zenodo.25045018).
 
@@ -25,6 +25,9 @@ exercised the new time rule. A second, pre-registered study on 11 Kubernetes con
 (version 0.1.1) confirmed both limits and added a third: every bug was staleness by version,
 not by elapsed time, the time rule again changed no verdict, and v0.1 could accept none of the
 projects' fixes, which tie an action to an object's identity or version rather than its age.
+Version 0.2.0 adds an experimental checker for identity and version requirements and a third,
+pre-registered study: of 194 screened candidates, 3 retry bugs qualified, all caught without the
+time rule, and no operator bug qualified, so the new checker is not yet tested on fresh bugs.
 
 ## The problem
 
@@ -159,14 +162,18 @@ that could be found.
   without `check` and any manual timestamp arithmetic. It would also refuse the projects' fixed
   code in its original manual form. The study shows that code written this way cannot contain
   these bugs, not that the checker finds them in existing code.
-- **The time rule was not exercised by real bugs.** Removing it changes no verdict in either
-  study (29 real bugs in all). It is needed for soundness (the randomised test shows this), and
+- **The time rule was not exercised by real bugs.** Removing it changes no verdict in any of the
+  three studies (32 real bugs in all; study 3 had too few cases to count as a test). It is needed for soundness (the randomised test shows this), and
   check-then-await bugs are known in principle (for example the AWS outage of October 2025),
   but neither sample contained one with a public fix.
 - **Staleness by version and identity is not expressible.** Real fixes for stale views bind an
   action to an object's identity (UID) or version, often with a conditional write that the
   server rejects if the object changed. v0.1 has only time bounds and a `Superseded` reason, so
-  it accepted none of the 11 Kubernetes fixes.
+  it accepted none of the 11 Kubernetes fixes. Version 0.2 (experimental, 0.2.0) expresses these,
+  but no bug it was not designed from has yet tested it.
+- **Refresh on rejection is not expressible.** Two of the three study-3 fixes act on the old
+  value, let the server reject it, then look the value up again and retry; neither version can
+  write that.
 - **Declarations are assumptions.** Skews, read durations and sink requirements are stated by
   the programmer; if they are wrong, the guarantee is void. Several requirements in the study
   are scenario values, marked as such.
@@ -186,17 +193,16 @@ freshness, unlike presence, is not stable once checked.
 
 ## Next steps
 
-1. Version 0.2, led by what the Kubernetes study showed: requirements on identity and version
-   independent of time; conditional writes (UID or version preconditions) counted as safe on old
-   data; sources that are versioned but have no age (informer caches); and monotone quantities
-   as evidence of staleness. Plus the five proposals from the first study (known-lag sources,
-   version requirements, refresh obligations, clock of stored values, per-value lifetimes).
-2. A pre-registered study aimed directly at check-then-wait bugs (timeouts, retries, delayed
-   apply), the only remaining fair test of the time rule.
+1. Done in 0.2.0: version 0.2 (identity, version, conditional writes, monotone quantities) and
+   study 3. Open: a fair test of v0.2 on bugs it was not designed from, from sources where
+   identity and version bugs are reported with fixes.
+2. Version 0.3: actions that can report "refused because the observation is stale" as a
+   handled reason, so that refresh-on-rejection fixes can be accepted; and a decision on whether
+   the time rule is worth its cost after three studies without a real use.
 3. A static checker for TypeScript or Python on top of the run-time library, as was done for
    Reasoned Absence.
-4. An independent conversion of a sample of cases from both studies, by someone who has not
-   seen the verdicts.
+4. An independent conversion of a sample of cases from all three studies, by someone who has
+   not seen the verdicts.
 
 ## Acknowledgements and use of AI tools
 

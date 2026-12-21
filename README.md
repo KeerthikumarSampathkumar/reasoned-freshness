@@ -33,6 +33,8 @@ iteration it may no longer hold, and the checker knows that.
 - [Real-bug study](evaluation/real-bugs/RESULTS.md): 18 fixed bugs from 10 projects
 - [Kubernetes controller study](evaluation/kubernetes/RESULTS.md): 11 pre-registered bugs from
   Sieve's list; a negative result for v0.1 (new in 0.1.1)
+- [Study 3](evaluation/study3/RESULTS.md): pre-registered; 194 candidates screened, 3 retry bugs
+  scored; the time rule is still untested and v0.2 found no fresh bug to test on
 
 ## Results at a glance
 
@@ -43,6 +45,7 @@ iteration it may no longer hold, and the checker knows that.
 | Four planted checker bugs | All four found by the randomised test |
 | 18 real stale-data bugs (google-auth, botocore, cachecontrol, requests-cache, aiohttp, SWR, TanStack Query, PX4, ArduPilot, Home Assistant) | 16 caught, 1 for an unrelated reason, 1 missed; all 18 fixes accepted. Existing type checkers: 0 |
 | 11 Kubernetes controller bugs (Sieve, OSDI 2022), pre-registered | Time rule needed: **0**. All 11 flagged by the discipline; **0 of 11 project fixes accepted** (7 rejected, 4 not expressible in v0.1) |
+| Study 3, pre-registered: 194 candidates from a retry-bug list and the Acto and OAT operator-bug lists | 3 retry bugs qualify (HIVE-20349, KAFKA-8341, SPARK-27515): all caught, time rule needed **0**; 1 fix accepted, 2 not expressible. No operator bug qualifies, so v0.2 is untested on fresh bugs |
 
 What the real-bug numbers do and do not show is spelled out in the
 [study](evaluation/real-bugs/RESULTS.md#headline): the catches come from the discipline
@@ -53,6 +56,13 @@ opened, found that all 11 usable bugs were staleness by *version* (a controller 
 older copy of an object), not by elapsed time. The time rule again changed no verdict, and v0.1
 could accept none of the projects' fixes, which bind actions to an object's identity or version
 rather than its age. These findings shape version 0.2 (see the concept note).
+
+[Study 3](evaluation/study3/RESULTS.md), also registered before its lists were opened, looked
+for bugs where code checks, waits, then acts: the one shape the time rule exists for. Of 194
+screened candidates, none was a staleness bug of that shape (it would have qualified). Its 3 qualifying bugs use old data with no check at all, so the
+time rule again changed no verdict (32 real bugs in all), and with fewer than 5 cases the
+registered reading is "still untested", not "refuted". Two of the three fixes act on the old
+value, let the server reject it, then refresh and retry, a pattern neither version can express.
 
 ## Version 0.2 (in progress, not released)
 
@@ -80,9 +90,12 @@ also fails in the simulated model. Of the 11 registered predictions, 9 held; bot
 stricter than predicted. The v0.2 checker is now frozen
 (`evaluation/study3/FROZEN_CHECKER_V02.sha256`) for study 3.
 
+Study 3 found no qualifying identity or version bug in either registered operator-bug list (124
+distinct bugs), so **v0.2 has not yet been tested on bugs it was not designed from**.
+
 Building the checker led to four recorded amendments to the registered rules
 ([design, section 11](docs/DESIGN-v0.2.md#11-changes-after-registration)), all made before
-study 3 opens any bug. Study 3 is the only evidence that will count for v0.2.
+study 3 opens any bug.
 
 ## Repository layout
 
@@ -100,7 +113,7 @@ study 3 opens any bug. Study 3 is the only evidence that will count for v0.2.
 | `rf/ir2.py`, `rf/checker2.py`, `rf/runtime2.py` | v0.2 (in progress): objects, actions, checker, simulator with ground truth |
 | `examples/corpus2.py` | 24 v0.2 example programs |
 | `evaluation/kubernetes-v02/` | Study-2 cases re-scored under v0.2 (design data, not evidence) |
-| `evaluation/study3/` | Pre-registered third study: method, and the frozen v0.2 checker hashes |
+| `evaluation/study3/` | Pre-registered third study: method, sources, screening of 194 candidates, frozen cases, results |
 | `CHANGELOG.md` | What changed in each version |
 | `docs/CONCEPT_NOTE.md` | Concept note |
 | `docs/DESIGN-v0.2.md`, `docs/FORMAL-v0.2.md` | v0.2 rules (registered) and formal core, with amendments |
@@ -132,6 +145,7 @@ python3 tests/fuzz_soundness2.py 20000 --contract-breach
 python3 tests/test_conservative.py 5000
 python3 evaluation/kubernetes-v02/evaluate.py
 sha256sum -c evaluation/study3/FROZEN_CHECKER_V02.sha256
+python3 evaluation/study3/evaluate.py
 ```
 
 ## Feedback wanted

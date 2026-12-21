@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased: study 3 completed (18-21 December 2026)
+
+- `evaluation/study3/`: sources (`SOURCES.md`, Amendment 1), screening of 194 candidates
+  (`candidates.csv`, `SCREENING.md`), the 3 converted part-T cases frozen before scoring
+  (`cases/`, `CASES.sha256`), scoring (`evaluate.py`, `results.json`, `review.json`) and
+  `RESULTS.md`.
+- Part T: 3 retry bugs, all caught; time rule needed 0 (fewer than 5 cases: still untested);
+  1 fix accepted, 2 not expressible (act, observe rejection, refresh, retry).
+- Part V: no qualifying bug in the Acto or OAT lists; v0.2 untested on fresh bugs.
+- CI re-checks the study 3 hashes and figures.
+
 ## Unreleased: v0.2 checker frozen, phase 0b stage 2 (18 December 2026)
 
 - `evaluation/kubernetes-v02/`: the 11 study-2 cases in v0.2 form, re-scored (design data, not

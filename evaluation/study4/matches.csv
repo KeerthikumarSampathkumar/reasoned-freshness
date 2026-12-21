@@ -1,0 +1,806 @@
+order,repo_id,repository,commit,author_date,subject
+1,R1,kubernetes/kubernetes,4db44c7c9e82fc6b8e62653554de012e8aa44f4c,2026-11-29,e2e_node: wait for recreated mirror pod to be Running in Pod Generation tests
+2,R1,kubernetes/kubernetes,8657a4f4274ac51834da60af98d9bfd7ee1324cf,2026-11-27,Bump DefaultKubeBinaryVersion to 1.39
+3,R1,kubernetes/kubernetes,4220341362bdf07b166d762774ee723c94728b50,2026-11-14,evictionrequest: preserve existing evictions on creation collisions
+4,R1,kubernetes/kubernetes,101c8621162e827ecf9c1f3179e9e0e0f405f6bd,2026-11-11,scheduler: requeue pods when an in-memory nomination ends
+5,R1,kubernetes/kubernetes,1efdf39a5e33af76f8644d6b25adfe151ea17761,2026-11-11,scheduler: check preemption eligibility against the in-memory nomination
+6,R1,kubernetes/kubernetes,0323d3cac57d40d509328d692ed8d2420ce2674c,2026-11-06,scheduler/noderesources: ignore stale extraNodeAllocatableResources on unbound pods
+7,R1,kubernetes/kubernetes,6d17163bb6131644f5461d508ea8ce29391cc524,2026-11-05,Address stale entries for health check
+8,R1,kubernetes/kubernetes,7aeddd0a372cf49799877f9e8842a83f0ef99d2f,2026-11-04,Clear stale NominatedNodeName for failed and unplaced PodGroup pods
+9,R1,kubernetes/kubernetes,a58948768e4cd04f36bc624193eacfafe85ee6f1,2026-11-04,Simplify list by allowing to serve non-consistent continuation from index
+10,R1,kubernetes/kubernetes,4bfdece88c130d9b825f110f816582d44fdf8c83,2026-11-03,"DRA: test DRAOptionalNodeOperations skew, upgrade/downgrade and rollback"
+11,R2,kubernetes-sigs/controller-runtime,6f6c7c3167b9742d4cd51a32ec5d87cd3740ab08,2026-08-04,:book: Stop suggesting to use an api reader
+12,R2,kubernetes-sigs/controller-runtime,7ac990f3db92dbef89c20a1ce77fb9adf7aa53eb,2025-09-02,pkg/client/config: remove outdated doc comments
+13,R2,kubernetes-sigs/controller-runtime,e64357168e8a19b5bb5668e50bea501457884b9a,2024-10-12,:bug: Fakeclient: Fix TOCTOU races
+14,R2,kubernetes-sigs/controller-runtime,41c63d03cbb83ceffde3c87903069131cca660d9,2024-06-25,:book: Document that indexes can be added after Informer was started
+15,R2,kubernetes-sigs/controller-runtime,8a151e4384ac69b167d4679005f010b5c705ddbe,2024-03-15,Remove outdated testing framework approvers
+16,R2,kubernetes-sigs/controller-runtime,81e2eb1b994b49f1b41ec3f0135387c0b5fc87f3,2022-05-18,Fix issue with starting multiple test envs
+17,R2,kubernetes-sigs/controller-runtime,8f9d0dfc84464e8a8fd5f5def0837d748be3bb8f,2021-08-26,:bug: Client: Ensure no stale data remains in target object (#1640)
+18,R2,kubernetes-sigs/controller-runtime,75a1187460b8ca37a0875007fb739f3fed60bd19,2021-08-15,:sparkles: chore: Fix bad urls (#1632)
+19,R2,kubernetes-sigs/controller-runtime,db2261465ae8f66dca71ae83b60ef8bc1a23bb4e,2020-08-25,:bug: Controller: Return error when started more than once
+20,R2,kubernetes-sigs/controller-runtime,25ef372f6f149a4239a0a11a1137c574af4e389d,2020-02-27,:warning: Fakeclient: Reject Update with outdated ResourceVersion
+21,R3,etcd-io/etcd,1572ea6c369a7ee927465dff55ae641a764d3a4e,2026-07-30,build(deps): bump actions/stale from 10.4.0 to 11.0.0
+22,R3,etcd-io/etcd,c5a8a838851f33873b0c8014d6979eb917276800,2026-07-16,build(deps): bump actions/stale from 10.3.0 to 10.4.0
+23,R3,etcd-io/etcd,f82ebf8bdc00be509b4a1434e55749166a664ccf,2026-05-21,build(deps): bump actions/stale from 10.2.0 to 10.3.0
+24,R3,etcd-io/etcd,5efa4a8e04a081fa9da25414bfea1b85ec37e57b,2026-05-13,tests/common: fix TestKVGet skip masking non-stream coverage and stale wantResponses
+25,R3,etcd-io/etcd,5dadbf2db53f8563f08eb36bc591694b5c5cb685,2026-03-04,"Add changelog entries for ""Stale reads caused by process pausing"""
+26,R3,etcd-io/etcd,9f83a29b3b654efbe72078613ea839164f536a21,2026-02-26,Fix race berween read index and leader change causing a stale read
+27,R3,etcd-io/etcd,cf190227fc106b6ade1881ad20bc79d492a251ee,2026-02-23,build(deps): bump actions/stale from 10.1.1 to 10.2.0
+28,R3,etcd-io/etcd,55c5fabe5fa417b4e0225af8441db919a3654a84,2026-01-13,fix: align stale workflow inputs with actions/stale v10
+29,R3,etcd-io/etcd,a4ba4b5dca750ef7e191f1ca7c2a7a4d266186f3,2025-12-08,build(deps): bump actions/stale from 10.1.0 to 10.1.1
+30,R3,etcd-io/etcd,a169c89d4fbaaa784b85eed7b24fcb290af98a48,2025-10-06,build(deps): bump actions/stale from 10.0.0 to 10.1.0
+31,R4,hashicorp/consul,42686d513c56de628fcdcbeb8673ff3ae9a607c5,2026-11-12,"PQC: safe TLS 1.3 mesh defaults, P-256 fallback and curve/version guards (#24083)"
+32,R4,hashicorp/consul,c73224aeba593831ca67c3fec540c5cf78248b0b,2026-10-14,ui: render tab content inside tab panels and keep focus on activated tabs (#24013)
+33,R4,hashicorp/consul,a8b54ff5fb0a80f7a5a66347ee3d7c5c399870a2,2026-10-12,oidc: add shared RP-Initiated IdP logout plumbing (#23739)
+34,R4,hashicorp/consul,159443745b51bbd4d8139f603274a71033bc4a56,2026-10-05,"fix(api-gateway): four correctness bugs in DNS, routing, and upstream limits (#23936)"
+35,R4,hashicorp/consul,892451c189b266adf3d2a7ea4d4704475b1e1153,2026-09-28,connect: serve Connect leaf certificates over SDS so rotation is hitless (sidecars + terminating gateways) (#23938)
+36,R4,hashicorp/consul,6a3981ee35da6ed64f3448d3f91f8ed84edee359,2026-09-24,Iptable --> Nftable migration (#23785)
+37,R4,hashicorp/consul,c6011ea025eac3899a4c8daac0a3d569e225fb9e,2026-09-18,ui: Migrate Consul UI to the Helios Design System (HDS) (#23911)
+38,R4,hashicorp/consul,02e8de99fe0ed8362431358a0b185f4b15095796,2026-08-07,security: CVE fixes for SECVULN
+39,R4,hashicorp/consul,2f37d52916966da1ffe23b6015a8164d83fcd908,2026-07-20,ci: upgrade pnpm/action-setup from v4.1.0 to v6.0.9 in frontend workflow (#23747)
+40,R4,hashicorp/consul,e7447e01556b28361981c230b6233a4798572605,2026-07-16,Increase stale PR windows to 90/60 days (#23734)
+41,R5,hashicorp/nomad,49c5076311f0d231444b08dd1afd8849eb083e46,2026-11-04,core: ensure autopilot sees all servers (#28694)
+42,R5,hashicorp/nomad,6ba49752658fcb282dda3533de9a75a88a11c5fa,2026-10-20,Fix /v1/jobs/statuses pagination for jobs that share a ModifyIndex (#28178)
+43,R5,hashicorp/nomad,81504bce76b2b61e913ab711cb5836d7936903b8,2026-10-14,allocdir: do not archive symlinks that point outside sandbox
+44,R5,hashicorp/nomad,78a977b1ecd328bbedcabc8aba3c4a2c4e27e2db,2026-09-11,Update buf and protoc's to latest version (#28525)
+45,R5,hashicorp/nomad,88a99b071c01c7f19f8325cffc88b376ade7124c,2026-09-11,core: ignore NomadTokenID when comparing job specs (#28519)
+46,R5,hashicorp/nomad,1327c26407d6cd700bc8dbc28a0e97f0f4916923,2026-09-11,system deployments: cancel older deployments even if inactive (#28545)
+47,R5,hashicorp/nomad,58baa4bcd7b105d1a9fcb013ac209483b653bfc3,2026-09-02,Restore old version of buf
+48,R5,hashicorp/nomad,280ddd84b2e81b875ac02934f28be67f6baa5262,2026-08-03,checks: use SHA256 for Nomad native service check IDs (#28361)
+49,R5,hashicorp/nomad,33b9e469ba68387a0d4a2be8d58d6058eeb70890,2026-07-31,admin: Remove tours and vscode dirs and update gitignore. (#28353)
+50,R5,hashicorp/nomad,d5238a02990de4e0e6fa523b0d3370de5a8ce684,2026-06-19,[NMD-1383] Include secrets in the task memory resources. (#28140)
+51,R6,hashicorp/vault,52f56d5493764349cc1eece180bb2d1433044f5d,2026-11-23,Backport [UI] Ember Data Migration | VAULT-49943 | Final Cleanup 3-4/5: Delete Scaffolding and Remove Packages into ce/main (#21060)
+52,R6,hashicorp/vault,a6d7dd0d8b4bb26f39a107f23ba28c1c5569a471,2026-11-20,VAULT-40694 Migrate go-version check to pipeline (#20547) (#21023)
+53,R6,hashicorp/vault,1be8f304c272982c9cd98cffb8165186f6f555f6,2026-11-19,[Vault-51139] Implement in-progress lock for billing overview refresh (#19967) (#20944)
+54,R6,hashicorp/vault,27209a29efc44ab3d9507f5259beb6d4d2cc6ffb,2026-11-18,fix(css-rules): remove stale css rules resulting from removal of the EmptyState component (#20953) (#20955)
+55,R6,hashicorp/vault,c182a28173feac74fdda9cf7fd686bd416ed1daa,2026-11-17,[UI] VAULT-50917 Core pages: block TTLs larger than Vault supports (#20897) (#20913)
+56,R6,hashicorp/vault,116009709cd07b8bb3343a609385d0f34cfe0dc0,2026-11-16,[UI] VAULT-50917 Secrets engines: block TTLs larger than Vault supports (#20776) (#20871)
+57,R6,hashicorp/vault,c959f36bde2b1933135c6879c1f2979eedb56fb4,2026-11-12,[VAULT-41719] release: Cleanup of backport labels (#20660) (#20777)
+58,R6,hashicorp/vault,ea6eb68957b534b5209a0c31a6105f4c26624294,2026-11-12,Implement stream status tracking on all nodes (#19747) (#20610)
+59,R6,hashicorp/vault,9abd7b9caf719fe4e7cc1d390186ada357bf2c8b,2026-11-09,Backport [VAULT-52046] pipeline(sync): add sync policies into ce/main
+60,R6,hashicorp/vault,bb05da27b01864d6056d5ee2ef18c3c6d214d8ef,2026-11-05,[UI][VAULT-17344] Retire RadioCard component in favor of HDS Radio Card (#20492) (#20498)
+61,R7,apache/zookeeper,9dd41cd7d993f7004e87bc544c739218c7e24337,2026-06-16,ZOOKEEPER-5052: Fix stale thread write of primitive in JvmPauseMonitor
+62,R7,apache/zookeeper,e5dd60bf0512ccc1e090d99410a8da48623219da,2025-06-11,ZOOKEEPER-4925: Fix data loss due to propagation of discontinuous committedLog (#2254)
+63,R7,apache/zookeeper,69d95a256dd93a94fa211aeaa08b9e4f8d59beaf,2025-03-25,ZOOKEEPER-3766: Clean up bash scripts
+64,R7,apache/zookeeper,4f35790b30dd5918bcc02558716d124648966571,2024-02-09,ZOOKEEPER-4782: The installation guide in zookeeper-client/zookeeper-…
+65,R7,apache/zookeeper,880f6064183c216d56d8c3e46a655c2b143f6d5e,2023-06-16,ZOOKEEPER-4655: Communicate the Zxid that triggered a WatchEvent to fire (#1950)
+66,R7,apache/zookeeper,54cb5c39a445c63967ec7c3a46724fe87908440b,2022-04-06,ZOOKEEPER-4504: ZKUtil#deleteRecursive causing deadlock in HDFS HA functionality
+67,R7,apache/zookeeper,13fe0d0ffb9fd2c379b9b430aaaf9ee75acfceba,2020-10-30,ZOOKEEPER-3958: Update dependency versions and eliminate java docs wa…
+68,R7,apache/zookeeper,663081d249626d20d6a2cfa75396b2a3d4454085,2020-10-05,ZOOKEEPER-3953: Update hamcrest-library to version 2.2
+69,R7,apache/zookeeper,2bc0a932400e97c5cdb70b4eb1da4b2e0ad3375f,2020-03-26,ZOOKEEPER-3767: Fix several document invalid syntax
+70,R7,apache/zookeeper,42ea26b75105484ef0504396332c276952224158,2019-09-11,ZOOKEEPER-3145: Fix potential watch missing issue due to stale pzxid when replaying CloseSession txn with fuzzy snapshot
+71,R8,apache/kafka,1b9a148477b86f6f80c0e4f451692d3c90fc4e57,2026-11-29,KAFKA-21465 Upgrade Gradle from 9.8.2 to 9.9.3 (#24175)
+72,R8,apache/kafka,c219e006359fdded1f1e7abfce5985dbff91e905,2026-11-28,KAFKA-21668 Drop the dead version check in FetchRequest.Builder#build (#24405)
+73,R8,apache/kafka,e487d88812745efcf6188f97abf81547a6812cb4,2026-11-27,"KAFKA-21581, KAFKA-21582, KAFKA-21584: Recompute the target assignment when upgrading a rebalancing classic group (#24315)"
+74,R8,apache/kafka,a5e9e493bb2005c21e5e70577ea3556cedc9081e,2026-11-27,KAFKA-21585 Fix warning when stopping HttpMetricsCollector twice (#24365)
+75,R8,apache/kafka,2b4946e79d0eb8323c29618c8d7178dce4ab8c6b,2026-11-26,MINOR: Test stale task assignments in StickyTaskAssignor (#23962)
+76,R8,apache/kafka,19b61135aa626342c3402daba6c092f4e4b7fa2f,2026-11-25,KAFKA-21649: Do not assign partitions that no longer exist when upgrading a classic group (#24366)
+77,R8,apache/kafka,7c46508d6c1a6a7c9f757e9c087f6e00e053e460,2026-11-25,KAFKA-21648: Do not return stale assignments in DescribeGroups for a rebalancing classic group (#24364)
+78,R8,apache/kafka,5b648ca9cbeed3cebe553fba86c516b08bcaeb40,2026-11-20,KAFKA-20292 [14/N]: Implement assignor offloading for consumer groups (#23688)
+79,R8,apache/kafka,53f279fc5882c8644fbf378fea8929852348da6c,2026-11-20,KAFKA-20824 Add a unit test to verify the native image reflect-config (#23837)
+80,R8,apache/kafka,67f9286f114f8b03c8e128eca781952b152a103b,2026-11-17,KAFKA-15370: Support Participation in 2PC (KIP-939) (K/N) (#21735)
+81,R1,kubernetes/kubernetes,4ffa763ad2dfa03920c0dc0cc64c6e3133194bc3,2026-11-03,Skip up-to-date bootstrap RBAC objects using the initial Lists
+82,R1,kubernetes/kubernetes,15551a63eae7ccdfd8056aa60af5dd0e492cdec7,2026-11-02,Refresh cached Node UID when creating or verifying CSINode ownership
+83,R1,kubernetes/kubernetes,6593f19b2000d1c2c020c72fb6ded5ee1b7d0c7e,2026-11-01,pod-security-admission: KEP-5714: cgroup namespaces
+84,R1,kubernetes/kubernetes,2bee4320b0e41a0a85209ed515943f4d40f2170b,2026-10-28,KEP-3619: Drop stale supplementalGroupsPolicy TODO
+85,R1,kubernetes/kubernetes,874de41e801c0c21e5b34c6b36dc6d3170a5e4be,2026-10-23,scheduler: assume InitiallyScheduled=True of pod groups in the cache
+86,R1,kubernetes/kubernetes,b2c68cf95c5389e5fa348fe2081415932cbd9a43,2026-10-23,Remove deprecated feature gate AllowOverwriteTerminationGracePeriodSeconds
+87,R1,kubernetes/kubernetes,dcd9ead5f184fe1028b35cd1342852c55f9faeb3,2026-10-22,fix(scheduler): handle recreated pod group update events (#142950)
+88,R1,kubernetes/kubernetes,684ffad96df593dca0a97a435ea4ff3073f6aad0,2026-10-16,svm: keep CRD stored versions when a migration fails
+89,R1,kubernetes/kubernetes,8532934eab61a2ee971572115933fb2ddd01a132,2026-10-15,golangci-lint: verify expected results
+90,R1,kubernetes/kubernetes,278230c3f105b89448935f491e42fbb248ef03d5,2026-10-09,e2e: retry CockroachDB reads instead of failing on the first exec error
+91,R2,kubernetes-sigs/controller-runtime,8ad94f4c4bcd1442f5b1086f8bbe4a2a8b69576a,2019-06-19,Fix runtime/scheme type aliases
+92,R3,etcd-io/etcd,d166adac6cb57f82e50a4f2828180723b896fac3,2025-09-08,build(deps): bump actions/stale from 9.1.0 to 10.0.0
+93,R3,etcd-io/etcd,d545dfd4e6f58a2e55c8269343e29203de301091,2025-05-20,exempt help wanted label for stale action
+94,R3,etcd-io/etcd,216328bb3190d0f8543219f7882ec70871870a41,2025-05-19,Add Stale List traffic for antithesis
+95,R3,etcd-io/etcd,1399c066e092c8fc761aa6cabc6b1b22eab85637,2025-05-13,"remove stale probot, and replace it with stale action"
+96,R3,etcd-io/etcd,ce916fbb38154d51e65c52e12f56465fc9a97f00,2024-07-26,tests: remove Dockerfile
+97,R3,etcd-io/etcd,6103504d4b4650f5d65fcf75c83883a862172498,2024-03-08,Fix progress notification for watch that doesn't get any events
+98,R3,etcd-io/etcd,1b63b189ec174b5c39bb047cf5efb9ec94be9beb,2023-08-19,etcd-io/etcd #479 meeting is now on CNCF-funded Zoom channel
+99,R3,etcd-io/etcd,1663600bec8b8006fb303db8256b0cd362d37786,2023-06-19,tests/robustness: Validate stale get requests by replaying etcd state
+100,R3,etcd-io/etcd,96987d8b5e6a2c1346e526266529d9d3eeef58a7,2023-06-16,tests/robustness: Implement stale reads without validation
+101,R3,etcd-io/etcd,69793181082a85d7d790fa98b18769ae7c12f6ca,2023-06-14,tests/robustness: Make Range a proper request type to allow setting Range.Revision != 0 for stale reads
+102,R4,hashicorp/consul,c2cc6a1d1b69c4d9cbde07e78b4446ee791e4163,2026-06-09,fix(ci): increase max-issue budget for stale branch cleanup (#23648)
+103,R4,hashicorp/consul,958227ebd6c980acd7d611c289b4551c519ee39d,2025-11-04,Fix for WAN federation policy update in secondaryDC to retry when stale batch updates from lagging follower in primaryDC (#22954)
+104,R4,hashicorp/consul,31b88912061efe2bce3fd09eb6a7ba539ebe47c9,2025-08-29,chore:added workflow to delete stale branches (#22658)
+105,R4,hashicorp/consul,b8a92a774b218874f325bf1fe73ca62f8505d31e,2025-06-02,Update supported Envoy versions in ENVOY_VERSIONS file (#22370)
+106,R4,hashicorp/consul,5e9f02d4be220d74a2e07e79287f19f721b82b84,2024-04-15,[NET-8091] Add file-system-certificate config entry for API gateway (#20873)
+107,R4,hashicorp/consul,9f7626d50180f057f4361ebf33c1440be8150ac7,2024-02-14,Ensure all topics are refreshed on FSM restore and add supervisor loop to v1 controller subscriptions (#20642)
+108,R4,hashicorp/consul,fe678e9da1579de86727364f8f11eb73b010a411,2024-01-19,Sync cluster attributes from GNM to Link resource (#20158)
+109,R4,hashicorp/consul,7902ae20a1b98ca2072e0aae4de34d09b51729b8,2023-08-08,Upgrade test: remove outdated test and disable log due to verbosity (#18403)
+110,R4,hashicorp/consul,95f462d5f10571494760b7e64478846dc8741806,2023-05-15,agent: prevent very old servers re-joining a cluster with stale data  (#17171)
+111,R4,hashicorp/consul,cd80ea18ff2393b31eb689dbf6118a110d3390de,2023-05-11,grpc: ensure grpc resolver correctly uses lan/wan addresses on servers (#17270)
+112,R5,hashicorp/nomad,c6f64ed19d1716a24e9a3463824ae203d4d03c51,2026-05-27,ui: NMD 917 - UI not updating on region switch (#27886)
+113,R5,hashicorp/nomad,de6f280d6b06a9fcd24a9f8bd506ea6e3331a89f,2026-05-21,template: continue monitoring runner even with change_mode=noop (#28016)
+114,R5,hashicorp/nomad,cdcf3051e52ac358a66b1267e58d51345488657c,2026-05-13,CI: fix copywrite runner and headers (#27968)
+115,R5,hashicorp/nomad,a62eb2a35f0f15e8af65eb875525c2c245c9682a,2026-05-08,host volume: constrain plugin to plugin directory (#3958)
+116,R5,hashicorp/nomad,2a09fd62c23880ff306499ae03fe64628d82a23f,2026-05-07,protect logmon from symlink attacks (#3957)
+117,R5,hashicorp/nomad,375134e88aaf4846c96761778cc91ffbd689c627,2026-04-30, fix stale device allocator state after preemption (#27880)
+118,R5,hashicorp/nomad,f949b20357333a8b1198978e47fd40a7947186a0,2026-03-17,E2E: upgrade podman driver (#27686)
+119,R5,hashicorp/nomad,4b91c3407825c67312961dd12ab3dd5098e7d04e,2026-03-04,DHV: fix unmet claims handling for terminal allocations (#27613)
+120,R5,hashicorp/nomad,d1e23a071d83da32bb48d6fa9b3b58c5ec2b9f5c,2026-02-17,system deployments: fix scheduler write skew from stale snapshot (#27497)
+121,R5,hashicorp/nomad,5dc7e7fe2583030721dace2da6fbcdf64939d534,2025-07-30,Docs: Chore: Ent labels (#26323)
+122,R6,hashicorp/vault,59faf952ba9cf4adf2826fb15541a6b9994bdd60,2026-11-05,"[UI] VAULT-51437: Playwright skills, demo videos and recording cards (#20075) (#20481)"
+123,R6,hashicorp/vault,a46dc171eca41de4ea45c98053b4eda7e8704378,2026-11-04,[UI] VAULT-50917 TTL picker: flag values larger than Vault supports (#19805) (#20443)
+124,R6,hashicorp/vault,92fdd3e23e2f7f6009c49e8d9db2c4c4766841bc,2026-10-28,pipeline(go): add --workspace-modules support to Go modules sync commands
+125,R6,hashicorp/vault,1ce8cbcc1db589446af69d555b14f5992f822458,2026-10-20,Backport [VAULT-51586] pipeline: keep tools/pipeline out of CE go.work into ce/main
+126,R6,hashicorp/vault,c9c876abcd6255101fd2bb07d2b88cbe25fbc202,2026-10-05,Backport [VAULT-51028] ci: test every Go module against its own `go.mod` into ce/main
+127,R6,hashicorp/vault,ddad06b96093b21312269690add75a0bd4b5901d,2026-09-16,[UI] Ember Data Migration | VAULT-49914 | Storage and Raft Join (#18655) (#18708)
+128,R6,hashicorp/vault,6ef351c01b08fe946d5311d3450eebc83f107f65,2026-09-15,[UI][VAULT-49513] Self-managed LDAP static role support (#18649) (#18657)
+129,R6,hashicorp/vault,1e9556e0ff2e553474f1acd0221e3f5c576a7d18,2026-09-09,Add opt-in Bob Review CI gates (#18098) (#18422)
+130,R6,hashicorp/vault,cf43e162cdb6b83a0c3969fc5d1189d75bdf2c74,2026-09-04,UI: SE Catalog - fix stale search chip (#18369) (#18370)
+131,R6,hashicorp/vault,ab7035fb1a4fb7a468ec059b584948fa00d4263b,2026-09-02,scim and service token parity (#17820) (#18234)
+132,R7,apache/zookeeper,68c21988d55c57e483370d3ee223c22da2d1bbcf,2019-09-02,ZOOKEEPER-3056: Fails to load database with missing snapshot file but with valid transaction log file.
+133,R7,apache/zookeeper,f252c769206a9ed9688998a1608bcbd2840a90f4,2019-08-05,"ZOOKEEPER-3373: need change description for ""Single System Image"" guarantee in document"
+134,R8,apache/kafka,34ea45cf6ca81e6fad6d6e18c0bb366840c0f6e8,2026-11-17,MINOR: Make aclCache in StandardAuthorizerData volatile (#24276)
+135,R8,apache/kafka,85285f584874c594525e8cae47079ee7c26ed4ee,2026-11-17,KAFKA-21486: Don't fail streams heartbeat with user endpoint when topology is not ready (#24216)
+136,R8,apache/kafka,811611f74a8e2ac7d8435cf9396ca852f3869f8e,2026-11-17,KAFKA-21494: Add LeaderEpoch and StateEpoch to LastMirrorEpochsValue (#24259)
+137,R8,apache/kafka,5c73b87f21aac4ac464cfaee30fb51ff096b11a2,2026-11-10,"KAFKA-21458, KAFKA-21431: Update target assignment on classic heartbeats to consumer groups (#24108)"
+138,R8,apache/kafka,f008ee869c1584fabc03b34c6d23cea606446b02,2026-11-09,MINOR: Fix Javadoc in coordinator-common (#24144)
+139,R8,apache/kafka,9052057c8a9deac75a8dddcfc75fffba00692c58,2026-11-06,MINOR: Use orElseGet for the topology fallback in StreamsGroup describe (#24081)
+140,R8,apache/kafka,ccf5ec3721bd44b43db87ffa34a0b43ffe317bdd,2026-11-03,KAFKA-21376 Replace AdminUtils leader lookups with AdminClientTestUtils#currentLeader (#23990)
+141,R8,apache/kafka,72955baae98454c2df8689d5445ed65804399d01,2026-11-03,MINOR: Fix Javadoc and typos in group-coordinator (#24083)
+142,R8,apache/kafka,2bb14788544fee2392ac9df6dccf583a07a34c71,2026-10-30,KAFKA-21111 [3/N]: Promote the standby of an orphan on a member that cannot report its progress (#23794)
+143,R8,apache/kafka,193acb15db94950ed9f56cdb6066e849e01bf578,2026-10-25,KAFKA-18574 Sort test tables in JUnit summary by class and test name (#23945)
+144,R1,kubernetes/kubernetes,837cd324e15051a13547145cfa3edeee1339cc01,2026-10-09,Remove stale go.sum entry per hack/verify-vendor.sh on current master.
+145,R1,kubernetes/kubernetes,06472266965eb59572f3b88a16c7c5df065ced90,2026-10-09,test/e2e_node: trim the stale jenkins README notice
+146,R1,kubernetes/kubernetes,501055f935f24ec5f2ef914557eae724ea82ee57,2026-10-05,Retry kube-down GCE deletes until list confirms absence
+147,R1,kubernetes/kubernetes,3d19d03e40f63ae65f0d7a6369bf1e3362cf5fad,2026-10-02,scheduler: activate preemptor when last victim is already deleted
+148,R1,kubernetes/kubernetes,ba6de4fe1e952d7d780ef810311cf66758583686,2026-09-29,kubelet: kill containers concurrently
+149,R1,kubernetes/kubernetes,0f68015377e75e3ecf6b9e762ba45bb2add0ba61,2026-09-29,Cover stale read in correctness tests
+150,R1,kubernetes/kubernetes,893862863a32b1bf3cfce038430093c0c7e1b947,2026-09-18,core/validation: cover the ResourceQuota status.hard source fallback
+151,R1,kubernetes/kubernetes,1a39d08060714169ba7ae0af6485becdfb84df2f,2026-09-18,core/validation: keep stored ResourceQuota values out of update checks
+152,R1,kubernetes/kubernetes,02daae780ffab29df950b5c69a06355e8db476ca,2026-09-14,test/e2e/autoscaling: merge-patch CR status.replicas in GetReplicas
+153,R1,kubernetes/kubernetes,c59aae464863e04c728e9323cc772b84b0adec21,2026-09-10,kubelet: skip cgroup reads when the pod cgroup is gone
+154,R3,etcd-io/etcd,536953ec6c5d3f936d4fd1382b5fe8fb73aa543d,2023-04-07,tests: deflake TestV3WatchRestoreSnapshotUnsync
+155,R3,etcd-io/etcd,029315f57eea218a5da8dfab5d6b7e99d46cbead,2023-04-02,tests/robustness: Support running snapshot tests on older versions
+156,R3,etcd-io/etcd,0e48777190f951b06930a880f7997a89961fb01e,2022-12-15,changelog: added item to cover the rollback to fix 'auth invalid token and old revision errors in watch'
+157,R3,etcd-io/etcd,b13b19871f1f8eea5b6bd81c7156d367f4af3258,2022-10-04,update changelogs of 3.4 and 3.5 for handling auth invalid token and old revision errors in watch
+158,R3,etcd-io/etcd,2dcfa83094fa0f396c10467090d31208a574f920,2022-07-31,*: handle auth invalid token and old revision errors in watch
+159,R3,etcd-io/etcd,bce22b587c4ccc61a205b241488eac96a4f601f7,2022-06-13,"Use single ""stage/tracked"" label to prevent issue from getting stale"
+160,R3,etcd-io/etcd,a722827c96162d7d06e72cadfaed223793dc4d78,2022-04-20,Documentation: Update contributor guide and remove outdated ROADMAP.md
+161,R3,etcd-io/etcd,f71196d1135575c461b624846bec96cc3c7f2e78,2022-03-31,tests/common/lease: Wait for correct lease list response
+162,R3,etcd-io/etcd,793218ed2bfadaea235788b7e2cff2975eb34649,2022-03-07,update the confstate before sending snapshot
+163,R3,etcd-io/etcd,17fd2e72822146e9a486bb4c08ae620af0946052,2021-12-31,Disable auth gracefully without impacting existing watchers
+164,R4,hashicorp/consul,166d7a39e82e39f641f5f0053ed660ad1d7218e7,2023-05-05,docs: consistently name Consul service mesh (#17222)
+165,R4,hashicorp/consul,9a485cdb49fa3f56606493eb0746a51217e849ad,2023-03-03,proxycfg: ensure that an irrecoverable error in proxycfg closes the xds session and triggers a replacement proxycfg watcher (#16497)
+166,R4,hashicorp/consul,692a6edd7d98050771fadcd1ef528e8550f0dc19,2022-12-15,Upgrade test: test peering upgrade from an old version of consul (#15768)
+167,R4,hashicorp/consul,f52f3c5afcbe46f564a201d56f36210a0e4eff07,2022-11-18,Fix SDK to support older versions of Consul. (#15423)
+168,R4,hashicorp/consul,58c8a10b98d125531f9ca3b677eeb95f816382b9,2022-10-07,Fix outdated support email address (#14907)
+169,R4,hashicorp/consul,84b0f408fa086644be9696eaae8d7eea84593118,2022-09-28,Support Stale Queries for Trust Bundle Lookups (#14724)
+170,R4,hashicorp/consul,310608fb191557a508bb3f7d2c8f0e657f87ea90,2022-08-29,Add validation to prevent switching dialing mode
+171,R4,hashicorp/consul,6ddcc046136d4e5a6a5f05fb59afdac0e070f7d3,2022-08-26,Replace ring buffer with async version (#14314)
+172,R4,hashicorp/consul,f92883bbced22166c512bb8db3095d9d20a258c1,2022-08-16,Use the maximum jitter when calculating the timeout
+173,R4,hashicorp/consul,edbf9e2b9d198589a5f8424512be9afd70a3cc00,2022-07-22,docs: update enterprise licensing description
+174,R5,hashicorp/nomad,e13ceab85553c72d0b17dfe09d2aa1a197ca35cf,2025-07-07,host volumes: require allocs to be client terminal to delete vols (#26213)
+175,R5,hashicorp/nomad,c3e2d4a652624ca7c624675b197191ee20f08652,2025-03-07,E2E: remove outdated legacy token workflow tests (#25315)
+176,R5,hashicorp/nomad,3fd8a1ed8d9ebb5ce2b166266153909c63a3f290,2025-03-05,scheduler: prevent nil pointer ref when reschedule policy is missing (#24893)
+177,R5,hashicorp/nomad,cf0a0463644d57722a19c8af6f27a1401823aef9,2025-02-07,Module to upgrade servers (#24971)
+178,R5,hashicorp/nomad,08a6f870ad2b96c2514e83e9f30eea6523ea0ea4,2025-01-07,cni: use check command when restoring from restart (#24658)
+179,R5,hashicorp/nomad,24fa7439dffdccc0e4071d09dbc47e8325b4eae2,2024-12-16,cni: use tmpfs location for ipam plugin (#24650)
+180,R5,hashicorp/nomad,6be9a50626098cfc545233b5b68f0e3dc8c7ccf4,2024-11-18,vault: catch expired lease as fatal error (#24409)
+181,R5,hashicorp/nomad,4e7496d2469da56195ef30e6521dbc21569df20f,2024-11-12,keyring: Fix a panic when decrypting aead with empty RSA block. (#24442)
+182,R5,hashicorp/nomad,316430b094fd1637ce14a723a0c3441dfa94e0a9,2024-11-07,keyring: Fix a panic when decrypting aead with empty RSA block. (#24383)
+183,R5,hashicorp/nomad,483506873e3f5c0912c9d56ecf72437cfcae19de,2024-09-16,"Revert ""Pin body-parser to resolve an outdated dep problem (#23954)"" (#23970)"
+184,R6,hashicorp/vault,c1636d9592d4dc7bb2269c5afbd4067def626c3b,2026-08-25,Backport Remove HCL config duplicate toggle into ce/main (#16023)
+185,R6,hashicorp/vault,071f08c146d6d67825a210aa824c09a41ee95da1,2026-08-24,Vault 46594 Follower Nodes Connect To Control Hub (#17774) (#17979)
+186,R6,hashicorp/vault,bca4b86d96a5f8e66cb1f7762c6ab84e2becd3d6,2026-08-20,[VAULT-48637] Remove OAuth RS activation flag requirement (#17562) (#17870)
+187,R6,hashicorp/vault,507d18e66b9adefcc8672e02b60e85a3558250fe,2026-08-19,[UI][VAULT-49390]HDS upgrade 5.2.0 (#17799) (#17838)
+188,R6,hashicorp/vault,704484ad3340d21188332df9a8cc77c26ef04f38,2026-08-18,Vault 49132 Enroll Takes Hostname (#17599) (#17771)
+189,R6,hashicorp/vault,963f67119b3b0a31798616b951a5f287cef5d049,2026-08-17,[UI][VAULT 49249] Fix broken/stale playwright tests (#17714) (#17715)
+190,R6,hashicorp/vault,2574caa9ebb602f0cc5851b8cc440005df238b0c,2026-08-10,Copy api: account for the HTTP Age header when renewing leases through a cache into main (#17371) (#17441)
+191,R6,hashicorp/vault,ca2a73b73d9b67ef7a3dfb4728fd0f190d863fc0,2026-08-04,(enos) Implement AWS SDK Retry and Timeout Configuration (#17096) (#17212)
+192,R6,hashicorp/vault,277f11227854bb58c458ab3afae75ad32ed563fa,2026-06-08,SECVULN-44099: Identity Store Ownership & Namespace Enumeration (#14865) (#14943)
+193,R6,hashicorp/vault,2f4fe5345a0997cba6c69d1ca40e7795022c2734,2026-04-28,Backport fix: add timeout context around UpdateUser to prevent static role rotation hang into ce/main (#13971)
+194,R8,apache/kafka,ea6afaa4617b8168f060803c55e90f84230531e4,2026-10-23,MINOR: Track share fetch offset metadata per DelayedShareFetch instead of SharePartition (#23911)
+195,R8,apache/kafka,46dc4b51f74c1af6791c631635265c90aa6ee27a,2026-10-20,KAFKA-21280: Do not send stale bytes after a failed file read in SslTransportLayer.transferFrom (#23832)
+196,R8,apache/kafka,0d82450b0abc4dcefa68c0c17b4b33fc815838a6,2026-10-20,KAFKA-16304: Offline the log directory on a disk error in the zero-copy Fetch path (#23445)
+197,R8,apache/kafka,814cfa34ebd4b13e09b5eef7782f99bd82f1e9ea,2026-10-20,KAFKA-21181: Allow committing an empty transaction in TV2 (#23831)
+198,R8,apache/kafka,f2f91b11706804181cbee2e0fd9807b18e92dad6,2026-10-20,MINOR: Update documentation version references to 4.4 (#23869)
+199,R8,apache/kafka,dfd3dcab0756a8574105db4c159ed19d500bcef7,2026-10-15,KAFKA-21253: Always clear record collector offsets in closeDirty (#23791)
+200,R8,apache/kafka,eabf51855401498637395adc892c40c49b25cc87,2026-10-14,KAFKA-21274: Remove unused javax jaxb-api and activation dependencies (#23808)
+201,R8,apache/kafka,0661cd0bb4531c742586c2955183822b54c838ce,2026-10-13,KAFKA-21212: Fix rack ID removal on Streams static member rejoin. (#23705)
+202,R8,apache/kafka,394688481c7f8be008cf745c8d39f8d272e5c5ec,2026-10-13,KAFKA-21214: [2/N] Add the indexed group of the uniform2 assignor (#23732)
+203,R8,apache/kafka,9dfd65db3d5bb3297f29a4a5dea4207658511cd9,2026-10-08,KAFKA-21181: Return NOT_COORDINATOR from a stale transaction coordinator cache (#23630)
+204,R1,kubernetes/kubernetes,a9dab06fef6ac2ce53c44efd6fa5f5e12f996c82,2026-09-10,resource: clear the cached string when unmarshalling null
+205,R1,kubernetes/kubernetes,13e54c3f3bd6a1baafd6a15b841c64cd26fd4c32,2026-08-27,kubelet: cpumanager: add metrics tests for pod-level allocation restore
+206,R1,kubernetes/kubernetes,8728c0d6019ee1b26275ab64c511b1d405e43b09,2026-08-27,Fix Stale Cache NotFound Errors Triggering Unnecessary Reconciliation Retries
+207,R1,kubernetes/kubernetes,e4c0ed858ece8e53823de32542b3cd4bfacc12b5,2026-08-20,Add tests for stale readiness after container is replaced
+208,R1,kubernetes/kubernetes,d9cf69d74a25a209e79c7061ff86a14ab4b4b634,2026-08-19,scheduler: replace pkg/apis/core/validation dependency with local const
+209,R1,kubernetes/kubernetes,2a8291292e3090e7a712539699260dc2f2b80018,2026-08-16,Rename stale MarkDesireToDetach references in ASW tests
+210,R1,kubernetes/kubernetes,e8af3790b8a6731c0c8d27c20ccef531ce6b10e1,2026-08-14,kube-proxy: clean stale conntrack for deleted UDP services
+211,R1,kubernetes/kubernetes,3cbbdf254a765d39bd292e93655596440d885de6,2026-08-02,"kubeletplugin: join the socket cleanup error, not the primary one twice"
+212,R1,kubernetes/kubernetes,363ba74770aa769252ac1540919d3b077b4e8c73,2026-07-30,kubelet: cpumanager: add detailed tests for pod-level allocation restore
+213,R1,kubernetes/kubernetes,ea96f308ba9282268b65995fcfe63a9dc0e0764f,2026-07-30,kubelet: cpumanager: don't re-allocate restored pod-level CPU allocations
+214,R3,etcd-io/etcd,2a750a8dbaee89e4627e1038a752aa613ef83594,2021-08-28,*: implement a retry logic for auth old revision in the client
+215,R3,etcd-io/etcd,1a943350b00b74b6ee207ffe9431b0b357c84f18,2021-06-15,client: README: update to new go.mod paths
+216,R3,etcd-io/etcd,e51c697ec6e8f44b5a0a455c8fada484db4633af,2021-03-20,"raft: disable XXX_NoUnkeyedLiteral, XXX_unrecognized, and XXX_sizecache fields in protos"
+217,R3,etcd-io/etcd,f7a238999213449a139063cb63e2a940ad92b825,2021-03-04,Update version of certifi/gocertifi to get rid of WTF Public license
+218,R3,etcd-io/etcd,af4ef4ec04551229f59fbc4daec211a20bb0189c,2020-12-14,client/v3: clear auth token when encounter ErrInvalidAuthToken
+219,R3,etcd-io/etcd,07fbd24f3d748381d89ba178db028f2e728efefb,2020-12-11,[3.4.0] Documentation (learning-design_auth_v3) : Path to client.go outdated
+220,R3,etcd-io/etcd,15f507f6b543888eb721ead2fa3c1a72ad0b6d5c,2020-10-20,etcdserver: Fix 64 KB websocket notification message limit (#12403)
+221,R3,etcd-io/etcd,5404b44b15ed81091e740e9dc560aa78f5b8d123,2020-04-06,github: add stale issue close time (#11763)
+222,R3,etcd-io/etcd,be103ea55838bf469a176fa632edd2fb9e14d41f,2020-04-06,github: stale.yml initial commit (#11760)
+223,R3,etcd-io/etcd,d70600feca6477df3e01d90dc9d92176412cda20,2020-03-22,auth: ensure RoleGrantPermission is compatible with older versions
+224,R4,hashicorp/consul,319fe485613bed39784252f275f221d117235b78,2022-04-04,documentation for config auto reload feature (#12548)
+225,R4,hashicorp/consul,83720e5737eee36826c9b58152dac4e11a502b79,2022-04-04,add a rate limiter to config auto-reload (#12490)
+226,R4,hashicorp/consul,16b19dd82d112c15f113a052002aed78c6ba670e,2022-03-31,auto-reload configuration when config files change (#12329)
+227,R4,hashicorp/consul,2a56e0055b79d9ed29013431348a5e378a08bbc2,2022-03-07,proxycfg: change how various proxycfg test helpers for making ConfigSnapshot copies works to be more correct and less error prone (#12531)
+228,R4,hashicorp/consul,05a648f530b70832359841754f3be9d78635b42b,2022-02-28,docs: clarify consistency mode operation
+229,R4,hashicorp/consul,cd9d8d44a50b7ef92df3fb6a659319bc481d4167,2022-02-21,file watcher to be used for configuration auto-reload feature (#12301)
+230,R4,hashicorp/consul,fab47eb70f51a38d45a8fad62c96fbb273a4c9ce,2021-12-17,usage example given uses outdated arguments
+231,R4,hashicorp/consul,977be7749397d4fb81eb173f54608f1bd7caf633,2021-10-28,Fix back compat issues with UDS config (#11318)
+232,R4,hashicorp/consul,8aefdc31da7c38f1e72dc52e7ec254afcadbfc70,2021-10-25,Remove outdated partition label from test
+233,R4,hashicorp/consul,89884270866c1e3a7d5da4c7effd7efe4026d8ba,2021-10-08,docs: Remove Ambassador docs since they are outdated and link to Learn Guide (#11251)
+234,R5,hashicorp/nomad,51caca1a854b9f5e60584d09810a92c64af876eb,2024-09-13,Pin body-parser to resolve an outdated dep problem (#23954)
+235,R5,hashicorp/nomad,3f2729f7f5cfa3c9cdaa31286b5e3d48b2a10c09,2024-07-12,remove mentions of old versions of Nomad in various docs (#23567)
+236,R5,hashicorp/nomad,6589d7130b9c2e860981d09c146890ef14d8275b,2024-07-11,docs: remove mentions of 'new in Nomad X version' where X is an older version (#23552)
+237,R5,hashicorp/nomad,df67e74615476dc95cf759a520d644a9daeb9cb5,2024-06-27,Consul: add preflight checks for Envoy bootstrap (#23381)
+238,R5,hashicorp/nomad,6d806a993465ad566d0c3e56bb24c57d45321d8d,2024-05-15,services: fix data integrity errors for Nomad native services (#20590)
+239,R5,hashicorp/nomad,df865033494574de14da687c999d66b799899b21,2024-01-12,template: sandbox template rendering
+240,R5,hashicorp/nomad,7054fe1a8ced1ca2ff66513aad78702dc26167f4,2023-11-07,vault: always renew tokens using the renewal loop (#18998)
+241,R5,hashicorp/nomad,694a5ec19d91e263b4df5ef7394234b7fd274aa0,2023-10-27,docs: remove stale note about `generate_lease` from template docs (#18895)
+242,R5,hashicorp/nomad,3f9bd176879bd28718cb3f762f23ff6bbcd45f10,2023-09-29,client: prevent watching stale alloc state (#18612)
+243,R5,hashicorp/nomad,e73026dd4c2471e0731a122785b53664a2a99e3f,2023-09-28,client: prevent using stale allocs (#18601)
+244,R6,hashicorp/vault,b14431e63f9a2c0eef6f68bfc8af60c29ebe2413,2026-03-27,VAULT-43198 [2/7] JWT sys backend: Unit tests (#12875) (#13440)
+245,R6,hashicorp/vault,825a0edc488356f2e1e41fd32b8daa2fd944bda6,2026-03-24,Backport VAULT-43198 [1b/7] JWT sys backend: Engine refactor into ce/main (#13300)
+246,R6,hashicorp/vault,bcff969b2b23c23b9b8290a7eaa04c8908895572,2026-03-12,Fix JWT JIT standby write forwarding (#12883) (#12938)
+247,R6,hashicorp/vault,c499aa52886bdfec1e1040dde838c13f1c2cf795,2026-01-28,UI: Namespace Wizard (#11556) (#12053)
+248,R6,hashicorp/vault,e6ce95acd3ebd8543ff43ca9a9aa6c59f498884e,2025-07-23,Replace codemirror 6 code editor with HDS CodeEditor component (#30188)
+249,R6,hashicorp/vault,054e4a5ebd4705cab7ce8c0e18d1e1117866293d,2025-07-14,Update mongodb.mdx (#30914)
+250,R6,hashicorp/vault,5a321b8d96a20656173dbf2a749e752ac207fd13,2025-06-13,Docs: Update to Reflect Client Count Changes (#30798)
+251,R6,hashicorp/vault,3e9f84e666cae5942ec8f00136266c9ee815bec3,2025-05-20,[VAULT-36202] pipeline(releases): add `releases list active-versions` command (#30658)
+252,R6,hashicorp/vault,89ebef0b5e3cdf862ea3c0d505518a76e8282f23,2024-06-26,delete outdated yarnrc file (#27622)
+253,R6,hashicorp/vault,fab28995080b58e7e8a20ba382b15a594368a2ac,2024-05-29,Bump backoff/v3 to backoff/v4 (#26868)
+254,R8,apache/kafka,96e9416e4f4bb5321e58c87914ef1c20590de894,2026-10-03,KAFKA-19277 Add ConsumerGroupMessageFormatter for the console consumer (#23684)
+255,R8,apache/kafka,7a6029541a0538d8529ad69e2bce6012cc1fb229,2026-09-29,KAFKA-21159: Clear next offsets to consume on task close to avoid stale commit after revive (#23584)
+256,R8,apache/kafka,c28702c8a1cca89211b0bf6c0281943e6430e38a,2026-09-29,KAFKA-21161: Checkpoint consumed offset over produced offset for source-topic changelog stores (#23585)
+257,R8,apache/kafka,41a8c21f21eaaba267e7485be35ee400917a359f,2026-09-27,KAFKA-21138 Correct AlterConfigPolicy validate documentation (#23579)
+258,R8,apache/kafka,a62de3339fe865e4d5a0f398cead75633c6c0875,2026-09-25,KAFKA-21131 Use version-independent regex patterns for native image resources (#23582)
+259,R8,apache/kafka,91970ff8c39867ebb2d9b553f65594cdca162200,2026-09-24,"KAFKA-20898 PushTelemetry sets terminating flag on validation failure, permanently locking out client instance (#23094)"
+260,R8,apache/kafka,27f56cfc50d9afac2d036cdfda132a38a0a3cbd1,2026-09-24,KAFKA-21060: Make StickyAssignor aware of stateless vs stateful tasks (#23482)
+261,R8,apache/kafka,1a9b513a1dec8a7a0fc2a18a25c855ec24d040bb,2026-09-24,KAFKA-21076: Document the decompressed telemetry.max.bytes bound (#23465)
+262,R8,apache/kafka,30c3fb8ba3ace0980c1e3f622b58c0d8eafb4608,2026-09-23,MINOR: Isolate application IDs in foreign-key join test (#23533)
+263,R8,apache/kafka,40aae3683008bfb7f8bc9db2990613fb5c6aecb9,2026-09-22,KAFKA-21073 Enable SASL for the native image docker examples and sanity test (#23437)
+264,R1,kubernetes/kubernetes,11bc4e2f9f6bc35860ce31eb80bad5072457fbbd,2026-07-21,Fix flaky TestExternalJWTSigningAndAuth race condition
+265,R1,kubernetes/kubernetes,b09c40075d66b0fc8ebe86d2bd93e704ba483a1b,2026-07-18,/test: add MinimumKubeletVersion:1.37 to CTB conformance tests
+266,R1,kubernetes/kubernetes,78ca83a051344c9ad0c13b086863b62f64b3b2b9,2026-07-14,e2e_node: Handle containerd CRIU preflight errors
+267,R1,kubernetes/kubernetes,206512512213706c2c60b0e6cee19908b07265ca,2026-07-11,DRA: key the structured allocator counter caches by PoolID
+268,R1,kubernetes/kubernetes,7825e69ccea7da1b4bb17fc55d547658ec3f8311,2026-07-07,DRA: check for allocated claim before marking in-flight
+269,R1,kubernetes/kubernetes,eda7798e5a41bb255081bc44df702e0aeb6a87c4,2026-07-03,batch: regenerate protobuf for optional retagging
+270,R1,kubernetes/kubernetes,efa9bb55afbe8e536ec0227861848913cdaaa167,2026-07-02,Use assumecache in the PV controller to fix storeObjectUpdate races
+271,R1,kubernetes/kubernetes,55e2ab7d66ad132c0938c6bc80087efc972b23a7,2026-07-02,Support assuming written objects in AssumeCache
+272,R1,kubernetes/kubernetes,495f81169d8b2fe9e6e5dafd6b31fca1ae0483fa,2026-06-29,DRA resourceslice controller: fix update + delete sequence
+273,R1,kubernetes/kubernetes,73b40abed90b93fec7bf15e091681f195affd080,2026-06-25,deflake subPath stale bind-mount remount e2e
+274,R3,etcd-io/etcd,4e5314e9b530cfb2b4017b752d996effc1ded7bc,2020-02-08,doc: remove out-date introduction video link. (#11601)
+275,R3,etcd-io/etcd,c30c2e345b55c7166fefe781c2a7a68a35020082,2019-08-07,raft: let learners vote
+276,R3,etcd-io/etcd,e03962990731caaaac7cb8fd892f856086506753,2019-06-14,raft: use half-populated joint quorum
+277,R3,etcd-io/etcd,56f1bce161489bc6b2e04d755fafab6cb8a43102,2019-03-25,raft/doc: clarify the case of out of date term
+278,R4,hashicorp/consul,8f5e2a440b3a858b224a519ba3b2860386f76f14,2021-08-11,docs: remove note on ingress gateway hosts field needing a port number (#10827)
+279,R4,hashicorp/consul,7fe60e59898bc39a9dfa693d0e3ea76e26c8ae47,2021-08-05,telemetry: prevent stale values from cert monitors
+280,R4,hashicorp/consul,de3439b2cc0e051102cbf797af246a30d0d9b475,2021-07-20,api: remove client library tests for old API endpoints
+281,R4,hashicorp/consul,9fd352a821377f42ab5650ea0b2ed0bc89fa436d,2021-06-07,Migrate from GitHub HashiBot to GitHub Actions
+282,R4,hashicorp/consul,7cb3f326720eea64f229898e2aec5d14b07dec3b,2021-04-13,Convert new tproxy structs in api module into ptrs
+283,R4,hashicorp/consul,6b36ab744c0661cc45eaaac97ce4da2335706b28,2021-02-09,streaming: double the cache TTL
+284,R4,hashicorp/consul,9e54e897d7f2f4206bcefc295e948d7260da67a2,2020-11-19,remove stale entries and rename/define acl.resolveToken
+285,R4,hashicorp/consul,75cbbe27027671e42f9ddc03ca1b021e7471a8c4,2020-05-27,config: add HookWeakDecodeFromSlice
+286,R4,hashicorp/consul,f55e20a2f706acd7324f532bba410a3978593a8f,2020-05-07,"Allow ingress gateways to send empty clusters, routes, and listeners (#7795)"
+287,R4,hashicorp/consul,114a18e890b8e0e475935c4aefc7a357f9346d36,2020-05-05,Remove outdated comment
+288,R5,hashicorp/nomad,f25480c9e929c27476c8930f05832e8b96167660,2023-08-25,Ensure that the index processed by the client is at least as new as the last one processed. (#18269)
+289,R5,hashicorp/nomad,5d3639f3043e9751a12de1d992ab5b2b72423391,2023-07-21,ui: handle errors from unimplemented services (#18020)
+290,R5,hashicorp/nomad,8dca3632ffc2a73b07413139272daecc7ddec8f9,2023-06-23,docs: split out unsupported versions in changelog (#17704)
+291,R5,hashicorp/nomad,8c462ceff673656a3105d8036a5f554e63a4ba32,2023-02-17,docs: clarify sysbatch supports count (#16205)
+292,R5,hashicorp/nomad,ca847a195f2ffe8807fa2ec310d70302018519ff,2023-01-24,core: backoff considerably when worker is behind raft (#15523)
+293,R5,hashicorp/nomad,e2f912046b959644af120c58d056bec3750707b6,2023-01-03,command: fixup parsing of stale query parameter (#15631)
+294,R5,hashicorp/nomad,1584496d96a74a8f51e059b6fa878665e6af1864,2023-01-02,fix: `stale` querystring parameter value as boolean (#15605)
+295,R5,hashicorp/nomad,01c82202ed162131b804c2c531ebdd7e4a635f0e,2022-12-20,ci: remove lint workflow from circle (#15593)
+296,R5,hashicorp/nomad,5732eb2cd51ea6632cdcbaf1a716a5497058ca93,2022-10-21,keyring: fixes for keyring replication on cluster join (#14987)
+297,R5,hashicorp/nomad,98deb8d8a0cf47461b3d5abd754ef4c0ad1936b4,2022-10-03,internals documentation with diagrams (#14750)
+298,R6,hashicorp/vault,dced3ad3f02c04b91f9f68cb0e18c2c7514ad954,2024-05-15,[VAULT-26888] Create developer scenarios (#27028)
+299,R6,hashicorp/vault,52c0dc812bfcca63b05d1655a14df50be56f9ac4,2024-04-12,UI: Dependency bumps 1.17.x (#26346)
+300,R6,hashicorp/vault,ae31138aea1154e72764668a51a5242169922493,2024-03-27,"Only reload seal config when enable_multiseal is set, or is being disabled (#26166)"
+301,R6,hashicorp/vault,b112eb9877e7c45e63238e3a1b8da7a571867574,2024-03-22,Reload seals if necessary when a node gains leadership. (#26098)
+302,R6,hashicorp/vault,8cbab3b09f7551b680d3b850d1ec4370a09cedbe,2024-03-01,docs: update proxy auto-auth recommendations (#25746)
+303,R6,hashicorp/vault,a41852379b5b5424bb5d508e702c7ec2a8295820,2023-12-05,Document and augment tests that PKI accepts 8192 bit RSA keys (#24364)
+304,R6,hashicorp/vault,9735e41de2044044ceb4fc506bc25510f68480a7,2023-11-10,Read seal configuration info from storage during unseal process. (#23992)
+305,R6,hashicorp/vault,55414e6a733bc7d746618ddd0723bac38b90cc7d,2023-09-20,Update ldap.mdx - auth/ path missing from commands (#23184)
+306,R6,hashicorp/vault,d8c6d28ec755341473766c260b1b4934f503c9f7,2023-08-24,Add vault community changes for the Seal HA project. (#22515)
+307,R6,hashicorp/vault,22693692295c7dd4f95a6c9290b2a2eac4b78e1c,2023-08-15,docs: Update outdated vaultproject.io/docs/ links (#22162)
+308,R8,apache/kafka,32dd104fed7c47b18212f73fcdd1694d7ca27d3a,2026-09-10,KAFKA-20938: Complete stale JoinGroup/SyncGroup future on superseded classic-group request (#23174)
+309,R8,apache/kafka,f58e363954c0c3664d64cdad77248333925b93b1,2026-09-08,KAFKA-20025: Reload KRaft Raft controller-quorum SSL keystore on dynamic update (#23288)
+310,R8,apache/kafka,db6f7e3b532c6af0ad4ca08d5d257d431d80ceed,2026-09-03,MINOR: Remove stale flaky annotation for resolved KAFKA-15914 (#23340)
+311,R8,apache/kafka,1807f7e846e9ffb2293d3b7eb855ce088f70c9a6,2026-08-18,KAFKA-20939: Client applications broken by DNS resolution failure behaviour change (#23176)
+312,R8,apache/kafka,54fce551708722daae60bcec9aeecb671fea3945,2026-08-11,KAFKA-18628 Add node.id to the metrics reporter config override (#23097)
+313,R8,apache/kafka,fe886479351b712c43bbe6c440be7c836f26cb1a,2026-08-06,KAFKA-20765: Fix OffsetFetch stale-epoch retry spinning in dedup loop (#22747)
+314,R8,apache/kafka,373f4ea5ed178cd1b8ab7b88e4fe05f72f5a8648,2026-08-03,MINOR: Fix stale test command examples in README (#23069)
+315,R8,apache/kafka,01f50af8b8de007d2474e7035e27cd331b9132bb,2026-07-27,KAFKA-20253: Trigger rejoin on heartbeat thread AuthenticationException (#22073)
+316,R8,apache/kafka,cb2f143b0df9b692d6b3a8dacf9b99cec2b1cad1,2026-07-22,KAFKA-20673 Skip stale-leader lookup retry while the AdminClient is closing (follow-up) (#22529)
+317,R8,apache/kafka,234548262c574d1428a4a21bc0c734db689e4681,2026-07-16,KAFKA-18951 Correct topic name in client example docs (#22812)
+318,R1,kubernetes/kubernetes,be5d71b2ec4668d094afee2aece930c1f4b15aa0,2026-06-24,test/e2e_node: increase timeout for static pod multiple updates test
+319,R1,kubernetes/kubernetes,b83b3b39db5eee75af14cdb8d30cfc6899792ec2,2026-06-17,client-go: type-safe informers and indexers
+320,R1,kubernetes/kubernetes,68447e045fb485ffc5801dcc586d83a378ac6e95,2026-06-10,Embed V1 in V3 memorymanager checkpoint for forward compatibility
+321,R1,kubernetes/kubernetes,fd81afe040bae6e976f1dc843cdf3c96482471b3,2026-06-10,kube-proxy: clear stale conntrack entries for UDP services with no endpoints
+322,R1,kubernetes/kubernetes,05033bc8caee6247fb35c29d3e52ea0523bf9c12,2026-06-10,Update node-problem-detector to v1.35.2 and remove addon manifests
+323,R1,kubernetes/kubernetes,ceb27292b15f77b2f8fd0c148f6166c1e0008260,2026-06-09,Clear stale event slots in watchCache.Replace
+324,R1,kubernetes/kubernetes,1bc56741eb8c403ead0442a12a38ce755fbfd6ae,2026-06-06,Implement Exact RV LIST background load in write throughput benchmark
+325,R1,kubernetes/kubernetes,2fe49b0cd06a367b2eedc535fc51f0d8a8b1ecd6,2026-06-03,Fix job controller reporting active=0 during pod creation backoff
+326,R1,kubernetes/kubernetes,0e5d54a29a9ec86d7a61e2d4339b095f79364c48,2026-05-29,kubelet: clear stale memory.high on containers when MemoryQoS is disabled
+327,R1,kubernetes/kubernetes,a7bc155b0e750661ee3cdd2a587a9b00594a36a6,2026-05-23,fix: glusterfs stale mount path issue
+328,R4,hashicorp/consul,9cb7adb304a928d042e6896857a5bbdbf14be7ce,2020-02-10,add envoy version 1.12.2 and 1.13.0 to the matrix (#7240)
+329,R4,hashicorp/consul,01855d857905cfe7a66cd09f44bb6d441fd3f3a4,2020-02-07,Remove outdated TODO (#7244)
+330,R4,hashicorp/consul,4f5d5020b8c37bd8c802164f410d728a16329f4b,2019-12-16,dns: fix memoryleak by upgrading outdated miekg/dns (#6748)
+331,R4,hashicorp/consul,b1f10663f27e0180c86ae9bf92863f3be52dc70f,2019-10-21,Fix indention problems with stale.yml (#6663)
+332,R4,hashicorp/consul,ce8a27aedc62c5c2f6e934e88cfbe08587d09dcb,2019-08-27,website: Update middleman-hashicorp container and Gemfile.lock (#6374)
+333,R4,hashicorp/consul,f38da47c550757b1e688621cda33f2ecd3fff00b,2019-07-23,Allow raft TrailingLogs to be configured. (#6186)
+334,R4,hashicorp/consul,24a0f2bba2412ce0fafa7e702c927e5be7243ec9,2019-06-17,ae: use stale requests when performing full sync (#5873)
+335,R5,hashicorp/nomad,534869eb6730bf28ce2d54f84c55ae1dd0c874ef,2022-09-07,autopilot: deflake tests (#14475)
+336,R5,hashicorp/nomad,728f52980a0c7b7940deb638c35601a1adc7c948,2022-08-26,consul: allow stale namespace results (#12953)
+337,R5,hashicorp/nomad,14bcc74549ba48fc287f1eb0dd21ba22a98084c7,2022-07-19,core: add expired token garbage collection periodic jobs. (#13805)
+338,R5,hashicorp/nomad,5c6ba1cce6281a3671187168a0f7f123c062d0b4,2022-06-14,keyring CLI: refactor to use subcommands (#13351)
+339,R5,hashicorp/nomad,c1f57833c0646f77bc8e7bfd9ac776afd3656c5f,2022-06-10,build: rearrange go path order on windows
+340,R5,hashicorp/nomad,d91e4160da87a89781ce06e52895a30bf6429e60,2022-05-17,cli: update default redis and use nomad service discovery
+341,R5,hashicorp/nomad,3e0a1e19adaab95f0c0d009f71b4b730847f4f15,2022-04-05,Epic:  Evaluation Detail Sidebar (#12370)
+342,R5,hashicorp/nomad,9a82b63686344ff3a329fe52b087d57d14b496cb,2022-03-14,comments: update some stale comments referencing deprecated config name (#12271)
+343,R5,hashicorp/nomad,debffe2436970ff9ae630b88492c10113ade4db2,2022-01-24,csi: update leader's ACL in volumewatcher (#11891)
+344,R5,hashicorp/nomad,9d60df2ffcc0f9c7f4a49e930ad3d2e5ed9476f1,2022-01-24,csi: update leader's ACL in volumewatcher (#11891)
+345,R6,hashicorp/vault,a1a5be97e2e9c3fd581e5d0697ff3ab572f02540,2023-08-08,docs/db: fix outdated static role information (#22239)
+346,R6,hashicorp/vault,b8be31be9b83d6dc17eb9b3baf1c66095b096125,2023-08-02,Split Changelog into Smaller Files (#22141)
+347,R6,hashicorp/vault,4146561a8c915f300f3ba0b73c8a8addc44a9a75,2023-03-28,UI: Remove out of date blueprint (#19795)
+348,R6,hashicorp/vault,a23c7e63f9931576cd3abbda99a7311aef10f41e,2023-02-08,"Docs: Remove duplicated, outdated raft information (#11620)"
+349,R6,hashicorp/vault,e4766aa97439fd86c4e91adf46f76631a3656b3e,2023-02-01,Allow cleanup ssh dynamic keys host keys (#18939)
+350,R6,hashicorp/vault,aaf59e5aa0ab56c1b3a27106e652a97d45ff7a3f,2023-01-23,Add cross-cluster revocation queues for PKI (#18784)
+351,R6,hashicorp/vault,79c8f626c59ca11bb8e7f460d40b09f5e0cec76d,2023-01-04,Remove `generic_mount_paths` field (#18558)
+352,R6,hashicorp/vault,206db2f529a97a1e3e4173b7394bd9a0c0d06c9f,2022-12-12,[QT-436] Pseudo random artifact test scenarios (#18056)
+353,R6,hashicorp/vault,e1f7a7eac36dba1d4cf2ce4a1bd7208020795222,2022-12-06,Vault 8307 user lockout workflow oss (#17951)
+354,R6,hashicorp/vault,cddc57852965dab2d3126be94f75f2d78f2ae9b9,2022-11-10,Add automatic tidy of expired issuers (#17823)
+355,R8,apache/kafka,75e66426bf533b97898e7c558bd96712dd61c440,2026-07-16,KAFKA-20768: Add transactional and IQ isolation to time-ordered RocksDB stores (#22829)
+356,R8,apache/kafka,88425232ded74367a6b0fb94d31ac6ca233ec992,2026-07-14,KAFKA-20627: Add broker integration tests for topology description plugin (#22775)
+357,R8,apache/kafka,04d500a08961508703c311bbc1a673ff6b0e47bc,2026-07-09,MINOR: Fix streams group command options documentation (#22761)
+358,R8,apache/kafka,59596de362ba4d3b6e492681e2c8381393c63328,2026-07-03,KAFKA-20760: Stage position updates in InMemorySessionStore transaction buffer (#22745)
+359,R8,apache/kafka,569fdcb53e307f6c31e45efbe54d12899dcef078,2026-07-03,KAFKA-20760: Stage position updates in InMemoryWindowStore transaction buffer (#22744)
+360,R8,apache/kafka,360b381cfb743d348e84641ebeeaffc8ca99b066,2026-07-03,KAFKA-20760: Stage position updates in InMemoryKeyValueStore transaction buffer (#22743)
+361,R8,apache/kafka,be4d31c869ab56d8473d78b6512773cfb78b798b,2026-07-01,KAFKA-20655: Mark KIP-1331 RPCs stable before release (#22711)
+362,R8,apache/kafka,e409145cb396b61337922e65a56f98f434d641a7,2026-07-01,KAFKA-20753: Fix transactional status marker writes (#22716)
+363,R8,apache/kafka,71faeec8b04ffd5f02b4154ca6f05a073641e303,2026-07-01,KAFKA-20747: Remove stale staticMembers entry when a member changes its instance id (#22708)
+364,R8,apache/kafka,9dc859e957e0760bd290b35645d37a165940548e,2026-06-30,KAFKA-20710:  Share coordinator - Fence stale periodic jobs (#22603)
+365,R1,kubernetes/kubernetes,3c640e8b8ebc22e06b320a358fe45f4bf2ba9831,2026-05-19,features: refresh DeclarativeValidation gate godoc
+366,R1,kubernetes/kubernetes,7c824ea0515e08c63d3187daa0d448483fbf0752,2026-05-19,Remove stale OWNERS file
+367,R1,kubernetes/kubernetes,978acb12781e0d2b6cd016bb417d47097bf439f5,2026-05-15,embed V2 in V4 CPUmanager checkpoint for forward compatibility
+368,R1,kubernetes/kubernetes,12a654c8b02ec38c6077fe9efe6e28c5e9adbe2f,2026-05-13,fix(csi): preserve mount dir on NodePublish error during remount
+369,R1,kubernetes/kubernetes,ef208e79187d0a22f6280b8fb3e0012ffedaae11,2026-05-12,Assume iptables has -C
+370,R1,kubernetes/kubernetes,b622d5d2a2f01d813da078708cb9100298570b13,2026-05-12,hack: glob-remove all validation-gen outputs in update-codegen.sh
+371,R1,kubernetes/kubernetes,1f59ea104a17c68b92653ec8cee57c7f93d41e59,2026-05-11,Remove [Flaky] for green tests
+372,R1,kubernetes/kubernetes,85d3992ac1068e35329052506a1a01ec5bf703d9,2026-05-08,Clear stale MemoryQoS cgroup values at kubelet startup
+373,R1,kubernetes/kubernetes,5e8587c38046a63791cc5d403741ad888e92f423,2026-05-07,kubelet: Handle corrupted subpath mount points during container restart
+374,R1,kubernetes/kubernetes,fae25b2bb399cebfbd2fe92ede214f061ce9b257,2026-05-07,kubeadm: validate HTTP status when fetching cluster-info over HTTPS
+375,R5,hashicorp/nomad,072d3b6b7407e0bba3ebba8e4b4550a5e30eced1,2021-12-15,cli: ensure `-stale` flag is respected by `nomad operator debug` (#11678)
+376,R5,hashicorp/nomad,a946419adcf42a81c2645f0ed70f6b8d699d168b,2021-08-05,consul/connect: avoid warn messages on connect proxy errors
+377,R5,hashicorp/nomad,3165ae81129703181caae857f8d89bbacd97374c,2021-07-20,client: avoid acting on stale data after launch (#10907)
+378,R5,hashicorp/nomad,18d359f71dc3af2598bbd89cfcd025a12d4e3787,2021-07-06,Adopt go-changelog in Nomad (#10825)
+379,R5,hashicorp/nomad,7254fb34d1f678067bb4bdeb5a65fc01ff5a523f,2021-06-08,deflake TestNomad_BootstrapExpect and other leader tests
+380,R5,hashicorp/nomad,191144c3bf7cdd504b0cbd0e6f00139e6c97f346,2021-05-13,drivers/exec: enable setting allow_caps on exec driver
+381,R5,hashicorp/nomad,1bca427855f571a53bc54d99aebcfc2baf58f514,2021-05-06,Remove a stale note about 0.9 scheduler config
+382,R5,hashicorp/nomad,af00546d2d0fec82d828f5de3cb8d665293eaa98,2021-04-05,allow setting stale flag from cli to retrieve individual server license (#10300)
+383,R5,hashicorp/nomad,0af6e27eb7c39d63d7a32b40c9d86a6001465d93,2021-03-08,docs: remove stale release guide
+384,R5,hashicorp/nomad,d650863ddae365ba735ecb79fce69bf2372ac1db,2021-01-08,safely handle existing net namespace in default network manager
+385,R6,hashicorp/vault,327a08685b148e35ece727fcb44dd08f1c7a2071,2022-10-07,Update main to go 1.19.2 (#17437)
+386,R6,hashicorp/vault,9f3955bdbdf2db164de8088c6478e718895baca0,2022-09-19,Don't race for CRL rebuilding capability check (#17185)
+387,R6,hashicorp/vault,041d8372a5c9882de99a9a09d2988e4777b4c85f,2022-08-29,Support for generating Delta CRLs (#16773)
+388,R6,hashicorp/vault,dccc749c31b7ae6c94656f104137cd43231bb1d8,2022-08-23,"Enable periodic, automatic rebuilding of CRLs (#16762)"
+389,R6,hashicorp/vault,8c9b4a0f7d3f31d5888e9f8df1745cabeaa788ba,2022-08-15,Ignore EC PARAMETER blocks during issuer import (#16721)
+390,R6,hashicorp/vault,74d68e2a5b8f73ebf5ab0f6221193340aae487ce,2022-08-03,Allow old certs to be cross-signed (#16494)
+391,R6,hashicorp/vault,53bfb72eca50c262c992de782f7b91ef749b6250,2022-06-27,Add database plugin metrics around connections (#16048)
+392,R6,hashicorp/vault,106f548a41c5aa3a7310e1b53f2196f989913eff,2022-05-18,"Forward autopilot state reqs, avoid self-dialing (#15493)"
+393,R6,hashicorp/vault,9a4ac84fcd9bc9d6a7676d70ccfa8852cf907c6a,2022-02-25,Sync PKI API and FrameworkField descriptions (#14286)
+394,R6,hashicorp/vault,446648cba6ffece686977c9dccefa3785959b393,2022-02-02,"UI/Add CSV export, update history and current tabs (#13812)"
+395,R8,apache/kafka,6665a195014bd336cc972063b086ae4a0bcfe0d3,2026-06-16,KAFKA-20694: Fix share read leader epoch sentinel (#22581)
+396,R8,apache/kafka,bb7cc908aa645a191c83d699633717634420ae66,2026-06-10,MINOR: Add additional documentation for KIP-1035 (#22526)
+397,R8,apache/kafka,182fc91e52d774aca1333cbf5435f5d3f3fade0d,2026-06-09,KAFKA-20673: AdminClient partition-leader APIs hang when a cached leader has left the cluster (#22493)
+398,R8,apache/kafka,dd1b73a9f70c3c3032afa2de3d65665495707a01,2026-06-08,MINOR: Truncate cluster.json when generating in ducker-ak (#22500)
+399,R8,apache/kafka,9f19c795cf58cd037c2853b1592c6d0f71debf64,2026-06-07,MINOR: Note that formatted storage directories are not forward-compatible (#22429)
+400,R8,apache/kafka,3d1a16a28f8f0036f7404289d99cf5e33447e90d,2026-06-06,KAFKA-20663: Fix startup state manager close to release StateDirectory task lock (#22490)
+401,R8,apache/kafka,f6f8b7ba26ac77363a6e6559efdbc161d216f204,2026-06-06,KAFKA-20663: Return committed offset from newest segment first (#22491)
+402,R8,apache/kafka,5573d6c9d1f3658c6977f753a650e6ad1d33ccd3,2026-05-30,MINOR: remove stale zk comment (#22420)
+403,R8,apache/kafka,be8e1ec8ba0c19e053340866e5d7c794e351b4b6,2026-05-27,MINOR: Remove outdated note for streams group protocol (#22374)
+404,R8,apache/kafka,62db165d2af99c489010688fcaa4addf4c398964,2026-05-12,KAFKA-20444: [8/N] Extend TxnOffsetCommit integration tests to v6 (KIP-1319) (#22255)
+405,R1,kubernetes/kubernetes,9991d72c6b2dc3a19207adfae5b121214c5bf831,2026-04-30,Add circuit breaker approach to ensure leases are not stale in node controller
+406,R1,kubernetes/kubernetes,e9476c749183caf574b0dee09e3cb4d994b93e37,2026-04-24,kubelet: use FindActiveContainerStatusByName for init container actions
+407,R1,kubernetes/kubernetes,c34d0b4a5dbf49961314cd2d84ac32ece85ffb73,2026-04-22,DRA: tolerate 404 when deleting extended resource claim
+408,R1,kubernetes/kubernetes,4f562ad9a087da8e9586f75598ba3e09193c223d,2026-04-14,Retry discovery in aggregator test to fix stale GroupVersion flake
+409,R1,kubernetes/kubernetes,064f0956adbcf81958e95eb7fb6f78f3d88bcde3,2026-04-14,scheduler: address recreated pod review feedback
+410,R1,kubernetes/kubernetes,8d048bba8bb8b559e41ee6e1ed01bb5d3619a10b,2026-04-13,resourceclaim controller: skip retrying some errors
+411,R1,kubernetes/kubernetes,48c8f0deb1205acb106f1f6e21ae39bffb845b64,2026-04-13,scheduler: skip requeueing recreated pods on scheduling failure
+412,R1,kubernetes/kubernetes,83496be2ccf1b12143be8ff30ac2ea34da3d3b31,2026-04-13,Drop outdated TODOs
+413,R1,kubernetes/kubernetes,dc47d8840d349455add5bc8d1413a0d2fac28051,2026-04-12,scheduler: fix inFlightPods leak when pod is recreated during scheduling failure
+414,R1,kubernetes/kubernetes,4964f699db3be47598cc377637055a4776cc515f,2026-04-01,metrics-server: update to v0.8.1 and fix stale RBAC resourceName
+415,R5,hashicorp/nomad,4b8c8654cbed955cfd2524dcc18d8c7e7324f87c,2021-01-05,simple test to ensure that scaling endpoint methods support IsRead for stale read support
+416,R5,hashicorp/nomad,068d5a26033579f19a69fc1f12538830997d9cdf,2020-12-03,docs: clarify connect upgrade procedure
+417,R5,hashicorp/nomad,e6fd2583faebf28754b18dfd49f7e213a1d2a593,2020-11-24,client: always wait 200ms before sending updates
+418,R5,hashicorp/nomad,3826e23047b20bc9b7bcac6c6c9a37675d68742b,2020-11-13,scheduler: enable upgrade path for bridge network finger print
+419,R5,hashicorp/nomad,1af63e405e5371ff1307ad5d1272bec4b0912c36,2020-10-30,docs: remove outdated reference to template.allow_host_source (#9237)
+420,R5,hashicorp/nomad,6a9f322a31f6631c7a1a15a6f2576e9d0875ce4d,2020-09-17,e2e: documentation and minor tweaks to configs (#8912)
+421,R5,hashicorp/nomad,bdeb73cd2c51646abd92a703a08625c568c5e983,2020-09-04,consul/connect: dynamically select envoy sidecar at runtime
+422,R5,hashicorp/nomad,c5a1649b017cbe1c6cacddae752bf7ba6012fdb0,2020-09-02,Fix several search-related issues
+423,R5,hashicorp/nomad,5d6617c2d8a5a493124ca85b0f4517e7163d0a8b,2020-06-19,Updated Nomad Resources Page
+424,R5,hashicorp/nomad,c70f2a126940c8ba8e08fe37a4bffdf5c42e213f,2020-06-19,"Revert ""client: defensive against getting stale alloc updates"""
+425,R6,hashicorp/vault,1f0e0f24ee56683d2eb3ab40a8010ad090200005,2021-11-16,Fix startup failures when aliases from a pre-1.9 vault version exist (#13169)
+426,R6,hashicorp/vault,20a0ad3508dfe71de13c3068152effd753dc5c33,2021-09-24,docs : Update GoLang library link in docs (#12567)
+427,R6,hashicorp/vault,ac56e5571dfe0c4166bf72def6045632da2d776b,2021-09-14,Allow signing self issued certs with a different public key algorithm. (#12514)
+428,R6,hashicorp/vault,f796bc9f4df692a53dd93d938e29dd4a90c1c2c5,2021-07-09,cockroachdb: Fix either incorrect or outdated info (#11512)
+429,R6,hashicorp/vault,43b09f27ccd9b081ce037e3d85d84b9b6863e988,2021-06-11,"physical/raft: Add a function that gets the offline, stale configuration (#11821)"
+430,R6,hashicorp/vault,ac239089b2430bd69a1cbe47f7593e9181085a93,2020-10-24,Fix outdated enable-versioning command usage in kv (#10212)
+431,R6,hashicorp/vault,7c7a769320aa1f7c7406da0d26ed12d00c9c0680,2020-04-02,Fix outdated comment about logical request path (#8653)
+432,R6,hashicorp/vault,a14ef84d9ce47443c244c01be8dc216824ebc06e,2020-03-12,Remove the versus section on the website. (#8538)
+433,R6,hashicorp/vault,f104af2955e85de86b9552ae1721b5924d34f343,2020-02-26,Fix identity token caching (#8412)
+434,R6,hashicorp/vault,35667f93a7afce915c4cd5fed99682918c46f60e,2019-06-19,Combined Database Backend: Static Accounts (#6834)
+435,R8,apache/kafka,ae03a1e456bb0ee101c6d2568501869c2be9d7ab,2026-05-10,MINOR: Fix outdated Javadoc link in AuthorizableRequestContext (#22230)
+436,R8,apache/kafka,7054bf2fc163089b0e4024bea36bb2843e6bfb55,2026-05-07,MINOR: Removed stale Javadoc comment (#22227)
+437,R8,apache/kafka,94b6886b12bf050ee4075584293355923e0223ac,2026-05-04,KAFKA-13499: Avoid restoring outdated records (#22115)
+438,R8,apache/kafka,d0e0ec478ca736895d4ff418002e93f1ff16ebe8,2026-04-27,KAFKA-20312: Handle null leader during OffsetFetcher regroup safely (#21760)
+439,R8,apache/kafka,402cb65ef1b16de5da328de2696e244ab48d809c,2026-04-14,"Revert ""KAFKA-13499: Avoid restoring outdated records (#21901)"""
+440,R8,apache/kafka,123ee9e45d7b040129660204b7b31c1c304d71cf,2026-04-10,KAFKA-20393: Fix stickyNode using stale IP when broker address changes (#21983)
+441,R8,apache/kafka,e4cd243abca0db8b2de1ef0862ebf94a7b9c8f5a,2026-04-09,KAFKA-20337 Make all GroupConfig fields Optional and clean up validation (#22003)
+442,R8,apache/kafka,5d03ccff57ed398f020e9394bf575735f21e69cc,2026-04-04,KAFKA-15529 Fix race condition between isConsumed and position updates in AsyncKafkaConsumer fetch path (#21476)
+443,R8,apache/kafka,f55073b570ff80d8e3eaeabce48ec361b3cbf18f,2026-03-31,KAFKA-13499: Avoid restoring outdated records (#21901)
+444,R8,apache/kafka,4ea29da3ca1776f6870905eed015ef5751e4866c,2026-03-09,KAFKA-20273: Rebalance on classic group downgrade with stale assignment (#21663)
+445,R1,kubernetes/kubernetes,a4fe5e0295b68b640595b61921fcbad9ea47daf1,2026-03-17,test/integration/apiserver/discovery: give convergence more time
+446,R1,kubernetes/kubernetes,acf758ded88b3d20d6dc4049650c9cabac509c85,2026-03-06,kubelet/devicemanager: preserve in-flight device reservations
+447,R1,kubernetes/kubernetes,67441f2a113e584ebd21cdfc4ef0763e94eb8aba,2026-03-06,"Addressed comments. Change OnPodDeleted to only populate the name, namespace and UID of the pod object to avoid sending confusing, stale end state."
+448,R1,kubernetes/kubernetes,81633663a7ee9c7ad64b55bdb0dae341c078b58c,2026-02-27,csi: update CSI sidecar images in test manifests
+449,R1,kubernetes/kubernetes,bee62661ba95dc91f55f63d4794c071c82390118,2026-02-19,Remove stale NodeLease feature gate references from kubelet comments
+450,R1,kubernetes/kubernetes,53b163298d64c11e468ed0d6f49dd25ad871edae,2026-02-18,Add --tls-curve-preferences flag for configuring TLS key exchange mechanisms
+451,R1,kubernetes/kubernetes,2257cdc41328e1935cd21a0f4fad93e5a6463639,2026-02-10,remove unused env from common.sh
+452,R1,kubernetes/kubernetes,efe3667b6b0893e5575d0bdd2bdb195bd4fea287,2026-02-06,Add 404 handling for the statefulset controller pod deletion codepath
+453,R1,kubernetes/kubernetes,299471da26d39d099852fbc3da1b10f788236e55,2026-02-05,test: refactor extended resource test
+454,R1,kubernetes/kubernetes,3257020d454d3d9bb66c6fe71143897d9950520e,2026-02-02,Fix race condition in ResourceQuota e2e test
+455,R5,hashicorp/nomad,6dfca71b3baebcda616334a876881a70827ac728,2020-06-19,Add a key to the alloc table on the task group detail page
+456,R5,hashicorp/nomad,d5350c119ddb39c33b36f980e224064104de4c36,2020-05-29,Handle nil/empty cluster metadata
+457,R5,hashicorp/nomad,338fd20bd273cb25afbb6b79ac74bebd5e63075f,2020-05-11,csi: log fallthrough on invalid node IDs for client RPC (#7918)
+458,R5,hashicorp/nomad,f592dd9021d8310c788a959e6cc8546945c4da96,2020-04-30,csi: check returned volume capability validation (#7831)
+459,R5,hashicorp/nomad,77c7ed3de49a20be7707ce6b19bcefde1914b737,2020-04-22,UI: Update ember-fetch to 6.7.2 (#7713)
+460,R5,hashicorp/nomad,6f5610c9c48ca9a2f2432e055fb747e748e83d0f,2020-04-21,modify state store so that autoscaling policies are deleted from their table as job is stopped (and recreated when job is started)
+461,R5,hashicorp/nomad,aea212d34db1b245b2ec5ffb5e7bd0b42f4b8799,2020-03-06,"csi: CLI for volume status, registration/deregistration and plugin status (#7193)"
+462,R5,hashicorp/nomad,5aa4490ac64d7ed6e68099995f276f5762d25e2e,2020-02-17,"csi_endpoint: Provide AllocID in req, and return Volume"
+463,R5,hashicorp/nomad,f370e25843a2040aed5a64a522553e40c865d6c4,2020-01-31,CSI: Scheduler knows about CSI constraints and availability (#6995)
+464,R5,hashicorp/nomad,4813863215bab65e493147fc6c9fd34f0a78023f,2020-01-15,actually always canonicalize alloc.Job
+465,R6,hashicorp/vault,d6888b20f2c82a9be6a7f0c278f9d17b084fc263,2019-04-08,Remove out-of-date comment
+466,R6,hashicorp/vault,8bf831221582c51a67cd0d11195b9fb77a024a8c,2019-02-16,fix example that was out-of-date
+467,R8,apache/kafka,bed5adcec474f391e17e5e627cbc33eddf0dd1c5,2026-02-25,MINOR: Cache endpoint-to-partitions computation in streams group heartbeat (#21526)
+468,R8,apache/kafka,f07814e19c43223af170ec4fb8b2c44aefc760da,2026-02-13,MINOR: Fix documents in Getting Started (#21460)
+469,R8,apache/kafka,ee72f90742088b401af7572c7cb499394c0521f7,2026-02-10,MINOR: Fix SSL certificate verification failure in system test worker provisioning (#21431)
+470,R8,apache/kafka,5400a80de32178ef45734a4546368cb4c6f30fc2,2026-01-22,KAFKA-20059: Fix flaky ConfigCommandIntegrationTest testUpdateInvalidBrokerConfigs (#21280)
+471,R8,apache/kafka,da9e0ddb66fe200ae8938ea2bdb0233081888af4,2026-01-06,KAFKA-20026: Reduce the list metadata calls to RLMM during segment cleanup (#21213)
+472,R8,apache/kafka,59e4af3f2cb084cf1e8fb2946eca15de1fee1e10,2025-12-30,KAFKA-19970: Add configurable TTL for tiered storage index cache eviction (#21089)
+473,R8,apache/kafka,70be719f6a2bce66cd81450aedc7d540e232f282,2025-12-03,KAFKA-19950: Mark session stale when removed prior disconnection event (#21062)
+474,R8,apache/kafka,d0846bd2bc024c611ae092a747daca8c4d23859f,2025-11-03,MINOR: Remove out-of-date comments from GC record schemas (#20814)
+475,R8,apache/kafka,db1ee6343fe7d7cbb44aab469609ee27ba86592c,2025-10-18,MINOR: new checksum verification in gradlew (#20658)
+476,R8,apache/kafka,4cb5f1ca124b810b32fcef1ca23f00faf70603b6,2025-10-14,KAFKA-19661: Streams groups sometimes describe as NOT_READY when STABLE (#20600)
+477,R1,kubernetes/kubernetes,9dda58194a6ab19e0627973c6f8166a0d0f6c32d,2026-01-17,Update agnhost to 2.61 and etcd to 3.6.7-0 in test manifests
+478,R1,kubernetes/kubernetes,e83723ce2ca13c3899b5e13d1d449ec0c7ef1e38,2025-12-29,Add ignoreConversionErrors option to validation testing
+479,R1,kubernetes/kubernetes,c8f8bb83d1183043e845ec1d1b5e3f801794a7e9,2025-12-20,Update KAS apiserver network proxy to v0.34
+480,R1,kubernetes/kubernetes,720d648d2f964685ba1c419686678b2e92f09d65,2025-12-17,Remove outdated test for scoring zero request pods
+481,R1,kubernetes/kubernetes,38e08c231c89898c623a6860622747afd9eee63d,2025-11-29,kube-proxy: optimize conntrack cleanup with O(n) flow filter
+482,R1,kubernetes/kubernetes,a49bc6f2fbbd9b1a634d9224dac9828e2012b4ab,2025-11-05,kube-proxy/winkernel: fix stale RemoteEndpoints due to premature clearing of terminatedEndpoints map.
+483,R1,kubernetes/kubernetes,a85a9e13aa7dda62e962669cae5cf443ebe6f6b9,2025-10-23,chore: cleanup outdated comment
+484,R1,kubernetes/kubernetes,cb01a28df40235645c969eca9acbaae5e76e8900,2025-10-07,Ensure CSINode is owned by node when installing CSI drivers
+485,R1,kubernetes/kubernetes,69aca29e6def5873779cbd392bd9a1bad124c586,2025-09-17,Update kitten base image from agnhost:2.33 to agnhost:2.57 (#133818)
+486,R1,kubernetes/kubernetes,ed19492dc2bfb864d987707b03ee2ffbaa7f44f3,2025-09-12,scheduler/volumebinding: passive assume cache
+487,R5,hashicorp/nomad,94c60b4cfa5f9bc3a49fead4c39dd35b7d6f8018,2019-12-03,tests: swap lib/freeport for tweaked helper/freeport
+488,R5,hashicorp/nomad,460c766285a2d29e1d2a830e0f5571226d991b18,2019-08-26,docs: Update /v1/node/{node-id} example response
+489,R5,hashicorp/nomad,f3762abd998022a55931cbaf446d093023958f09,2019-08-02,make: always honor GO_TAGS in dev
+490,R5,hashicorp/nomad,3fb788b45b5496c1ccc4ce32dee3310097c94bd8,2019-07-02,Block rpc handling until state store is caught up
+491,R5,hashicorp/nomad,2e1978eb1fa274a24432f4b07076fe58789c83fc,2019-06-29,client: defensive against getting stale alloc updates
+492,R5,hashicorp/nomad,1d670f2d2466e8d3a278a8896ee9f10455fe4ea3,2019-06-06,nomad: include snapshot index when submitting plans
+493,R5,hashicorp/nomad,4b54e27841736f9b185ea0de2c9177edbf0f1782,2019-05-07,stale allocation data leads to incorrect (and even negative) metrics (#5637)
+494,R5,hashicorp/nomad,ed793b4e443b84f6f95b223a3bfcb49c353d811f,2019-03-01,chore: Setup probot/stale
+495,R5,hashicorp/nomad,08864d5ea50ce0a65a00507634e664c5f2d72a47,2019-02-02,plugins: update hclutils test
+496,R8,apache/kafka,cc9702ae77e793adf4540c43dc1f928851c2853a,2025-10-11,MINOR: Remove outdated license header comment in wrapper.gradle (#20678)
+497,R8,apache/kafka,90087e416b051433029dc33326c5e744c5a9710d,2025-10-10,KAFKA-19776: Fix log values for leader epoch (#20676)
+498,R8,apache/kafka,efc37732e57516371ca00a921349ae33eb164ab0,2025-10-08,MINOR: Update all github actions to latest version (#20649)
+499,R8,apache/kafka,8ba41a2d0dfac115422ff8eb485a7ce00dd7ff84,2025-09-16,MINOR: Expose internal topic creation errors to the user (#20325)
+500,R8,apache/kafka,af2a8db3c663895c47102ca623d877e484c9ab2f,2025-09-12,KAFKA-18105 Fix flaky PlaintextAdminIntegrationTest#testElectPreferredLeaders (#20068)
+501,R8,apache/kafka,639492cc0a7a56dd00cf02876223cb6795106c40,2025-09-08,KAFKA-15307: Kafka Streams configuration docs outdated (#20408)
+502,R8,apache/kafka,656242775c321c263a3a01411b560098351e8ec4,2025-08-17,KAFKA-15307: Kafka Streams configuration docs outdated (#20329)
+503,R8,apache/kafka,ea7b145860e17f9d90dd06cd983597f1c564b435,2025-07-09,KAFKA-19390: Call safeForceUnmap() in AbstractIndex.resize() on Linux to prevent stale mmap of index files (#19961)
+504,R8,apache/kafka,9df616da76b3db01fdd2fbe0ba8df45d73d9b969,2025-07-04,KAFKA-19397: Ensure consistent metadata usage in produce request and response (#19964)
+505,R8,apache/kafka,4e31e270ba9a98243a015f42ec3743375c0dd792,2025-07-04,MINOR: Update the docs for Metrics (#20094)
+506,R1,kubernetes/kubernetes,2ba1b66b57b77c712534dd1537cfaadaf19813c5,2025-09-05,Fix kubelet certificate reload when connecting by IP
+507,R1,kubernetes/kubernetes,66cd34b4b10cad7b856111cd02375165fea3f5b5,2025-09-02,Update windows/powershell-helper to Windows Server 2022 and PowerShell 7.4.5
+508,R1,kubernetes/kubernetes,da0e7384d5e18ac3f594e7de6a76d78b13089a1f,2025-09-02,- Update Nautilus test agnhost images from 2.33 to 2.56 - Update VERSION to 1.8 - Addresses issue #131874 for updating outdated base images
+509,R1,kubernetes/kubernetes,1578267ebef919c44943e7acc43768a509c7a578,2025-08-31,Update volume/iscsi base image from fedora:38 to fedora:42
+510,R1,kubernetes/kubernetes,73127eb86d05fe302ad7459d8116c40784cef961,2025-08-31,Update volume/nfs base image from centos:7 to centos:8
+511,R1,kubernetes/kubernetes,66fdbe105831e08b588dd01039a7e3130fd2d36f,2025-08-28,fix using stale pod when evict failed and retry (#133461)
+512,R1,kubernetes/kubernetes,5a718ca28cbb5c2b1f14fb231a31d8b76d586368,2025-08-26,remove stale Godeps filter from rsync
+513,R1,kubernetes/kubernetes,08bd33e0dc1f844453ea562b8f83de63ff08305c,2025-08-20,clean up outdated in-place pod resize todo
+514,R1,kubernetes/kubernetes,a3f242676cd4b4460b340551f439b968dd726388,2025-08-06,"Revert ""remove failing test that depends on expired credential, remove credential, add TODOs"""
+515,R1,kubernetes/kubernetes,8ace0fb89fbe5ae2e95b937f33c1a6d5f9b52d29,2025-07-28,"remove failing test that depends on expired credential, remove credential, add TODOs"
+516,R8,apache/kafka,d7745f55d9e93a63eb1544176bf2f64b0044072d,2025-06-26,MINOR: Clean up in ReassignPartitionsCommandTest (#20035)
+517,R8,apache/kafka,261e8613404096f062f7284ccca0e2ab849758cd,2025-06-23,KAFKA-19422: Deflake streams_application_upgrade_test (#20004)
+518,R8,apache/kafka,0b2e410d61970e66c6f73a18c75028df0a871777,2025-06-12,KAFKA-19367: Fix InitProducerId with TV2 double-increments epoch if ongoing transaction is aborted (#19910)
+519,R8,apache/kafka,bd939f56de3c464ac17f78df6511be90455352c3,2025-05-29,MINOR: Removed stale comment (#19848)
+520,R8,apache/kafka,86baac103b7d3910952307006059555eb173fdd5,2025-05-13,MINOR: Improve client error messages for share groups not enabled (#19688)
+521,R8,apache/kafka,c6496e0c5771faecb9dadb273092adc1f3252162,2025-04-17,MINOR: Cleanup 0.10.x legacy references in ClusterResourceListener and TopicConfig (clients module) (#19388)
+522,R8,apache/kafka,6430fb5d45cbf6edd89c36223ea97cf6dec18138,2025-04-10,MINOR: Add note that streams groups are in early access (#19434)
+523,R8,apache/kafka,6dd2cc70c386d8ef29e47c60af3c4341a53209a9,2025-04-07,MINOR: Clean up comments and remove unused code in RecordVersion and CreateTopicsRequestTest (#19342)
+524,R8,apache/kafka,a4375045d64aa86cf2ebbfe56b675fb85453b571,2025-04-04,KAFKA-19055 Cleanup the 0.10.x information from clients module (#19320)
+525,R8,apache/kafka,6f4d4255a6b6d2585d182db46228a0a13a9c5176,2025-03-31,KAFKA-18613: Improve test coverage for missing topics (#19189)
+526,R1,kubernetes/kubernetes,449763fb115f375020eb06c517383ed220a8e07e,2025-07-24,e2e: podresources: disable memory manager integration
+527,R1,kubernetes/kubernetes,45dfb46448a130482e9050664f9d7f7288c0b4b3,2025-07-07,Add TokenRequestServiceAccountUIDValidation feature gate with UID validation
+528,R1,kubernetes/kubernetes,11abb0042d2ec35c37bba13d7cff9693eeb400f2,2025-06-11,Fix outdated links in VolumeSource godocs
+529,R1,kubernetes/kubernetes,1f46b3fdbffa11ff1fd6bcc501b0da03da400bd4,2025-06-05,Clean backoff record earlier
+530,R1,kubernetes/kubernetes,bc56d0e45a24b24ca9727911a891275b81bae69b,2025-06-04,podresources: list: use active pods in list
+531,R1,kubernetes/kubernetes,b35c5c0a301d326fdfa353943fca077778544ac6,2025-05-22,e2e: Fix shadowed error in reboot test and clean up containers after reboot test (#131699)
+532,R1,kubernetes/kubernetes,8e9abfaf2172397cc1b3a22a545108d80f9d6ba4,2025-04-14,DRA: v1beta1 <-> v1beta2 conversion
+533,R1,kubernetes/kubernetes,0524c807864caa453bbc38f569f0e538615db6f7,2025-03-18,e2e/node: Remove outdated comment
+534,R1,kubernetes/kubernetes,ff640c3679a7dcf6734de5ee762d726f62132d5a,2025-03-12,Minor updates to kube-proxy topology code
+535,R1,kubernetes/kubernetes,ac6790450acef8b39574bdb9746360c5ec9dd9c5,2025-03-06,Move TestListOptions setup before we start API server
+536,R8,apache/kafka,71875ec58eb922773163c61335bcdb9980d4bf34,2025-03-21,KAFKA-18845: Fix flaky QuorumControllerTest#testUncleanShutdownBrokerElrEnabled (#19240)
+537,R8,apache/kafka,d171ff08a70f9fa8065e6661fcc1f3da092d7faf,2025-03-13,KAFKA-18858 Refactor FeatureControlManager to avoid using uninitialized MV (#19040)
+538,R8,apache/kafka,88a23dab3ea6f76cc32066066149ce7843bf24ab,2025-02-28,KAFKA-18844: Stale features information in QuorumController#registerBroker (#18997)
+539,R8,apache/kafka,d17fbe1af6f1b80cc514f74430fca90e1b2996f7,2025-02-26,MINOR: Remove old message format documentation (#19033)
+540,R8,apache/kafka,6aab304542c3c802722a0bc2f933bc1c58b8486a,2025-02-19,MINOR: Update upgrade notes for 4.0.0 (#18960)
+541,R8,apache/kafka,da3643c6b439faf664e8a013d166103b0e63a9ec,2025-02-18,KAFKA-18787: RemoteIndexCache fails to delete invalid files on init (#18888)
+542,R8,apache/kafka,35420eb11b6631ed74270d5b7c74cacd8678acb2,2025-02-18,KAFKA-18684: Add base exception classes (#18871)
+543,R8,apache/kafka,bf05d2c91439ad4218f30343215a7ce16b0dc2b4,2025-02-03,KAFKA-18672; CoordinatorRecordSerde must validate value version (#18749)
+544,R8,apache/kafka,48b522fe86984db32556e48b799e8797ae2236ba,2025-01-07,MINOR: Improve PlaintextAdminIntegrationTest#testConsumerGroups (#18409)
+545,R8,apache/kafka,669d8610a25a87bacd924f45ec6230a26721916c,2024-12-14,KAFKA-18228 The MetricsDuringTopicCreationDeletionTest should delete topics to ensure that the metrics are recreated (#18163)
+546,R1,kubernetes/kubernetes,a375b0aa3679d165d64129596e5e098cc12710d9,2025-03-04,Ensure CSINode belongs to current node on init
+547,R1,kubernetes/kubernetes,c4ea350ef6610d83148046129e28d0b362171b45,2025-03-04,"Add ""endpoints.kubernetes.io/managed-by"" label to Endpoints"
+548,R1,kubernetes/kubernetes,af89044a78c937d7ddf432751d4937b133b0661d,2025-03-03,conntrack: clean stale entries on endpoint port change
+549,R1,kubernetes/kubernetes,f001b3916d4775b75910c6ef65578cfeb4fa90a7,2025-01-14,Remove a stale comment in metaproxier.go
+550,R1,kubernetes/kubernetes,0f0f9d01c0db8906989616ccc1ef04175035ddf9,2024-12-11,remove out-of-date comments about version
+551,R1,kubernetes/kubernetes,7fe41da5221b215d097e930c6b7aa52e88324f66,2024-11-08,KEP-4603: Node specific kubelet config for maximum backoff down to 1 second (#128374)
+552,R1,kubernetes/kubernetes,6f07fa3a5e6ff3321b100d95cd4c0181055b4ca4,2024-10-30,DRA scheduler: update some stale comments
+553,R1,kubernetes/kubernetes,dba4e42a39f359ace183200325ff7f7d80a7a1a5,2024-09-03,bugfix: endpoints controller track resource version conrrectly
+554,R1,kubernetes/kubernetes,796ae44c08d47e82e3cd3f64b5bf2ac011685b38,2024-07-22,Return new PVC in WaitForVolumeModification to prevent stale comparison
+555,R1,kubernetes/kubernetes,9f36c8d718f4f8f663d456deabc20d8ee653e291,2024-07-15,"DRA: add DRAControlPlaneController feature gate for ""classic DRA"""
+556,R8,apache/kafka,d208abb38eac87e6cb534bb5eadbf4aedd3a9e06,2024-12-09,"KAFKA-18026: KIP-1112, document new config and update the Streams upgrade guide (#17906)"
+557,R8,apache/kafka,dbae448a052bd3d5f3c1293294a33497de213bff,2024-12-03,KAFKA-18137: Unloading transaction state incorrectly removes loading partitions (#18011)
+558,R8,apache/kafka,e9fd0437d56e5b7490d18a7af036afa519d3b83c,2024-11-20,MINOR: Increase operations for stale PR workflow (#17854)
+559,R8,apache/kafka,130bf1054b037d3fbc941dbf9e6d1276a8edfbad,2024-11-18,MINOR: some minor cleanups in the quorum controller. (#17819)
+560,R8,apache/kafka,a592912ec94b021a2bd7485abb9ebda02dc01766,2024-11-18,KAFKA-17663 Add metadata caching in PartitionLeaderStrategy (#17367)
+561,R8,apache/kafka,ad19d299300fc0511fc83a407aa5e6a330242762,2024-09-11,KAFKA-15073 Close stale PRs [2/n] (#17166)
+562,R8,apache/kafka,743e185c8bf6d1d548fe7041ce543c7c31388e68,2024-09-03,KAFKA-17450 Reduced the handlers for handling ShareAcknowledgeResponse (#17061)
+563,R8,apache/kafka,31f408d6da3648d2b226b31eeb35c735353ce777,2024-08-26,KAFKA-17382 cleanup out-of-date configs of config_property (#17000)
+564,R8,apache/kafka,246b165456df8e54fbacc68420876fb33727cfeb,2024-08-23,KAFKA-17359 Add tests and enhance the docs of `Admin#describeConfigs` for the case of nonexistent resource  (#16947)
+565,R8,apache/kafka,3ddd8d0a0ec02eab8d9083d341ece14961fc0d1c,2024-08-06,KAFKA-17262 Improve kafka-topics usage message (#16795)
+566,R1,kubernetes/kubernetes,6a6771b514f5c6abdb638600f8d85214702a2f7d,2024-07-12,svm: set UID and RV on SSA patch to cause conflict on logical create
+567,R1,kubernetes/kubernetes,b0f823e6ccd8a10b3893fc75011b9981af39285c,2024-06-25,remove the conntrack binary dependency
+568,R1,kubernetes/kubernetes,3bd975862a5d17f9462febc7838643b19ff4e8c3,2024-06-25,Fix endpoints status out-of-sync when the pod state changes rapidly
+569,R1,kubernetes/kubernetes,7b6237cf2799c57e8af9c927d51752dc8c9a20b0,2024-03-08,remove stale comment
+570,R1,kubernetes/kubernetes,6a361e1f36404e053eadc09e2e23c3ac3e62c8fa,2024-03-07,dra api: enable new CEL features by faking their version
+571,R1,kubernetes/kubernetes,4180284dc9736f8998da28b8645f9ae20a413b1c,2024-03-01,pkg/kubelet/userns: Remove outdated test
+572,R1,kubernetes/kubernetes,c7e48f1ebf521e4ba84db04be38c781d5cc408e2,2024-02-07,kube-proxy: flush nftables base chains on startup
+573,R1,kubernetes/kubernetes,1085c0b15a45456b7e004ac1f0a97671c689d478,2024-02-06,Bump sample-device-plugin image version
+574,R1,kubernetes/kubernetes,6726e656190128ae38d0f8f3083d1a8e6e29cdb1,2024-01-19,"Aggregated Discovery, mark stale before initial health check"
+575,R1,kubernetes/kubernetes,ca8c27c480fce142f19f5d6d82c69c87020239d6,2024-01-05,kube-proxy: do not delete previously stale but currently active chains
+576,R8,apache/kafka,5a602b2f86935f799e94918c7143820b3d46142f,2024-08-06,KAFKA-17235 system test test_performance_service.py failed (#16789)
+577,R8,apache/kafka,8aee314a4664bee46a351a21ec2ebb64a0d193e9,2024-07-15,KAFKA-16667 Avoid stale read in KRaftMigrationDriver (#15918)
+578,R8,apache/kafka,ede289db93f6d191319ec03af69542b44be34953,2024-07-10,KAFKA-17011: Fix a bug preventing features from supporting v0 (#16421)
+579,R8,apache/kafka,adee6f0cc11c37edaf7b47c1f77457d66e80ebe4,2024-06-25,KAFKA-16527; Implement request handling for updated KRaft RPCs (#16235)
+580,R8,apache/kafka,a599b89fe0fd167498cef864aa1d1ae3dfaa2c4a,2024-06-25,"Revert ""KAFKA-16275: Update kraft_upgrade_test.py to support KIP-848’s group protocol config (#16409) (#16441)"
+581,R8,apache/kafka,e2060204fead9aa03f611b76c543b6824f8eb26b,2024-06-19,KAFKA-15302: Stale value returned when using store.all() with key deletion [docs] (#15495)
+582,R8,apache/kafka,3e15ab98ec66257af4cbe1f2edc7dbcf8cc792f0,2024-05-17,KAFKA-16992: InvalidRequestException: ADD_PARTITIONS_TO_TXN with version 4 which is not enabled when upgrading from kafka (#15971)
+583,R8,apache/kafka,57d30d3450998465177f92516a41218dbe8d4340,2024-05-14,KAFKA-16699: Have Streams treat InvalidPidMappingException like a ProducerFencedException (#15919)
+584,R8,apache/kafka,0308543d596d564b68dcac371a8e3af69e06caea,2024-04-19,KAFKA-16082 Avoid resuming future replica if current replica is in the same directory (#15136)
+585,R8,apache/kafka,e798bed19808157ccae6503253a926653561bc0d,2024-04-06,KAFKA-16234: Log directory failure re-creates partitions in another logdir automatically (#15335)
+586,R1,kubernetes/kubernetes,f86249c68e6a5ddd30ddf53c60d23f8188fcd901,2023-11-27,kubeadm: remove outdated notes during upgrade
+587,R1,kubernetes/kubernetes,324816a883b0cdd016acd277617d41071b368a29,2023-11-14,dra: enable adding ReservedFor entries through strategic-merge-patch
+588,R1,kubernetes/kubernetes,4a4940694f40e8d74b73e8dfdfcec9c953e3fbfe,2023-11-09,remove stale comments
+589,R1,kubernetes/kubernetes,0cda42af7ab8b9b63d3b6ce1bf1c3766f15a2b00,2023-10-17,Unregister group path from apiserver when the group no longer exists
+590,R1,kubernetes/kubernetes,f718096b744b32b068c484e057c6b69ff1c11d99,2023-09-21,NoExecute taint should be added when a Node's ready condition becomes Unknown
+591,R1,kubernetes/kubernetes,2e5f17166b97e5511774d2c35a6d3f03e18181ea,2023-08-27,pkg/proxy: fix stale detection logic
+592,R1,kubernetes/kubernetes,02c59710eaa8fb1eed4f100121b854b13bc8a8b5,2023-07-06,Test the IptablesRulesTotal metric in TestSyncProxyRulesRepeated
+593,R1,kubernetes/kubernetes,75186b1c32a7e9e92ced270eb303a686315a5c44,2023-06-29,"Fix, deprecate apiserver_flowcontrol_request_concurrency_limit"
+594,R1,kubernetes/kubernetes,26801d6541af414f213b1bbacac08c9052ff9af3,2023-06-06,kube-proxy avoid race condition using LocalModeNodeCIDR
+595,R1,kubernetes/kubernetes,1b206399f6acb4ee98ec5d7f3bcb458a5d2bb51b,2023-05-22,fix using stale binaries in local-up-cluster
+596,R8,apache/kafka,a640a81040f6ef6f85819b60194f0394f5f2194e,2024-04-01,KAFKA-16323: fix testRemoteFetchExpiresPerSecMetric (#15463)
+597,R8,apache/kafka,aa0443eb607c2d1d3004312f55f7583102127cb8,2024-03-04,KAFKA-16285: Make group metadata available when a new assignment is set (#15426)
+598,R8,apache/kafka,9bc9fae9425e4dac64ef078cd3a4e7e6e09cc45a,2024-02-26,KAFKA-16258: callback to release assignment when stale member leaves group (#15415)
+599,R8,apache/kafka,77ba06fa620ad9cc42af92f42354661308676135,2024-02-21,KAFKA-16033: Commit retry logic fixes (#15357)
+600,R8,apache/kafka,14d5e170706be0b843d08147a1046fafb442f9be,2024-02-16,KAFKA-16165: Fix invalid transition on poll timer expiration (#15375)
+601,R8,apache/kafka,4169ac9f5dc819c0495247c2230e96581800b1c7,2024-02-02,KAFKA-16180: Fix UMR and LAIR handling during ZK migration (#15293)
+602,R8,apache/kafka,f7feb43af351efa25be37cb78814c19bd28a22a2,2024-01-29,KAFKA-14616: Fix stray replica of recreated topics in KRaft mode
+603,R8,apache/kafka,4874bf818aeb0b99348a811a2e040952f1230831,2023-11-28,KAFKA-15311: Fix docs about reverting to ZooKeeper mode during KRaft migration (#14160)
+604,R8,apache/kafka,db626a48042387d49983fc37e66728a7a3343aea,2023-11-28,KAFKA-15582 Unset the previous broker epoch if version < 2 (#14784)
+605,R8,apache/kafka,fade3d10ea07eea5d6076b8fb1b68e2db5ffec48,2023-11-28,KAFKA-15047: Roll active segment when it breaches the retention policy (#14766)
+606,R1,kubernetes/kubernetes,80b9c853613b4bbcc5607cea0dd7fea864a65d01,2023-05-17,belated cleanup of some kube-proxy stuff for old versions
+607,R1,kubernetes/kubernetes,399f09dde05ca29681acda5d3aa3bc4973705dd2,2023-04-16,proxy/conntrack: common function for cleaning stale conntrack entries
+608,R1,kubernetes/kubernetes,8d19c0002bb0b05744a21b997bf7ee3095024d25,2023-04-11,Add node check to vSphere cloud provider
+609,R1,kubernetes/kubernetes,fed7bb7c51e9f85db122ad6d111cb8326dce9f8a,2023-02-28,Plumb stale GroupVersions through aggregated discovery
+610,R1,kubernetes/kubernetes,832d6f0e19f13b9dd22b1fe9d705817e9e64f4f1,2023-02-24,kmsv2: re-use DEK while key ID is unchanged
+611,R1,kubernetes/kubernetes,ed98c1da6d5fd1382a97663038c0fedbc02ebf9f,2023-02-14,Fix legacy fallback stale for aggregated discovery
+612,R1,kubernetes/kubernetes,7bcc3e00fc28b2548886d04639a2e352ab37fb55,2023-02-13,client-go/cache: rewrite Replace to check queue first
+613,R1,kubernetes/kubernetes,4381973a4404a8a25c3076657349721bcb21d015,2023-01-23,"Revert (most of) ""Issue 70020; Flush Conntrack entities for SCTP"""
+614,R1,kubernetes/kubernetes,d901992eaef0b3b3a5689dca90c1af0b5a747a47,2023-01-22,Split out HealthCheckNodePort stuff from service/endpoint map Update()
+615,R1,kubernetes/kubernetes,a3b44b574fbbe049957378fdf52b418e63b40668,2023-01-12,cluster/gce: Fetch image from image family
+616,R8,apache/kafka,6b87c8529113939f3a3709603b6f37d733daf49a,2023-11-22,KAFKA-15886: Always specify directories for new partition registrations
+617,R8,apache/kafka,d46781d4db3f9330c64a01078b96637f75a02419,2023-10-11,KAFKA-15221; Fix the race between fetch requests from a rebooted follower. (#14053)
+618,R8,apache/kafka,6d762480c94d826a434eaa7b7688e22d92b28072,2023-09-07,KAFKA-15351: Update log-start-offset after leader election for topics enabled with remote storage (#14340)
+619,R8,apache/kafka,68b7031dc443b6f6b5dfac81316ab22fe250ec54,2023-08-28,KAFKA-14499: [4/N] Implement OffsetFetch API (#14120)
+620,R8,apache/kafka,0017bb3db5476479a9cfde2ec667949b6b001451,2023-08-23,MINOR: Fix typo in stale PR message (#14274)
+621,R8,apache/kafka,ffe5f9fbefcba0b2fe8808546e6fd0d02492f75f,2023-08-02,KAFKA-15272: Fix the logic which finds candidate log segments to upload it to tiered storage (#14128)
+622,R8,apache/kafka,dcabc295ec86b61c6d1420c5c54626eb4514bd93,2023-07-28,KAFKA-14048; CoordinatorContext should be protected by a lock (#14090)
+623,R8,apache/kafka,46a8a2877b18600abb608da5afcb3bef13e882f0,2023-07-26,KAFKA-15218: Avoid NPE thrown while deleting topic and fetch from follower concurrently (#14051)
+624,R8,apache/kafka,adacfea2d6c133c9bb2a7ac3891dc69eb6f91e03,2023-07-11,KAFKA-12525: Ignoring stale status statuses when reading from Connect status topic (#13453)
+625,R8,apache/kafka,16bb8cbb8c5f194b8bfeb1f83f68d9fec74f3523,2023-06-21,MINOR: Increase Github API operations for stale PR check (#13894)
+626,R1,kubernetes/kubernetes,d43878f970fc39a4ffc3208512a30635771aa859,2022-12-20,Put all iptables nodeport address handling in one place
+627,R1,kubernetes/kubernetes,d74b6b2cfa9bd2bc322750db9c42fb575e947982,2022-11-09,fix dropped subresources
+628,R1,kubernetes/kubernetes,6b9a381185cfdb3cc5fa7208bc42f047d019a8de,2022-10-18,kubelet: Force deleted pods can fail to move out of terminating
+629,R1,kubernetes/kubernetes,f5339fc1ec464f9b924d00fa5f41db9d3badac44,2022-09-25,Remove references to already deleted volume plugins
+630,R1,kubernetes/kubernetes,8a73e79777ceb9fa3677aca0e2e6312116434dd8,2022-09-08,Fix outdated code comments of proxierHealthServer
+631,R1,kubernetes/kubernetes,b2c39798f4cbf432547d70c30b7c2ea9a86c060d,2022-09-01,staging dra: use MutationCache in controller
+632,R1,kubernetes/kubernetes,e23f1a68affdee29c1580d8b02596c7372814e85,2022-09-01,Delete the cloud node IP annotation if it is stale
+633,R1,kubernetes/kubernetes,d9835ae9c4fe269697efa9f4f89828266428a2ba,2022-08-24,cleanup(scheduler): remove outdated comments on metrics package
+634,R1,kubernetes/kubernetes,f2e7211ab8f49868534908527e74627ecf198f1e,2022-08-23,delete stale code in kubelet volumemanager
+635,R1,kubernetes/kubernetes,b27ceebc93209b6eefaa80baeb33fe2e5e04b5d6,2022-08-16,Remove out-of-date comments
+636,R8,apache/kafka,4fe96ddfcca5a46e084a8be5704e1d4420ee1a31,2023-06-10,MINOR fix formatting in stale PR comment
+637,R8,apache/kafka,9637cc7a3210312fb28324c17513d095b53d8551,2023-06-10,MINOR: Enable schedule stale PR workflow (#13841)
+638,R8,apache/kafka,da22d03605e4258c344bb015667250b3d2b5adb9,2023-06-10,KAFKA-15073: Add a Github action to mark PRs as stale (#13827)
+639,R8,apache/kafka,c90a08c37e7568b6e348320450e76db291283edb,2023-05-19,MINOR: Fix the outdated comments of ConfigDef (#13710)
+640,R8,apache/kafka,8c88cdb7186b1d594f991eb324356dcfcabdf18a,2023-03-31,KAFKA-14617: Update AlterPartitionRequest and enable Kraft controller to reject stale request. (#13408)
+641,R8,apache/kafka,20e05695f950ea7d07d4fd69be356d81c3d21519,2023-03-11,KAFKA-14447: remove stale TODO comment (#13258)
+642,R8,apache/kafka,a54a34a11c1c867ff62a7234334cad5139547fd7,2023-02-17,"KAFKA-12468, KAFKA-13659, KAFKA-12566: Fix MM2 causing negative downstream lag, syncing stale offsets, and flaky integration tests (#13178)"
+643,R8,apache/kafka,ca80502ebe98cb91788a0e54d0d71499f6b0ef5d,2023-01-20,Update outdated documentation. (#13139)
+644,R8,apache/kafka,7a22c0c98f33ce0514ef93318bab322e84ba1e41,2023-01-19,KAFKA-14637 Fix upgrade compatibility issue from older versions to 3.4 (#13130)
+645,R8,apache/kafka,653e284fcce3f992a0e97d6551717e891df016d5,2023-01-18,KAFKA-13972; Ensure replica state deleted after reassignment cancellation (#13107)
+646,R1,kubernetes/kubernetes,dcc54dec19fa5f4605cf679af5289b173ce6015f,2022-07-28,Fix flakiness with kubectl wait tests (#111168)
+647,R1,kubernetes/kubernetes,4188d9b646a5742ca6520a992c488cd74196f51b,2022-07-26,Add worker to clean up stale DisruptionTarget condition
+648,R1,kubernetes/kubernetes,f180a3f265e57a7b18eaff33cd93375248f29e63,2022-07-05,Move the logic of file cleanup within each phase
+649,R1,kubernetes/kubernetes,7a2c6a432f9e8db8b84abe5607843429f8bff417,2022-06-28,Use checksums instead of fsyncs to manage discovery cache corruption
+650,R1,kubernetes/kubernetes,3b94ac228a85f414ea988f4537d358b9de10fded,2022-06-22,Don't force detach volume from healthy nodes
+651,R1,kubernetes/kubernetes,65b841c077e0d3282d28b9199aec72d23d045104,2022-06-08,Generate go.work files
+652,R1,kubernetes/kubernetes,23147ff4b37df4f49b9ac60e5ac2ad70bb927aed,2022-05-15,e2e: node: devplugin: tolerate node readiness flip
+653,R1,kubernetes/kubernetes,1aa58532c856b62453d47b54c0501810ff1372bd,2022-05-11,test: enable unit tests under test/e2e
+654,R1,kubernetes/kubernetes,19ae360af9738f836fa19ccaf09b493271fea7a0,2022-05-04,e2e: node: inline getSampleDevicePluginPod
+655,R1,kubernetes/kubernetes,1b5d8b0b9b6a706619c34d7a97fc144a941c851d,2022-04-02,Fix the nil pointer dereference for comformance spec validation
+656,R8,apache/kafka,b47d1950c73928b988a30ae08e55a82fad329096,2022-12-22,MINOR: increase connectionMaxIdleMs to make test reliable (#13031)
+657,R8,apache/kafka,43f39c2e602bc718609ba34ad15087810f76d382,2022-12-12,KAFKA-14379: Consumer should refresh preferred read replica on update metadata (#12956)
+658,R8,apache/kafka,be032735b39360df1a6de1a7feea8b4336e5bcc0,2022-11-28,KAFKA-14422; Consumer rebalance stuck after new static member joins a group with members not supporting static members (#12909)
+659,R8,apache/kafka,dc18dd921c1e6f94f19212f45a4f851b1894dbdb,2022-11-01,MINOR: Remove outdated comment about metadata request (#12810)
+660,R8,apache/kafka,63e6fdc9c4266116d67a9b1e91448612ea2b5254,2022-08-25,MINOR: Improve javadocs for offset retention (#12552)
+661,R8,apache/kafka,520f72995ddc5c687e364b83c7ace45f14fdd701,2022-08-11,KAFKA-14154; Return NOT_CONTROLLER from AlterPartition if leader is ahead of controller (#12506)
+662,R8,apache/kafka,62c2880a584dee52af52d74d7f0ec44475528c72,2022-08-09,KAFKA-14144:; Compare AlterPartition LeaderAndIsr before fencing partition epoch (#12489)
+663,R8,apache/kafka,f6ba10ef9c2c2d94473efd2fd596b172fcff494a,2022-05-21,MINOR: Fix flaky test TopicCommandIntegrationTest.testDescribeAtMinIsrPartitions(String).quorum=kraft (#12189)
+664,R8,apache/kafka,25ee7f147c8b798a881538f59ba7b8544fbb2b1a,2022-04-25,MINOR: Change `AlterPartition` validation order in `KafkaController` (#12032)
+665,R8,apache/kafka,a6d86b9998b4cdcdda40cedc5da2f7e695e39ee1,2022-04-13,MINOR: Verify stopReplica if broker epoch not stale (#12040)
+666,R1,kubernetes/kubernetes,587f4f04cc5fc18f4e85ed6a4a06bbf1bfee0496,2022-02-23,"kubectl drain: Generic ""declare a controller"" message"
+667,R1,kubernetes/kubernetes,906e6d4670695d6e1e91553c3ab8d24ba24781ec,2022-02-17,Stop publishing Pod ResourceVersion in Endpoints and EndpointSlice API
+668,R1,kubernetes/kubernetes,349900472a38a29fd6d85f7e4880d4f3d72ad6ee,2022-01-19,Avoid updating Services with stale specs Fix the bug that service specs in servicesToUpdate may have been updated by clients.
+669,R1,kubernetes/kubernetes,a3d5e5598290df09f4ffd5cf6813653a346c8f4c,2022-01-13,"kubeadm: only apply the new ""control-plane"" label during init/join"
+670,R1,kubernetes/kubernetes,43d8b3459baec794c8a3a858c04f1562a09886a3,2021-12-21,Add manually invalidate cache documentation into delete
+671,R1,kubernetes/kubernetes,c60f5e6dbc5cbcccfca180d100e82acf3faad71f,2021-12-09,mount-utils: Detect potential stale file handle
+672,R1,kubernetes/kubernetes,847b2e1085f9f642292da9f3f1a56ffb5366ab86,2021-12-07,kubeadm: avoid requiring a CA key during kubeconfig expiration checks
+673,R1,kubernetes/kubernetes,12eff56460d30bbf236ade75021d57efc41e01dc,2021-11-28,fix: syncPod outdated workflow comment
+674,R1,kubernetes/kubernetes,4d3a4ec80977198b9e3d92ae3a33a6ed02060842,2021-11-11,"Remove outdated metric IMPLEMENTATIONS, update links"
+675,R1,kubernetes/kubernetes,03de8024342dc2868a9edc1efe1181ae39850204,2021-11-10,e2e_node: unify device tests
+676,R8,apache/kafka,7a5f0cfaefb57cefa70c81d63c60316075c6dd97,2022-04-08,MINOR: Fix DescribeLogDirs API error handling for older API versions (#12017)
+677,R8,apache/kafka,4218fc61fedb02b78d35c88e56ab253baaf09f39,2022-04-06,KAFKA-13778: Fetch from follower should never run the preferred read replica selection (#11965)
+678,R8,apache/kafka,502f2caca4fca520a6b22191573112b3784f5e34,2022-04-01,MINOR: Remove some unused codes (#11935)
+679,R8,apache/kafka,17dcb8097c1983ca9d26c36f780b484fa7c86035,2022-02-04,MINOR: Update documentation and DumpLogSegments tool for addition of `deleteHorizonMs` in batch format (#11694)
+680,R8,apache/kafka,c219fba421fde142729a42da038a8e747b71cca4,2021-12-18,KAFKA-13419: Only reset generation ID when ILLEGAL_GENERATION error (#11451)
+681,R8,apache/kafka,f653cb7b5889fd619ab0e6a25216bd981a9d82bf,2021-12-16,KAFKA-13488: Producer fails to recover if topic gets deleted midway (#11552)
+682,R8,apache/kafka,1e459271d777e4721c3f7a36c5b4fbb2a5793f63,2021-12-10,KAFKA-12648: fix IllegalStateException in ClientState after removing topologies (#11591)
+683,R8,apache/kafka,06dfa54be758e8589e9ce9b2ee67c9721b5b0546,2021-11-17,KAFKA-12257; Consumer mishandles topics deleted and recreated with the same name (#11004)
+684,R8,apache/kafka,e8818e234a879d5ca45accba0121f43f45381f4a,2021-11-15,KAFKA-13111: Re-evaluate Fetch Sessions when using topic IDs (#11331)
+685,R8,apache/kafka,06e53afbefaf3ad1f64a49607775bbcc85edb81e,2021-09-08,KAFKA-13266; `InitialFetchState` should be created after partition is removed from the fetchers (#11294)
+686,R1,kubernetes/kubernetes,efeda3c32a04fc1bacde2af6338af36f4fcb1c6c,2021-11-05,fix: remove outdated ipv4 route when the corresponding node is deleted
+687,R1,kubernetes/kubernetes,909925b492a674bbadb8de9b694eef67cefabdb1,2021-11-05,kube-proxy: fix stale detection logic
+688,R1,kubernetes/kubernetes,22a951c09694f19d53a8b996c5ef7bf926379382,2021-10-29,proxy/iptables: Fix TestOnlyLocalNodePortsNoClusterCIDR
+689,R1,kubernetes/kubernetes,15ea255457f48cb3f06f1aadbccaeafed1099a98,2021-09-21,don't use a custom dialer for the kubelet
+690,R1,kubernetes/kubernetes,b970bb5fe0e768a04dadc317cc333fe21ca87afb,2021-09-06,e2e_node: Update GPU tests to reflect reality
+691,R1,kubernetes/kubernetes,768d69a423a6eace1a39679e9fb7171fa8bb696c,2021-08-06,add 'projects/' suffix if this library is used with an older version of the google api library
+692,R1,kubernetes/kubernetes,a2a22903bc03ba912eec73c1ed8213e84df3c25a,2021-07-29,delete stale UDP conntrack entries for loadbalancer IPs
+693,R1,kubernetes/kubernetes,de9cdab5ae3a2615dec4ad93854176d592670e62,2021-07-13,kubelet: Prevent runtime-only pods from going into terminated phase
+694,R1,kubernetes/kubernetes,eed37fa47d39b6a10846111c45bdbd11dd7ae1d2,2021-06-17,fix: cleanup outdated routes
+695,R1,kubernetes/kubernetes,3eadd1a9ead7a009a9abfbd603a5efd0560473cc,2021-05-19,Keep pod worker running until pod is truly complete
+696,R8,apache/kafka,02dc615c1e2139e1bc92bf2284fda2c740152a0e,2021-07-21,KAFKA-13096: Ensure queryable store providers is up to date after adding stream thread (#10921)
+697,R8,apache/kafka,13b2df733a963963b0275266eed2b5e156cd56a0,2021-07-16,MINOR: Default GRACE with Old API should set as 24H minus window-size / inactivity-gap (#10953)
+698,R8,apache/kafka,7beec14e5cd544882e3ca4095e6f5eb997309e58,2021-05-20,KAFKA-12789: Remove Stale comments for meta response handling logic (#10700)
+699,R8,apache/kafka,9dbf2226cdae4a30e44340a552613446c5053d87,2021-04-29,MINOR: clean up some remaining locking stuff in StateDirectory (#10608)
+700,R8,apache/kafka,ca166ea61b6a05b09178370656b6a5c7625970a0,2021-03-19,KAFKA-9189: Use MetadataCache instead of ZK during controlled shutdown to avoid hang (#10361)
+701,R8,apache/kafka,8bdab2e4cf0d6a1d4ff3bb3b30f9db22c146bd8c,2021-01-27,MINOR: Remove outdated comment in Connect's WorkerCoordinator (#9805)
+702,R8,apache/kafka,87df3b9e7da03b7670f5c9724e55e7a24ca9de19,2021-01-17,MINOR: Delete unused `jenkins.sh` (#9919)
+703,R8,apache/kafka,250c71b532605172693ada6ac93a68909fe0b2b6,2020-10-07,KAFKA-10564: only process non-empty task directories when internally cleaning obsolete state stores (#9373)
+704,R8,apache/kafka,4e65030e055104a7526e85b563a11890c61d6ddf,2020-10-07,KAFKA-10402: Upgrade system tests to python3 (#9196)
+705,R8,apache/kafka,f19cd6ca48ccd2971948c9589279bb8ee20e5d88,2020-08-24,KAFKA-10312; Fix error code returned in Metadata response when leader is not available (#9112)
+706,R1,kubernetes/kubernetes,b199047fa6496cca6871d565692016ac81b36466,2021-04-13,remove outdated extensions group test
+707,R1,kubernetes/kubernetes,91241eac9b7a7e62cc31e663147294bf6dc8f875,2021-04-07,Prune stale entries from OWNERS files
+708,R1,kubernetes/kubernetes,977e9f3b2ae2aa7713592a0e43c2f3a90c464286,2021-04-07,Remove stale entries from auth OWNERS_ALIASES
+709,R1,kubernetes/kubernetes,4c8be7793c6ccd2a0249b6f01798551bfbf723d5,2021-03-09,fix integration endpointslicemirroring
+710,R1,kubernetes/kubernetes,08948ca7798a507d09425eb83e583ce1bc9ed052,2021-03-08,Update AnyVolumeDataSource feature gate to beta
+711,R1,kubernetes/kubernetes,da6d5669b33127879bc549d609eef222fd315183,2021-02-27,Remove outdated TODO in node_affinity.go
+712,R1,kubernetes/kubernetes,adf28648cb32d17cd186a6c7e8b264419e6d0759,2021-02-24,docs: fix outdated enhancement doc link
+713,R1,kubernetes/kubernetes,8c06778a91e152ab62136ec74e5a150956a588c4,2021-02-14,cluster/addons/dashboard: remove out-of-date MAINTAINERS.md
+714,R1,kubernetes/kubernetes,2e7e075762f1787ad5d6a68a20036cba869c8b4d,2021-02-11,Remove outdated TODO in interpodaffinity
+715,R1,kubernetes/kubernetes,dea8e34ea747ea94cc263152114560b481d77b4d,2021-02-10,Improve the naming of the stale-conntrack-entry-tracking fields
+716,R8,apache/kafka,0f3622cc092b347bac903bad32898f83652087f4,2020-08-11,MINOR: Remove `PartitionHeader` abstraction from `FetchResponse` schema (#9164)
+717,R8,apache/kafka,36b273370dd840cc2bb6307f311f8952b886b323,2020-07-30,KAFKA-10282; Remove Log metrics immediately when deleting log
+718,R8,apache/kafka,598a0d16fa779cba9bb9ad0354236f269b2ff13d,2020-07-16,KAFKA-10257 system test kafkatest.tests.core.security_rolling_upgrade_test fails (#9021)
+719,R8,apache/kafka,831938952e47d4e65ae40c389e74756c596c6989,2020-06-26,KAFKA-10173: Fix suppress changelog binary schema compatibility (#8905)
+720,R8,apache/kafka,6abb913c6449113141582921340994c0d5e50839,2020-06-11,KAFKA-9841: Revoke duplicate connectors and tasks when zombie workers return with an outdated assignment (#8453)
+721,R8,apache/kafka,98cd4b8cab9f44ad27c6d538c21707d70d5f61af,2020-06-04,KAFKA-10089 The stale ssl engine factory is not closed after reconfigure (#8792)
+722,R8,apache/kafka,1672a75e1f04ce3b7cd4fa202942a8887cf811e1,2020-05-27,KAFKA-9724 Newer clients not always sending fetch request to older brokers (#8376)
+723,R8,apache/kafka,82f5efabc9249e0accf530a6a82afc2f32e65ec6,2020-05-20,KAFKA-8869: Remove task configs for deleted connectors from config snapshot (#8444)
+724,R8,apache/kafka,bd17085ec10c767bc82e6b19a3016cf5d50dad92,2020-04-27,KAFKA-9839; Broker should accept control requests with newer broker epoch (#8509)
+725,R8,apache/kafka,5c0fd36ee53052fa8a92dac1266fee3aaf16d7a1,2020-04-23,KAFKA-9823: Remember the sent generation for the coordinator request (#8445)
+726,R1,kubernetes/kubernetes,35fd9e833107f4f38642a9843542b433006384f3,2021-02-03,Remove duplicate link in container/securityContext
+727,R1,kubernetes/kubernetes,ed21a0e16c77da1f2454e238b94e9a4d3d3dd292,2021-02-02,kube-proxy: clear conntrack entries after rules are in place
+728,R1,kubernetes/kubernetes,1f4f78ac414b7a1666e908670c5e447015bdc6b9,2021-01-06,Fix stale object causing a panic on DELETE event
+729,R1,kubernetes/kubernetes,f273212c0bc81e18cd2f1bb86d3b02cd0dbf144c,2020-12-19,Update github.com/miekg/dns to pick up fix for CVE-2019-19794.
+730,R1,kubernetes/kubernetes,be131457efeb5c41f467fd340d9167a27b3f8488,2020-11-18,Remove stale analytics links from docs
+731,R1,kubernetes/kubernetes,1c2d446648662529282a3bb1528a6dbb50700fdb,2020-11-08,require APIServerIdentity to be enabled to run StorageVersionAPI
+732,R1,kubernetes/kubernetes,fdee7b2faade14cebb5156033f7d0e00ff6f1277,2020-11-05,Correctly fix clearing conntrack entry on endpoint changes (nodeport)
+733,R1,kubernetes/kubernetes,56106439cf79567862b1a57948cbd79409a16021,2020-11-03,node: e2e: bring up/down SRIOV DP just once
+734,R1,kubernetes/kubernetes,a7919225e209534ec8841911b1af8eef92568408,2020-11-03,Remove maximum volume limit comment which is easily outdated.
+735,R1,kubernetes/kubernetes,8160ecfd90284c333101a16bdccd79aacc86360d,2020-10-27,Don't clear the cached resourcelock when errors occurs on updates
+736,R8,apache/kafka,b02bdd3227f08eef78080ef471c0950a4f77e5fb,2020-04-09,MINOR: Only start log dir fetcher after LeaderAndIsr epoch validation (#8460)
+737,R8,apache/kafka,7f640f13b4d486477035c3edb28466734f053beb,2020-04-02,KAFKA-9776: Downgrade TxnCommit API v3 when broker doesn't support (#8375)
+738,R8,apache/kafka,ef1cd3490a591d6a2436a847688b317fe3d48344,2020-03-24,KAFKA-9752; New member timeout can leave group rebalance stuck (#8339)
+739,R8,apache/kafka,ff8c40ccb6aa9687a70976bc64eafef2b25d71a4,2020-02-10,KAFKA-9523: Migrate BranchedMultiLevelRepartitionConnectedTopologyTest into a unit test (#8081)
+740,R8,apache/kafka,ae0c6e58e5a2c545ba54eea5fb4d5dd103d237ff,2020-02-05,KAFKA-9261; Client should handle unavailable leader metadata (#7770)
+741,R8,apache/kafka,281ed90cd8f6d5221b4a87def8019a5b881898c8,2020-02-04,KAFKA-9492; Ignore record errors in ProduceResponse for older versions (#8030)
+742,R8,apache/kafka,790a39e353d957632b8296346890dbc8d4694255,2020-01-25,KAFKA-9254; Overridden topic configs are reset after dynamic default change (#7870)
+743,R8,apache/kafka,6dc6f6a60ddf7a70c394c147fbed579749d2abcc,2020-01-06,KAFKA-9324: Drop support for Scala 2.11 (KIP-531) (#7859)
+744,R8,apache/kafka,9fefe6aa6cc08937de51aa60af139c93d1dbad76,2019-12-16,KAFKA-9297: CreateTopics API does not work with older version of the request/response (#7829)
+745,R8,apache/kafka,5d0cb1419cd1f1cdfb7bc04ed4760d5a0eae0aa1,2019-12-08,KAFKA-9212; Ensure LeaderAndIsr state updated in controller context during reassignment (#7795)
+746,R1,kubernetes/kubernetes,880baa9f6f040b622babfb7da7cc20726bd652a9,2020-10-19,kube-proxy: log stale services operations
+747,R1,kubernetes/kubernetes,b7d9ff26d13045b4fa7e9ba64121f70e4c51c5a1,2020-10-07,Fix generate-internal-groups.sh for bash < 5.x
+748,R1,kubernetes/kubernetes,de02323a9d7be668ab1aca1e8edb8d2f68492030,2020-09-11,Ensuring EndpointSlices are recreated after Service recreation
+749,R1,kubernetes/kubernetes,53fef4a04598c3b1ee04c4930a29dbad5bb9ca63,2020-08-20,Remove outdated comment on wait.Until
+750,R1,kubernetes/kubernetes,dfe9e413d9fab9037a4c8b62ce3bdddd7b0d58da,2020-08-12,Keep track of remaining pods when a node is deleted.
+751,R1,kubernetes/kubernetes,e1542606c275129ebcb9ffdb67696f8cc9b638d6,2020-07-28,Updating EndpointSlice controller to wait for cache to be updated
+752,R1,kubernetes/kubernetes,358885660d17c6c3ad9590273df637fea56b47a7,2020-07-22,Fix instance not found issues when an Azure Node is recreated in a short time
+753,R1,kubernetes/kubernetes,23a3353a6a05bac29aa25d25baebc7fd83dd9522,2020-07-20,Requeue service after endpoint deletion
+754,R1,kubernetes/kubernetes,087682584d5e61883853f8eafc3b6339e8606c52,2020-07-06,Fix memory leak in endpointSliceTracker
+755,R1,kubernetes/kubernetes,0a869ac043c37728573f725ba2347c1b491de57e,2020-06-18,Use different resource versions each time
+756,R8,apache/kafka,82137ba52e52a7abb652d2774e9b54485ace1612,2019-11-06,MINOR: Fetch only from leader should be respected in purgatory (#7650)
+757,R8,apache/kafka,d9f0be45231fd19036095ccc544b3df304811724,2019-10-17,KAFKA-9004; Prevent older clients from fetching from a follower (#7531)
+758,R8,apache/kafka,c620b73883c675ef7c49cd87a5873b3f9da3a5e1,2019-10-09,MINOR: Fix stale comment in partition reassignment javadoc (#7438)
+759,R8,apache/kafka,c7efc3613c4a021ddaae314ca8226d04e6dd2080,2019-10-02,HOTFIX: don't throw if upgrading from very old versions (#7436)
+760,R8,apache/kafka,8818a7037dff8b099b2516460b34353ca0c38a2b,2019-09-28,MINOR:fixed typo and removed outdated varilable name (#7402)
+761,R8,apache/kafka,9829c726996f52bf02547951a13548ee4057e46f,2019-07-19,MINOR: Remove stale streams producer retry default docs. (#6844)
+762,R8,apache/kafka,a1808962e56eaaa3657298baad3fc09abcc49040,2019-05-24,KAFKA-8422; Client should send OffsetForLeaderEpoch only if broker supports latest version (#6806)
+763,R8,apache/kafka,4f110905975188d0855dc0c7b168724679aae97d,2019-05-21,HOTFIX: Fix recent protocol breakage from KIP-345 and KIP-392 (#6780)
+764,R8,apache/kafka,3ba4686d4d650f0f9155b2e22dddb192a5a56a6c,2019-05-02,KAFKA-7601; Clear leader epoch cache on downgraded format in append (#6568)
+765,R8,apache/kafka,3e8a10e7d9a9d5d3d29c8793e30d8401be1588ac,2019-04-18,KAFKA-7026; Sticky Assignor Partition Assignment Improvement (KIP-341) (#5291)
+766,R1,kubernetes/kubernetes,2baed83b5cc0b389770cc3c081677cd4498c8d01,2020-06-18,remove stale TODO after this PR: #92204
+767,R1,kubernetes/kubernetes,e6192a87af7368ff108b4ae2ca9f69a961c1b8b2,2020-05-28,Remove unused e2e test image config
+768,R1,kubernetes/kubernetes,a9b999c00d620ab826644d6679ad3d4a82cc8656,2020-05-26,remove out of date test config
+769,R1,kubernetes/kubernetes,28671fc4cf34e9e34eee545312c848ce40ab148b,2020-05-17,Clean up fairqueuing/interface.go
+770,R1,kubernetes/kubernetes,79963ac8fb6981f060187bfafb9779133dc5d0aa,2020-04-29,cleanup: remove stale comments
+771,R1,kubernetes/kubernetes,cbe2add5191b5824589f6ddd7aa64763992c7868,2020-04-23,pkg/api/testing: remove kubeadm references
+772,R1,kubernetes/kubernetes,59082e80e39f202df7ffefa359e309411e5313cc,2020-04-15,Add a test that checks if conntrack entries are cleaned up for UDP traffic
+773,R1,kubernetes/kubernetes,2e1a884bf3dd78b887c14c3f4a743314755105d8,2020-04-15,pkg/proxy: add last-queued-timestamp metric
+774,R1,kubernetes/kubernetes,6b5b8bb186f052abceb286e2348341f9ac98d4dc,2020-03-28,Delete unused `Builder` type from `kubelet.go`
+775,R1,kubernetes/kubernetes,6df4717259d09fd3fb1c4dbe146bc48d3c2093df,2020-03-25,remove outdated comment about go-criu version
+776,R8,apache/kafka,1bf1e46e7e7ea192019576a5ee613bcedd843e96,2019-04-08,KAFKA-8013; Avoid underflow when reading a Struct from a partially correct buffer (#6340)
+777,R8,apache/kafka,e62e23099b8de2414b2961e7d87be311e06db4e1,2019-03-06,Fixed docs regarding caching default (#6375)
+778,R8,apache/kafka,07d2cf2fdb0e3184ac2d5cdbc6b7f4ca94cfb828,2019-01-22,Fix Documentation for cleanup.policy is out of date (#6181)
+779,R8,apache/kafka,2c44e77e2f2056ee88b4b9cc8bac1f769748830a,2019-01-17,KAFKA-7738; Track leader epochs in client Metadata (#6045)
+780,R1,kubernetes/kubernetes,7cab5753deab2a73adcdb6f6e0694f9996ac5b4a,2020-03-10,Update code comment for NetworkPolicyPeer
+781,R1,kubernetes/kubernetes,d9f7a1f31142b5936e1c95f319f66e94c414c7e1,2020-02-18,Don't call delete for already deleted volumes
+782,R1,kubernetes/kubernetes,d827f2634ac91d507631b164b7d521541989681c,2020-02-14,update stale pause image comment
+783,R1,kubernetes/kubernetes,c2d3e54551e5cd84660b212b9f5bea2fdb64a43a,2020-02-10,EndpointSliceTracker should track updated resource version
+784,R1,kubernetes/kubernetes,598c279ecc078df87e745afdb5ef1279adfa4014,2020-02-08,tolerate when bazel shutdown errors out
+785,R1,kubernetes/kubernetes,34b942a41d71bee936d0c4d97388f01d0412801b,2020-01-15,Remove check for empty activePods list in CPUManager removeStaleState
+786,R1,kubernetes/kubernetes,06b44c76fd7c7a22a2b756d5bd582631a607a18e,2020-01-05,Correct comment around which integrations require cadvisor_stats
+787,R1,kubernetes/kubernetes,a8ba361fd6532de0b8c29da56b405b81c1bb26c4,2019-12-05,expect node to be recreated with the same name
+788,R1,kubernetes/kubernetes,1d3b6ece63604afb3b6e672f188eb34abc3fed4d,2019-11-29,Remove stale comment re making apiserver common names dynamic
+789,R1,kubernetes/kubernetes,044b315d6113c068bf0a635d2ade9189ab80fb92,2019-11-28,All check for instanceID
+790,R1,kubernetes/kubernetes,4c0c97d0db77aee06a654a4113b4e7422111895e,2019-10-07,Fix attachment of just detached AWS volumes
+791,R1,kubernetes/kubernetes,b81242b62eb405eb5c9d4681155d0660235ee7e8,2019-10-06,Remove stale comment about resyncPeriod
+792,R1,kubernetes/kubernetes,af56f257976b98fbf7b7f4cc16e2f5d5e9a47a61,2019-09-24,Only detecting stale connections for UDP ports in kube-proxy.
+793,R1,kubernetes/kubernetes,2830827442358235a729b39e5eed8ec6cda29e12,2019-07-31,Add support for removing unsupported huge page sizes
+794,R1,kubernetes/kubernetes,f58f126715a181c55b0e1fb00e623e1b58c1ac20,2019-07-11,Remove support for etcd2 from cluster/images/etcd image
+795,R1,kubernetes/kubernetes,d4c189d52b58be1098524968d4c5dbe4d642ed6b,2019-06-05,csi: Fix socket extension comment
+796,R1,kubernetes/kubernetes,6d9f4659d8712af1d23612b4d94d5a4dc0b8d5da,2019-05-30,Remove call to clear mount info if already set
+797,R1,kubernetes/kubernetes,c9f1b57b5b71de30e63cedeac459d3b0009cd6c2,2019-05-09,Reset extended resources only when node is recreated.
+798,R1,kubernetes/kubernetes,5e53522a9ef56f33d06c457c072c379131e127ef,2019-05-08,"In GuaranteedUpdate, retry on any error if we are working with stale data"
+799,R1,kubernetes/kubernetes,3853a0ecd942d460a5eb602b4f932415f977a92f,2019-05-02,GKE also requires SAR endpoints
+800,R1,kubernetes/kubernetes,eb4865fbe5e1b3ff987790d1d05fe2168e07b427,2019-02-24,Hack to ignore stale packages in godep
+801,R1,kubernetes/kubernetes,017f57a6b0cc052cfb041bf653f1ba984c6ec26b,2019-02-13,proxy: add some useful metrics
+802,R1,kubernetes/kubernetes,341c2c0d1fe13d36c44e41e29c21f46daa0073b8,2019-01-15,kubelet: handle recreated log files
+803,R1,kubernetes/kubernetes,cfc8ef51d1f57f6dab061fa26fbc14db5dde14e4,2019-01-08,Make volume binder resilient to races: scheduler change
+804,R1,kubernetes/kubernetes,e1a854b8394bc0ff33e6069c8167a79e817117de,2019-01-03,remove stale OutOfDisk condition from kubelet side
+805,R1,kubernetes/kubernetes,e6e3b78f7549d6bae33664af87bf34fd425528c3,2019-01-02,Remove outdated rollback step from CRUD deployment example

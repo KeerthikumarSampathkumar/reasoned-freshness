@@ -1,0 +1,122 @@
+{
+ "summary": {
+  "cases": 3,
+  "T-M1": 0,
+  "T-M1 cases": [],
+  "interpretation (METHOD section 2)": "time rule still untested: T-M1 = 0 with fewer than 5 qualifying cases"
+ },
+ "cases": [
+  {
+   "id": "HIVE-20349",
+   "project": "apache/hive",
+   "commit": "https://github.com/apache/hive/commit/ce36c439cd00bf516f6293750f8574f1d518cbe3",
+   "title": "segment location looked up at planning, queried later after a handover",
+   "mechanism": "T",
+   "T-M2 verdict (v0.1)": "caught at faulty line",
+   "errors": [
+    "[main:2] sink query_host needs data at most 0 ms old, but 'loc' (from broker_locations@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "errors_at_faulty_line": [
+    "[main:2] sink query_host needs data at most 0 ms old, but 'loc' (from broker_locations@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "errors_at_stale_use": [
+    "[main:2] sink query_host needs data at most 0 ms old, but 'loc' (from broker_locations@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "T-M1 time rule needed": false,
+   "T-M4 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "T-M3 fix (v0.1)": "not expressible",
+   "after_status": "fix not expressible (METHOD 5.4): it queries the old location, lets the node reject the query, and retries the next location and finally the broker; neither v0.1 nor v0.2 has an action whose rejection is observed and handled",
+   "T-M5 simulator before (violating runs)": "294/300",
+   "T-M5 simulator after (violating runs)": null,
+   "T-M6 verdict at 10x": "caught at faulty line",
+   "T-M7 before (v0.2)": "flagged",
+   "T-M7 before errors (v0.2)": [
+    "[main:2] sink query_host needs data at most 0 ms old, but 'loc' (from broker_locations@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "T-M7 fix (v0.2)": "not expressible",
+   "T-M7 simulator before v0.2 (violating runs)": "294/300",
+   "B0 flagged sinks (before)": [
+    "2"
+   ],
+   "B0 flagged sinks (after)": null
+  },
+  {
+   "id": "KAFKA-8341",
+   "project": "apache/kafka",
+   "commit": "https://github.com/apache/kafka/commit/46a02f3231cd6d340c622636159b9f59b4b3cb6e",
+   "title": "coordinator found, then moves before the follow-up request; the call fails",
+   "mechanism": "T",
+   "T-M2 verdict (v0.1)": "caught at faulty line",
+   "errors": [
+    "[main:1] sink group_request needs data at most 0 ms old, but 'coord' (from coordinator_lookup@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "errors_at_faulty_line": [
+    "[main:1] sink group_request needs data at most 0 ms old, but 'coord' (from coordinator_lookup@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "errors_at_stale_use": [
+    "[main:1] sink group_request needs data at most 0 ms old, but 'coord' (from coordinator_lookup@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "T-M1 time rule needed": false,
+   "T-M4 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "T-M3 fix (v0.1)": "not expressible",
+   "after_status": "fix not expressible (METHOD 5.4): it sends to the old coordinator, observes NOT_COORDINATOR, and looks the coordinator up again; neither v0.1 nor v0.2 has an action whose rejection is observed and handled",
+   "T-M5 simulator before (violating runs)": "253/300",
+   "T-M5 simulator after (violating runs)": null,
+   "T-M6 verdict at 10x": "caught at faulty line",
+   "T-M7 before (v0.2)": "flagged",
+   "T-M7 before errors (v0.2)": [
+    "[main:1] sink group_request needs data at most 0 ms old, but 'coord' (from coordinator_lookup@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "T-M7 fix (v0.2)": "not expressible",
+   "T-M7 simulator before v0.2 (violating runs)": "253/300",
+   "B0 flagged sinks (before)": [
+    "1"
+   ],
+   "B0 flagged sinks (after)": null
+  },
+  {
+   "id": "SPARK-27515",
+   "project": "apache/spark",
+   "commit": "https://github.com/apache/spark/commit/5fa438471110afbf4e2174df449ac79e292501f8",
+   "title": "AM restart reuses delegation tokens from submission after they expired",
+   "mechanism": "T,U",
+   "T-M2 verdict (v0.1)": "caught at stale use",
+   "errors": [
+    "[main:4] sink hdfs_access needs data at most 6.048e+08 ms old, but 't' (from cell launch_context) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "errors_at_faulty_line": [],
+   "errors_at_stale_use": [
+    "[main:4] sink hdfs_access needs data at most 6.048e+08 ms old, but 't' (from cell launch_context) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "T-M1 time rule needed": false,
+   "T-M4 weakenings": {
+    "no_time": "caught at stale use",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "T-M3 fix (v0.1)": "accepted",
+   "after_status": "written",
+   "T-M5 simulator before (violating runs)": "0/300",
+   "T-M5 simulator after (violating runs)": "0/300",
+   "T-M6 verdict at 10x": "caught at stale use",
+   "T-M7 before (v0.2)": "flagged",
+   "T-M7 before errors (v0.2)": [
+    "[main:4] sink hdfs_access needs data at most 6.048e+08 ms old, but 't' (from cell launch_context, token_service@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "T-M7 fix (v0.2)": "accepted",
+   "T-M7 simulator before v0.2 (violating runs)": "0/300",
+   "B0 flagged sinks (before)": [
+    "4"
+   ],
+   "B0 flagged sinks (after)": []
+  }
+ ]
+}

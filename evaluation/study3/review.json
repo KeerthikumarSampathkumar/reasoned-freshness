@@ -1,0 +1,17 @@
+{
+ "HIVE-20349": {
+  "review": "Caught at the faulty line, for the right reason: the split's location has no proof of freshness after the unbounded gap between planning and execution. The time rule plays no part: the buggy code never checks the location, so the error stands with or without the rule. The fix (try every replica, then the broker) relies on the node rejecting a stale query and on retrying with a fresh route; this cannot be written in v0.1 or v0.2.",
+  "time_rule_role": "none (no check in the buggy code)",
+  "fix": "not expressible: act, observe rejection, refresh, retry"
+ },
+ "KAFKA-8341": {
+  "review": "Caught at the faulty line: the coordinator node id from FindCoordinator is used for the follow-up request with no proof that it is still the coordinator. The time rule plays no part, for the same reason as HIVE-20349. The fix (retry after NOT_COORDINATOR with a new look-up) has the same not-expressible shape.",
+  "time_rule_role": "none (no check in the buggy code)",
+  "fix": "not expressible: act, observe rejection, refresh, retry"
+ },
+ "SPARK-27515": {
+  "review": "Caught at the stale use: tokens loaded from the launch context after an unbounded wait are used without a check against their 7-day lifetime. The faulty statement is the load (the fix replaces it with a fresh token request); the error is reported where the stale value is used, as in study 1. The fix, written as a fresh read checked against the lifetime, is accepted by both checkers. The simulator cannot reproduce the bug because its longest wait (20 s) is far below the 7-day lifetime.",
+  "time_rule_role": "none (no check in the buggy code)",
+  "fix": "accepted (v0.1 and v0.2)"
+ }
+}

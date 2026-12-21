@@ -68,6 +68,21 @@ jobs:
                 and sum(r["prediction_held"] for r in rows) == 9)
           sys.exit(0 if ok else 1)
           EOF
+      - name: "Study 3 cases unchanged since the freeze"
+        run: sha256sum -c evaluation/study3/CASES.sha256
+      - name: "Study 3 results match the report"
+        run: |
+          python3 evaluation/study3/evaluate.py
+          python3 - <<'EOF'
+          import json, sys
+          d = json.load(open("evaluation/study3/results.json"))
+          v = {c["id"]: (c["T-M2 verdict (v0.1)"], c["T-M3 fix (v0.1)"]) for c in d["cases"]}
+          ok = (d["summary"]["T-M1"] == 0 and v == {
+              "HIVE-20349": ("caught at faulty line", "not expressible"),
+              "KAFKA-8341": ("caught at faulty line", "not expressible"),
+              "SPARK-27515": ("caught at stale use", "accepted")})
+          sys.exit(0 if ok else 1)
+          EOF
       - name: "v0.2 (in progress): example programs"
         run: python3 tests/run_corpus2.py
       - name: "v0.2: same verdicts as v0.1 for v0.1 programs"

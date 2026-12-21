@@ -1,6 +1,19 @@
 # Changelog
 
-## Unreleased: study 3 completed (18-21 December 2026)
+## 0.2.0 (21 December 2026)
+
+Version 0.2 of the checker (experimental) and the third, pre-registered study. The v0.1 checker
+files are unchanged and still frozen; the v0.2 checker is in new files and frozen for study 3.
+
+- **v0.2 (experimental):** requirements on identity, version and monotone quantities, conditional
+  writes as proofs, stable facts and links (design and formal core registered before any code;
+  four recorded amendments). Tested on example programs, 50,000 random programs, eight planted
+  checker bugs and three broken assumptions. **Not yet tested on any bug it was not designed from.**
+- **Study 3 (pre-registered):** 194 candidates screened; 3 retry bugs scored (all caught, time rule
+  needed 0, 1 fix accepted, 2 not expressible); no qualifying operator bug for v0.2.
+- The entries below record the steps in the order they were committed.
+
+### study 3 completed (18-21 December 2026)
 
 - `evaluation/study3/`: sources (`SOURCES.md`, Amendment 1), screening of 194 candidates
   (`candidates.csv`, `SCREENING.md`), the 3 converted part-T cases frozen before scoring
@@ -11,7 +24,7 @@
 - Part V: no qualifying bug in the Acto or OAT lists; v0.2 untested on fresh bugs.
 - CI re-checks the study 3 hashes and figures.
 
-## Unreleased: v0.2 checker frozen, phase 0b stage 2 (18 December 2026)
+### v0.2 checker frozen, phase 0b stage 2 (18 December 2026)
 
 - `evaluation/kubernetes-v02/`: the 11 study-2 cases in v0.2 form, re-scored (design data, not
   evidence). Buggy versions 11/11 flagged; fixes 1 accepted, 1 accepted under A7, 9 rejected,
@@ -22,7 +35,7 @@
 - `evaluation/study3/FROZEN_CHECKER_V02.sha256`: the v0.2 checker, simulator and the v0.1 files
   they import, frozen before study 3 opens any bug list. CI checks it.
 
-## Unreleased: v0.2 checker, phase 0b stage 1 (18 December 2026)
+### v0.2 checker, phase 0b stage 1 (18 December 2026)
 
 New files only; the v0.1 checker files are unchanged (hashes still match).
 
@@ -41,14 +54,14 @@ New files only; the v0.1 checker files are unchanged (hashes still match).
   is stable; a timestamped view cannot be in a snapshot; clarifications).
 - CI runs the v0.2 tests too.
 
-## Unreleased: study 3 method registered (18 December 2026)
+### study 3 method registered (18 December 2026)
 
 - `evaluation/study3/METHOD.md`: pre-registered method for study 3. Part T tests the time rule on
   check-then-wait bugs (timeout studies, TaxDC); part V tests the v0.2 rules on fresh identity and
   version bugs (Acto and OAT bug lists). Committed before any of these lists was opened, and
   before the v0.2 checker exists. The v0.2 checker must be built and frozen before screening.
 
-## Unreleased: v0.2 design registered (18 December 2026)
+### v0.2 design registered (18 December 2026)
 
 Documents only; no code changed. The v0.1 checker hashes still match.
 

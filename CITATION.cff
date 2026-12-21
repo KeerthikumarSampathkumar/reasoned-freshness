@@ -7,8 +7,8 @@ authors:
     family-names: Sampathkumar
     affiliation: "Independent Researcher, Chengalpattu, India"
     orcid: "https://orcid.org/0009-0005-5615-015X"
-version: 0.1.1
-date-released: 2026-12-17
+version: 0.2.0
+date-released: 2026-12-21
 license: Apache-2.0
 doi: 10.5281/zenodo.25330422
 identifiers:
@@ -18,6 +18,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25330423
     description: Zenodo archive of version 0.1.0
+  - type: doi
+    value: 10.5281/zenodo.25369931
+    description: Zenodo archive of version 0.1.1
 references:
   - type: software
     title: "Reasoned Absence: null values that carry a reason and an origin"

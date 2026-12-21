@@ -64,7 +64,7 @@ time rule again changed no verdict (32 real bugs in all), and with fewer than 5 
 registered reading is "still untested", not "refuted". Two of the three fixes act on the old
 value, let the server reject it, then refresh and retry, a pattern neither version can express.
 
-## Version 0.2 (in progress, not released)
+## Version 0.2 (experimental, released in 0.2.0)
 
 Version 0.2 adds requirements about an object's *identity* and *version*, not only its age:
 stable facts, links between objects, conditional writes as proofs, version witnesses and
@@ -168,10 +168,11 @@ otherwise hide, and a checker makes code handle it) to three questions:
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
-(Version 0.1.1). Zenodo. https://doi.org/10.5281/zenodo.25330422
+(Version 0.2.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
 
-That DOI covers all versions and always resolves to the newest release. Version 0.1.0 has its
-own DOI: https://doi.org/10.5281/zenodo.25330423.
+That DOI covers all versions and always resolves to the newest release. Earlier versions have
+their own DOIs: 0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1
+https://doi.org/10.5281/zenodo.25369931.
 
 See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
 

@@ -1,6 +1,6 @@
 # Results
 
-All figures from the last run (14 December 2026; re-run unchanged on 17 December 2026). Raw output in `results/`; real-bug study in [evaluation/real-bugs/RESULTS.md](evaluation/real-bugs/RESULTS.md); Kubernetes controller study in [evaluation/kubernetes/RESULTS.md](evaluation/kubernetes/RESULTS.md).
+All figures from the last run (14 December 2026; re-run unchanged on 17 and 21 December 2026). Raw output in `results/`; real-bug study in [evaluation/real-bugs/RESULTS.md](evaluation/real-bugs/RESULTS.md); Kubernetes controller study in [evaluation/kubernetes/RESULTS.md](evaluation/kubernetes/RESULTS.md).
 
 ## Example programs (`tests/run_corpus.py`)
 
@@ -67,3 +67,33 @@ checker, cases frozen before scoring.
 | M6: bounds ×10 | no change (all bounds are 0 ms) |
 
 Full report: [evaluation/kubernetes/RESULTS.md](evaluation/kubernetes/RESULTS.md).
+
+## Version 0.2 checker (added in 0.2.0, experimental)
+
+Figures in `results/fuzz2_*.json`, `results/corpus2.json`, `results/conservative.json`.
+
+| Test | Result |
+| --- | --- |
+| 24 v0.2 example programs × 400 simulated runs | All verdicts as expected; 0 violations in accepted programs |
+| 50,000 random programs with objects | 0 violations in 96,440 runs of 4,822 accepted programs; every discharge rule used |
+| Eight planted checker bugs (W1–W8) | All found (10 to 711 violating runs each, 20,000 programs) |
+| Three broken assumptions (A3, A5, A7) | All visible (20 to 85 violating runs) |
+| v0.1 programs (78 named, 20,000 random) | Same verdicts and error locations as v0.1; identical simulator runs |
+| 11 study-2 cases under v0.2 (design data) | Buggy 11/11 flagged; fixes 1 accepted, 1 accepted under A7, 9 rejected; 9 of 11 predictions held |
+
+Full reports: [evaluation/kubernetes-v02/RESULTS.md](evaluation/kubernetes-v02/RESULTS.md).
+
+## Study 3 (21 December 2026, added in 0.2.0)
+
+Pre-registered; 194 candidates screened (one retry-bug list, the Acto and OAT operator-bug lists).
+
+| Measure | Result |
+| --- | --- |
+| Part T: qualifying retry bugs | 3 of 70 |
+| T-M1: time rule needed | 0 of 3 (fewer than 5 cases: still untested) |
+| T-M2: buggy versions | 2 caught at the faulty line, 1 at the stale use |
+| T-M3: project fixes | 1 accepted, 2 not expressible (act, observe rejection, refresh, retry) |
+| B0 baseline | same verdicts as the checker |
+| Part V: qualifying operator bugs | 0 of 124 distinct bugs; v0.2 untested on fresh bugs |
+
+Full report: [evaluation/study3/RESULTS.md](evaluation/study3/RESULTS.md).

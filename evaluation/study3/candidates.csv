@@ -1,0 +1,132 @@
+part,source,order,bug_id,link,fix_link,decision,label,reason,read_via
+T,T4,1,HBASE-24420,https://issues.apache.org/jira/browse/HBASE-24420,,unreadable,,Jira page not readable by the tool; no commit mentioning the issue in apache/hbase,-
+T,T4,2,HDFS-15439,https://issues.apache.org/jira/browse/HDFS-15439,,rejected,,"retry limit compared with == so a negative limit never stops; configuration/logic, no stale observation",jira
+T,T4,3,SPARK-28163,https://issues.apache.org/jira/browse/SPARK-28163,https://github.com/apache/spark/commit/5663386f4b97cf19e82b5b540a8fae7844331c38,rejected,,"Kafka source options read case-sensitively, so the retry setting is ignored; configuration",fix commit (Jira not readable)
+T,T4,4,YARN-4113,https://issues.apache.org/jira/browse/YARN-4113,,rejected,,"RETRY_FOREVER uses a 0 ms interval, a tight retry loop; missing delay, no stale observation",jira
+T,T4,5,HADOOP-17116,https://issues.apache.org/jira/browse/HADOOP-17116,,rejected,,logging noise on failover; not a stale-state bug,jira
+T,T4,6,HBASE-25562,https://issues.apache.org/jira/browse/HBASE-25562,,rejected,,"growing sleep delays error logs; retry timing, no stale observation",jira
+T,T4,7,ES-54714,https://github.com/elastic/elasticsearch/issues/54714,,rejected,,dropped status update never resent (missing retry); no stale observation; no merged fix shown,github issue
+T,T4,8,HIVE-20349,https://issues.apache.org/jira/browse/HIVE-20349,https://github.com/apache/hive/commit/ce36c439cd00bf516f6293750f8574f1d518cbe3,QUALIFIES,T,segment location looked up when splits are planned; each split later queries that node without re-checking; after a handover or node loss the query fails; fix retries other replicas and re-asks the broker,jira + fix commit
+T,T4,9,KAFKA-8933,https://issues.apache.org/jira/browse/KAFKA-8933,https://github.com/apache/kafka/commit/455fbf3928efd3363992f6acd18904c489e4f0c8,rejected,,NullPointerException after an authentication failure; not staleness,fix commit (Jira not readable)
+T,T4,10,KAFKA-12339,https://issues.apache.org/jira/browse/KAFKA-12339,,rejected,,missing retry for a transient unknown-topic error; the program holds no earlier observation,jira
+T,T4,11,KAFKA-8341,https://issues.apache.org/jira/browse/KAFKA-8341,https://github.com/apache/kafka/commit/46a02f3231cd6d340c622636159b9f59b4b3cb6e,QUALIFIES,T,"admin client finds the group coordinator, then sends the group request to it; the coordinator may move in between and the call fails; fix detects NOT_COORDINATOR, looks up again and retries",fix commit (Jira not readable)
+T,T4,12,KAFKA-7369,https://issues.apache.org/jira/browse/KAFKA-7369,https://github.com/apache/kafka/commit/4f38c8cd6079100548ca8056c358a2fea57986c2,rejected,,retriable error such as coordinator loading not retried; no stale observation,fix commit (Jira not readable)
+T,T4,13,HADOOP-16580,https://issues.apache.org/jira/browse/HADOOP-16580,,rejected,,AccessControlException treated as retriable; error classification,jira
+T,T4,14,ES-PR-43095,https://github.com/elastic/elasticsearch/pull/43095,,rejected,,failure array with only nulls treated as failure; wrong logic on current data,github PR
+T,T4,15,ES-81628,https://github.com/elastic/elasticsearch/issues/81628,,rejected,,shard-started request resent on every cluster state; overload with no stale observation; no merged fix shown,github issue
+T,T4,16,HIVE-19642,https://issues.apache.org/jira/browse/HIVE-19642,,rejected,,sleep and time calculation in a retry loop; no stale observation,jira
+T,T4,17,SPARK-30786,https://issues.apache.org/jira/browse/SPARK-30786,,rejected,,failed replication reported as success; wrong logic on current data,jira
+T,T4,18,YARN-9921,https://issues.apache.org/jira/browse/YARN-9921,,rejected,,equals check compares more fields than intended; wrong logic,jira
+T,T4,19,ES-43401,https://github.com/elastic/elasticsearch/issues/43401,,rejected,,step never re-checks after a failed check (liveness); no merged fix shown,github issue
+T,T4,20,ES-50462,https://github.com/elastic/elasticsearch/issues/50462,,rejected,,retry condition set to never retry; no stale observation; open,github issue
+T,T4,21,HADOOP-15655,https://issues.apache.org/jira/browse/HADOOP-15655,https://github.com/apache/hadoop/commit/a630a27c53107322a72f9b76e395c4537b09c3fc,rejected,,KMS client retry behaviour across providers; retry policy,fix commit (Jira not readable)
+T,T4,22,HBASE-25743,https://issues.apache.org/jira/browse/HBASE-25743,https://github.com/apache/hbase/commit/fbd378305c4cc13c5826a9a3666dc270c364251e,rejected,,ZooKeeper REQUESTTIMEOUT not retried; missing retry for a transient error,fix commit (Jira not readable)
+T,T4,23,HIVE-24786,https://issues.apache.org/jira/browse/HIVE-24786,https://github.com/apache/hive/commit/fc93e54eb472e818fa244c83fbeea307d30f976c,rejected,,idle connection reset by a proxy; no state was read earlier; fix adds retries,jira + fix commit
+T,T4,24,KAFKA-6829,https://issues.apache.org/jira/browse/KAFKA-6829,https://github.com/apache/kafka/commit/04a70bd3fe40628462f63955c8522cae625feee3,rejected,,unknown-topic error on commit not retried; no earlier observation,jira + fix commit
+T,T4,25,HBASE-24515,https://issues.apache.org/jira/browse/HBASE-24515,,rejected,,retry reuses a consumed CellScanner; wrong logic,jira
+T,T4,26,KAFKA-13412,https://issues.apache.org/jira/browse/KAFKA-13412,https://github.com/apache/kafka/commit/df2236d73bc630a588adc049e7e63a4a5095da32,rejected,,"retry after a timeout while the background request completed; the stale belief is the caller's, the code the fix changes acts on current state (retry not idempotent)",jira + fix commit
+T,T4,27,SPARK-25250,https://issues.apache.org/jira/browse/SPARK-25250,https://github.com/apache/spark/commit/05b85eb8cb1bec2017b0cd1202b011a185ba6875,rejected,,completion from the zombie attempt never delivered to the active task set (event never observed),jira + fix commit
+T,T4,28,ES-53687,https://github.com/elastic/elasticsearch/issues/53687,,rejected,,stop does not cancel retries; retries on all failures; no fix shown,github issue
+T,T4,29,HIVE-23894,https://issues.apache.org/jira/browse/HIVE-23894,https://github.com/apache/hive/commit/ee27dd3f61db407c249716b4d6fd29a5c0c6539e,rejected,,"retry after cancel; the code never read the cancel flag earlier (missing check, not a stale one)",fix commit
+T,T4,30,HADOOP-17764,https://issues.apache.org/jira/browse/HADOOP-17764,https://github.com/apache/hadoop/commit/ed5d10ee48260bfe3928eac160a8404c0baf5d4a,rejected,,retry reuses a broken input stream; no state read earlier,fix commit
+T,T4,31,HBASE-20616,https://issues.apache.org/jira/browse/HBASE-20616,https://github.com/apache/hbase/commit/554d513f501490793f794bb6c9d484c379109072,rejected,,retry fails on files left by the first attempt; missing state reset,fix commit
+T,T4,32,HBASE-20865,https://issues.apache.org/jira/browse/HBASE-20865,https://github.com/apache/hbase/commit/3fc23fe930aa93e8755cf2bd478bd9907f719fd2,rejected,,same as HBASE-20616 for create table; missing state reset,fix commit
+T,T4,33,HIVE-23409,https://issues.apache.org/jira/browse/HIVE-23409,https://github.com/apache/hive/commit/9ffbbdc1bc09ea18cda650d65963d6b348403eb9,rejected,,default session closed after a failed reopen retry; state reset,fix commit
+T,T4,34,SPARK-24552,https://issues.apache.org/jira/browse/SPARK-24552,https://github.com/apache/spark/commit/c8e909cd498b67b121fa920ceee7631c652dac38,rejected,V,"commit coordinator ignores stage attempt; superseded attempt with no wait (label V, not T)",fix commit
+T,T4,35,SPARK-27347,https://issues.apache.org/jira/browse/SPARK-27347,https://github.com/apache/spark/commit/bcd3b61c4be98565352491a108e6394670a0f413,rejected,V,"status of an outdated driver task triggers a relaunch; superseded incarnation, no wait (label V, not T)",fix commit
+T,T4,36,SPARK-27515,https://issues.apache.org/jira/browse/SPARK-27515,https://github.com/apache/spark/commit/5fa438471110afbf4e2174df449ac79e292501f8,QUALIFIES,"T,U","delegation tokens obtained at submission are reused when the AM restarts much later, after they expired; fix (SPARK-23361, of which this is a duplicate) creates fresh tokens at AM start",jira + fix commit
+T,T4,37,SPARK-27630,https://issues.apache.org/jira/browse/SPARK-27630,https://github.com/apache/spark/commit/38263f6d153944b6f2f0248d9284861fc82532d6,rejected,V,"task-end events from a zombie stage attempt miscounted; superseded attempt (label V, not T)",fix commit
+T,T4,38,YARN-8362,https://issues.apache.org/jira/browse/YARN-8362,https://github.com/apache/hadoop/commit/135941e00d762a417c3b4cc524cdc59b0d1810b1,rejected,,retry count calculation and concurrent update of the retry context; wrong logic,fix commit
+T,T4,39,ES-25951,https://github.com/elastic/elasticsearch/issues/25951,,rejected,,"retry timeout measured from submission, not sending; timeout accounting; mechanism removed",github issue
+T,T4,40,HBASE-22287,https://issues.apache.org/jira/browse/HBASE-22287,https://github.com/apache/hbase/commit/6f1992f32ff7c3b22cfcf9e3386a6504895f70a0,rejected,,retry every 100 ms on a failed server; missing back-off,fix commit
+T,T4,41,HBASE-20492,https://issues.apache.org/jira/browse/HBASE-20492,https://github.com/apache/hbase/commit/31e0cd42a23c1adeba4cf7f39b2ac619fe0dce40,rejected,,stuck retry loop; fix adds back-off,fix commit
+T,T4,42,HBASE-21796,https://issues.apache.org/jira/browse/HBASE-21796,https://github.com/apache/hbase/commit/25defc9293ef4ea92d5f8cc2c8a6015c56d8e36e,rejected,,no recovery from AUTH_FAILED; missing retry,fix commit
+T,T4,43,HBASE-20827,https://issues.apache.org/jira/browse/HBASE-20827,https://github.com/apache/hbase/commit/41bec4b8b12ede3b23d213ac56c6107a99c4dc1b,rejected,,no back-off on CallQueueTooBigException,fix commit
+T,T4,44,HBASE-8776,https://issues.apache.org/jira/browse/HBASE-8776,https://github.com/apache/hbase/commit/a34d443c95c37c1342557d7baf046c698bd41592,rejected,,retry settings tweak; configuration,fix commit
+T,T4,45,HBASE-21248,https://issues.apache.org/jira/browse/HBASE-21248,https://github.com/apache/hbase/commit/3baafbed52413de48c55d86a7cc0275969902e35,rejected,,exponential back-off for a procedure; missing delay,fix commit
+T,T4,46,HIVE-21105,https://issues.apache.org/jira/browse/HIVE-21105,,unreadable,,Jira page not readable by the tool; no commit mentioning the issue in apache/hive,-
+T,T4,47,HIVE-21925,https://issues.apache.org/jira/browse/HIVE-21925,https://github.com/apache/hive/commit/71adb04eaec81a0501621af4b06c1f9b0e3fc024,rejected,,connection retries without back-off,fix commit
+T,T4,48,HIVE-23591,https://issues.apache.org/jira/browse/HIVE-23591,https://github.com/apache/hive/commit/c886653c4ccde30ba6eb37f72e8bc6e47da48669,rejected,,no wait before retrying a metastore connection,fix commit
+T,T4,49,HIVE-20761,https://issues.apache.org/jira/browse/HIVE-20761,https://github.com/apache/hive/commit/e8b87bfb0f494f3bbe12a6a0f90829e81a8deee0,rejected,,retry interval and count too small; configuration,fix commit
+T,T4,50,KAFKA-9314,https://issues.apache.org/jira/browse/KAFKA-9314,,rejected,,tight retry loop without back-off; duplicate of KAFKA-9971,jira
+T,T4,51,YARN-8710,https://issues.apache.org/jira/browse/YARN-8710,https://github.com/apache/hadoop/commit/aeeb0389a58bf6bb4857bc0f246a63a4bd018d51,rejected,,no finite limit on container retries; cap,fix commit
+T,T4,52,HADOOP-16683,https://issues.apache.org/jira/browse/HADOOP-16683,https://github.com/apache/hadoop/commit/3d249301f42130de80ab3ecf8c783bb51b0fa8a3,rejected,,wrapped AccessControlException retried; error classification,fix commit
+T,T4,53,HADOOP-14982,https://issues.apache.org/jira/browse/HADOOP-14982,https://github.com/apache/hadoop/commit/f2efaf013f7577948061abbb49c6d17c375e92cc,rejected,,retry loop without Kerberos credentials; error classification,fix commit
+T,T4,54,HDFS-14134,https://issues.apache.org/jira/browse/HDFS-14134,,rejected,,exceptions mapped to FAILOVER_AND_RETRY; error classification; unresolved,jira
+T,T4,55,YARN-10767,https://issues.apache.org/jira/browse/YARN-10767,https://github.com/apache/hadoop/commit/9a6a11c4522f34fa4245983d8719675036879d7a,rejected,,"client tries resource managers in order without finding the active one (never checked, not a stale check)",fix commit
+T,T4,56,HDFS-16369,https://issues.apache.org/jira/browse/HDFS-16369,https://github.com/apache/hadoop/commit/cab7086fbcbb82fe8deac9fdbb1c852c7c47733f,rejected,,router retries the wrong set of namespaces; wrong logic,fix commit
+T,T4,57,HBASE-22289,https://issues.apache.org/jira/browse/HBASE-22289,https://github.com/apache/hbase/commit/9a7293c1740e895476166e63e2cb9a385a672a9f,rejected,,resubmit threshold leaves a task stuck; retry cap logic,fix commit
+T,T4,58,HBASE-24250,https://issues.apache.org/jira/browse/HBASE-24250,,unreadable,,Jira page not readable by the tool; no commit mentioning the issue in apache/hbase,-
+T,T4,59,SPARK-24755,https://issues.apache.org/jira/browse/SPARK-24755,https://github.com/apache/spark/commit/8d707b06003bc97d06630b22e6ae7c35f99b3cdd,rejected,,"killedByOtherAttempt tracked per index, not per task; wrong logic",fix commit
+T,T4,60,HIVE-23058,https://issues.apache.org/jira/browse/HIVE-23058,https://github.com/apache/hive/commit/2857cd6a896fb2e98ff2a2c44e00ebde274b4b10,rejected,,reattempt fails on a file left by the first attempt; state reset,fix commit
+T,T4,61,HIVE-24882,https://issues.apache.org/jira/browse/HIVE-24882,https://github.com/apache/hive/commit/b4f493b2b9a2a08a3d8a6274fd5b61453f419eb1,rejected,,same as HIVE-23058 for the delete event writer; state reset,fix commit
+T,T4,62,SPARK-36509,https://issues.apache.org/jira/browse/SPARK-36509,https://github.com/apache/spark/commit/ea8c31e5ea233da4407f6821b2d6dd7f3c88f8d9,rejected,,executors in RUNNING state not rescheduled when a worker stops; missing state handling,fix commit
+T,T4,63,ES-79445,https://github.com/elastic/elasticsearch/issues/79445,,rejected,,failure count lost with a temporary routing object; no stale observation; no fix shown,github issue
+T,T4,64,ES-85003,https://github.com/elastic/elasticsearch/issues/85003,,rejected,,tight join retry loop; missing back-off; no fix shown,github issue
+T,T4,65,ES-83927,https://github.com/elastic/elasticsearch/issues/83927,,rejected,,retry reuses a mutated request object; state reset; no fix shown,github issue
+T,T4,66,ES-102528,https://github.com/elastic/elasticsearch/issues/102528,,rejected,,constant retry interval instead of back-off,github issue
+T,T4,67,HADOOP-18425,https://issues.apache.org/jira/browse/HADOOP-18425,,rejected,,rename retried after a timeout though the first try succeeded; the stale belief is the caller's; no fix recorded (duplicate),jira
+T,T4,68,KAFKA-13770,https://issues.apache.org/jira/browse/KAFKA-13770,https://github.com/apache/kafka/commit/ce883892270a02a72e91afbdb1fabdd50d7da474,rejected,,UnsupportedVersionException wrapped by new retry logic; error classification,fix commit
+T,T4,69,KAFKA-15475,https://issues.apache.org/jira/browse/KAFKA-15475,,unreadable,,Jira page not readable by the tool; no commit mentioning the issue in apache/kafka,-
+T,T4,70,HBASE-24546,https://issues.apache.org/jira/browse/HBASE-24546,https://github.com/apache/hbase/commit/1c84b535b6cf29f7e4aee35e4b51c3cfa23c0375,rejected,,unlimited retry; cap,fix commit
+V,V1,1,cass-operator#315,https://github.com/k8ssandra/cass-operator/issues/315,https://github.com/k8ssandra/cass-operator/commit/57e178a513a15eb2980475562b2bdd9477b70ca6,rejected,,ReplaceNodes pod name not validated; missing validation,fix commit (issue page rate-limited twice)
+V,V1,2,cass-operator#330,https://github.com/k8ssandra/cass-operator/issues/330,,rejected,,label merge keeps removed labels; wrong logic on current data; no merged fix shown,github issue
+V,V1,3,cass-operator#334,https://github.com/k8ssandra/cass-operator/issues/334,,rejected,,rollout waits for readiness that cannot happen; logic on current state; no fix,github issue
+V,V1,4,cass-operator#471,https://github.com/k8ssandra/cass-operator/issues/471,,rejected,,one spec field silently overwritten by another; config handling; no fix,github issue
+V,V1,5,cockroach-operator#918,https://github.com/cockroachdb/cockroach-operator/issues/918,,rejected,,image name without tag crashes; missing validation; no fix,github issue
+V,V1,6,cockroach-operator#920,https://github.com/cockroachdb/cockroach-operator/issues/920,,rejected,,SQL TLS field never applied to ingress; missing logic; no fix,github issue
+V,V1,7,cockroach-operator#927,https://github.com/cockroachdb/cockroach-operator/issues/927,,rejected,,annotation merge keeps removed keys; wrong logic,github issue
+V,V1,8,cockroach-operator#953,https://github.com/cockroachdb/cockroach-operator/issues/953,,rejected,,nil selector on invalid spec; missing validation,github issue
+V,V1,9,cockroach-operator#919,https://github.com/cockroachdb/cockroach-operator/issues/919,,rejected,,auto-resize code commented out; missing logic,github issue
+V,V1,10,knative-operator PR#1137,https://github.com/knative/operator/pull/1137,,rejected,,"page gives only the title (prevent empty replicas in HA); input handling, no stale state indicated",github PR (title only)
+V,V1,11,knative-operator#1158,https://github.com/knative/operator/issues/1158,,rejected,,missing RBAC permission,github issue
+V,V1,12,knative-operator#1157,https://github.com/knative/operator/issues/1157,,rejected,,disabled ingress not deleted; logic,github issue
+V,V1,13,mongodb-kubernetes-operator#1054,https://github.com/mongodb/mongodb-kubernetes-operator/issues/1054,,rejected,,nil dereference on optional TLS fields; fixed by validation (#1115),github issue
+V,V1,14,mongodb-kubernetes-operator#1055,https://github.com/mongodb/mongodb-kubernetes-operator/issues/1055,,rejected,,empty auth modes cause index out of range; validation,github issue
+V,V1,15,mongodb-kubernetes-operator#1072,https://github.com/mongodb/mongodb-kubernetes-operator/issues/1072,,rejected,,"invalid stored compatibility version not validated; validation, not staleness",github issue
+V,V1,16,mongodb-kubernetes-operator#1074,https://github.com/mongodb/mongodb-kubernetes-operator/issues/1074,,rejected,,old credentials secret leaked; missing ownership tracking,github issue
+V,V1,17,mongodb-kubernetes-operator#1245,https://github.com/mongodb/mongodb-kubernetes-operator/issues/1245,,rejected,,waits for members that cannot become ready; logic on current state,github issue
+V,V1,18,mongodb-kubernetes-operator#1251,https://github.com/mongodb/mongodb-kubernetes-operator/issues/1251,,rejected,,removed toleration not removed; update logic; no stale cause stated,github issue
+V,V1,19,mongodb-kubernetes-operator#1252,https://github.com/mongodb/mongodb-kubernetes-operator/issues/1252,,rejected,,members and replicas disagree; validation,github issue
+V,V1,20,mongodb-kubernetes-operator PR#1024,https://github.com/mongodb/mongodb-kubernetes-operator/pull/1024,,rejected,,creation order of automation config and statefulset,github PR
+V,V1,21,K8SPSMDB-696,https://jira.percona.com/browse/K8SPSMDB-696,https://github.com/percona/percona-server-mongodb-operator/commit/044a0e84f5d9d1bb0acc963e7d8dbc6e55297670,rejected,,annotations cannot be deleted; merge logic,fix commit (Percona Jira not readable)
+V,V1,22,K8SPSMDB-738,https://jira.percona.com/browse/K8SPSMDB-738,,unreadable,,Percona Jira not readable; no commit mentioning the issue,-
+V,V1,23,K8SPSMDB-742,https://jira.percona.com/browse/K8SPSMDB-742,https://github.com/percona/percona-server-mongodb-operator/commit/8bd7890f1c08abef69a199bb0f0a30650da70bb3,rejected,,service annotations not updated; update logic,fix commit (Percona Jira not readable)
+V,V1,24,K8SPSMDB-895,https://jira.percona.com/browse/K8SPSMDB-895,,unreadable,,Percona Jira not readable; no commit mentioning the issue,-
+V,V1,25,K8SPSMDB-897,https://jira.percona.com/browse/K8SPSMDB-897,,unreadable,,Percona Jira not readable; no commit mentioning the issue,-
+V,V1,26,K8SPXC-1060,https://jira.percona.com/browse/K8SPXC-1060,https://github.com/percona/percona-xtradb-cluster-operator/commit/009b9ef5452e857f01874755dbb8ec355206c8aa,rejected,,CR version not validated,fix commit (Percona Jira not readable)
+V,V1,27,K8SPXC-1061,https://jira.percona.com/browse/K8SPXC-1061,https://github.com/percona/percona-xtradb-cluster-operator/commit/a7e0add9a6623bd5a6e5f5fcdf14f44e063b05c1,rejected,,custom annotations not applied; update function missed fields,fix commit (Percona Jira not readable)
+V,V1,28,K8SPXC-1067,https://jira.percona.com/browse/K8SPXC-1067,https://github.com/percona/percona-xtradb-cluster-operator/commit/a7e0add9a6623bd5a6e5f5fcdf14f44e063b05c1,rejected,,statefulset update function missed fields; wrong logic,fix commit (Percona Jira not readable)
+V,V1,29,K8SPXC-1068,https://jira.percona.com/browse/K8SPXC-1068,,unreadable,,Percona Jira not readable; no commit mentioning the issue,-
+V,V1,30,K8SPXC-1069,https://jira.percona.com/browse/K8SPXC-1069,,unreadable,,Percona Jira not readable; no commit mentioning the issue,-
+V,V1,31,K8SPXC-1155,https://jira.percona.com/browse/K8SPXC-1155,https://github.com/percona/percona-xtradb-cluster-operator/commit/eab993219f6c79535ccf6a7f793c89ade3513ee5,rejected,,smart update stuck after invalid configuration; logic on current state,fix commit (Percona Jira not readable)
+V,V1,32,rabbitmq/cluster-operator#928,https://github.com/rabbitmq/cluster-operator/issues/928,,rejected,,null override dropped by typed unmarshalling; config handling,github issue
+V,V1,33,rabbitmq/cluster-operator#968,https://github.com/rabbitmq/cluster-operator/issues/968,,rejected,,annotations merged on purpose; closed as intended,github issue
+V,V1,34,rabbitmq/cluster-operator#992,https://github.com/rabbitmq/cluster-operator/issues/992,,rejected,,storage class not reconciled; closed as not planned,github issue
+V,V1,35,spotahome/redis-operator#400,https://github.com/spotahome/redis-operator/issues/400,,rejected,,service created but never updated,github issue
+V,V1,36,spotahome/redis-operator#407,https://github.com/spotahome/redis-operator/issues/407,,rejected,,PVC API version hard-coded,github issue
+V,V1,37,spotahome/redis-operator#552,https://github.com/spotahome/redis-operator/issues/552,,rejected,,recovery promotes a pod that is down; logic on current state,github issue
+V,V1,38,OT redis-operator PR#280,https://github.com/OT-CONTAINER-KIT/redis-operator/pull/280,,rejected,,immutable field silently copied from the current statefulset; adds a log,github PR
+V,V1,39,OT redis-operator#283,https://github.com/OT-CONTAINER-KIT/redis-operator/issues/283,,rejected,,nil dereference on omitted resources,github issue
+V,V1,40,OT redis-operator#286,https://github.com/OT-CONTAINER-KIT/redis-operator/issues/286,,rejected,,nil dereference on partial secret reference,github issue
+V,V1,41,OT redis-operator#287,https://github.com/OT-CONTAINER-KIT/redis-operator/issues/287,,rejected,,follower PDB setting ignored,github issue
+V,V1,42,OT redis-operator#290,https://github.com/OT-CONTAINER-KIT/redis-operator/issues/290,,rejected,,wrong spec field read (fixed by #294),github issue
+V,V1,43,OT redis-operator PR#292,https://github.com/OT-CONTAINER-KIT/redis-operator/pull/292,,rejected,,errors logged but not handled,github PR
+V,V1,44,OT redis-operator#297,https://github.com/OT-CONTAINER-KIT/redis-operator/issues/297,,rejected,,unsupported probe not validated,github issue
+V,V1,45,OT redis-operator#474,https://github.com/OT-CONTAINER-KIT/redis-operator/issues/474,,rejected,,exporter port not removed; update logic; no stale cause indicated,github issue
+V,V1,46,OT redis-operator#480,https://github.com/OT-CONTAINER-KIT/redis-operator/issues/480,,rejected,,statefulset rollback limitation in Kubernetes,github issue
+V,V1,47,tidb-operator#4613,https://github.com/pingcap/tidb-operator/issues/4613,,rejected,,empty storage claims not validated,github issue
+V,V1,48,tidb-operator#4684,https://github.com/pingcap/tidb-operator/issues/4684,,rejected,,log level of validation errors,github issue
+V,V1,49,tidb-operator#4945,https://github.com/pingcap/tidb-operator/issues/4945,,rejected,,binlog enabled before its dependency exists; validation,github issue
+V,V1,50,tidb-operator#4946,https://github.com/pingcap/tidb-operator/issues/4946,,rejected,,upgrade waits for readiness that cannot happen,github issue
+V,V1,51,zookeeper-operator#474,https://github.com/pravega/zookeeper-operator/issues/474,,rejected,,SyncService ignores annotations,github issue
+V,V1,52,zookeeper-operator#454,https://github.com/pravega/zookeeper-operator/issues/454,,rejected,,config change does not roll pods,github issue
+V,V1,53,zookeeper-operator#513,https://github.com/pravega/zookeeper-operator/issues/513,,rejected,U,"stored membership file from a previous incarnation used without an identity check (label U), but no merged fix: PR #526 is not in the repository",github issue + repository
+V,V1,54,zookeeper-operator#540,https://github.com/pravega/zookeeper-operator/issues/540,,rejected,,PVC expansion not supported,github issue
+V,V1,55,zookeeper-operator#541,https://github.com/pravega/zookeeper-operator/issues/541,,rejected,,"probe defaults set per struct, not per field",github issue
+V,V1,56,zookeeper-operator#547,https://github.com/pravega/zookeeper-operator/issues/547,,rejected,,statefulset rollback limitation in Kubernetes,github issue
+V,V1,57,cloudnative-pg#3623,https://github.com/cloudnative-pg/cloudnative-pg/issues/3623,,rejected,,DeepEqual on nil versus empty list causes endless rollouts,github issue
+V,V1,58,cloudnative-pg#3541,https://github.com/cloudnative-pg/cloudnative-pg/issues/3541,,rejected,,rollout blocked by readiness check,github issue
+V,V1,59,clickhouse-operator#1319,https://github.com/Altinity/clickhouse-operator/issues/1319,,rejected,,index out of range in normalisation,github issue
+V,V1,60,minio/operator#2038,https://github.com/minio/operator/issues/2038,,rejected,,label comparison ignores removed labels,github issue
+V,V1,61,minio/operator#2047,https://github.com/minio/operator/issues/2047,,rejected,,default label added only when the field is set,github issue

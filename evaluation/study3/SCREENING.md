@@ -1,6 +1,6 @@
 # Study 3: screening (phase 1), notes and interim counts
 
-18 December 2026. Every candidate is in `candidates.csv` with its decision, label, reason, fix link
+18–21 December 2026. Every candidate is in `candidates.csv` with its decision, label, reason, fix link
 (where one was found) and how it was read. This file records how the registered rules
 (`METHOD.md` section 5.1) were applied, so that every decision can be checked.
 
@@ -10,7 +10,8 @@
 |---|---|---|---|---|---|
 | T | T4, retry issues (Stoica et al., SOSP 2024) | 70 (whole list) | **3**: HIVE-20349, KAFKA-8341, SPARK-27515 | 63 | 4 |
 | V | V1, Acto `bugs.md` | 61 (whole list) | **0** | 56 | 5 |
-| V | V2, OAT (pinned, not yet read) | – | – | – | – |
+| V | V2, OAT (`test/oat_tests`, pinned in commit `c65b549`) | 63 (whole list) | **0** | 46 | 17 |
+| **All** | | **194** | **3** | **165** | **26** |
 
 - **Part T ends with 3 qualifying cases.** T4 is the last part-T list, and the cap of 15 was not
   reached. With fewer than 5 cases, METHOD section 2 says: if T-M1 = 0, the time rule is still
@@ -22,6 +23,32 @@
   current spec, which is what Acto's oracle is built to find. One candidate
   (zookeeper-operator#513) had the right shape (stored state from an earlier incarnation used
   without an identity check, label U) but no merged fix.
+
+- **V2 (read on 21 December 2026, after the pin was committed):** the 87 folders under
+  `test/oat_tests/` hold 63 distinct bugs. Numbered variants of one bug (K8SPSMDB-1335-0 to -9,
+  MDEV-35754-0 to -9, k8ssandra-client-80-0 to -2, tidbop-6134-0 to -3) count once, as duplicates
+  of one root cause do (study 2, rule 5.1). The paper's 86 appears to count the variants
+  separately. The folder `mariadb-1023` is not in the artifact's bug registry
+  (`test/oat_ae_utils.py`) and duplicates `mariadbop-1023`, so it was not screened separately.
+  Bugs were screened in the registry's own order (grouped by operator). None qualified: most are
+  wrong logic or missing validation of the current spec, or problems of the managed database
+  itself. Two had the right shape (label U: stored state from an earlier incarnation used without
+  an identity check) but failed other conditions: mariadbop-1023 (the stale flag is read by the
+  database, not by the code the fix changes; rule 1 below) and tidbop-5834 (no fix). Most
+  unreadable candidates are Percona's (15): its Jira shows no readable content and no commit
+  names the issue.
+
+## Outcome of phase 1
+
+- **Part V has no qualifying case.** Both registered part-V lists are screened in full
+  (124 distinct bugs), and METHOD section 4 names no further list. So V-M1 to V-M6 cannot be
+  computed: **v0.2 remains untested on fresh bugs.** This is reported as found. It is itself a
+  finding about the lists: the bugs that Acto and OAT find are, almost all, operations applied
+  correctly to the wrong *current* input, not operations applied to *old* state.
+- **Part T goes on to phase 2 with 3 cases** (HIVE-20349, KAFKA-8341, SPARK-27515).
+- **Blind sample (METHOD 5.2):** with fewer than 5 qualifying cases, all 3 are set aside for
+  independent conversion by someone blind to the verdicts. No random draw is needed, so no seed
+  is recorded.
 
 ## How the rules were applied
 

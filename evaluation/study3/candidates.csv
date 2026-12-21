@@ -130,3 +130,66 @@ V,V1,58,cloudnative-pg#3541,https://github.com/cloudnative-pg/cloudnative-pg/iss
 V,V1,59,clickhouse-operator#1319,https://github.com/Altinity/clickhouse-operator/issues/1319,,rejected,,index out of range in normalisation,github issue
 V,V1,60,minio/operator#2038,https://github.com/minio/operator/issues/2038,,rejected,,label comparison ignores removed labels,github issue
 V,V1,61,minio/operator#2047,https://github.com/minio/operator/issues/2047,,rejected,,default label added only when the field is set,github issue
+V,V2,1,cassop-103,https://github.com/k8ssandra/cass-operator/issues/103,,rejected,,"upgrade tries to change an immutable statefulset field; regression, no merged fix",github issue
+V,V2,2,cassop-532,https://github.com/k8ssandra/cass-operator/issues/532,,rejected,,feature request about webhook warnings,github issue
+V,V2,3,cassop-694,https://github.com/k8ssandra/cass-operator/issues/694,,rejected,,removed users are not deleted (by design),github issue
+V,V2,4,cassop-695,https://github.com/k8ssandra/cass-operator/issues/695,,rejected,,num_tokens change not allowed by Cassandra; no fix,github issue
+V,V2,5,cassop-696,https://github.com/k8ssandra/cass-operator/issues/696,,rejected,,start order waits for Pending pods; missing scheduler information,github issue
+V,V2,6,cassop-705,https://github.com/k8ssandra/cass-operator/issues/705,,rejected,,nil map write on a secret without annotations,github issue
+V,V2,7,cassop-725,https://github.com/k8ssandra/cass-operator/issues/725,,rejected,,Cassandra 5 commit log on tmpfs; environment,github issue
+V,V2,8,k8ssandra-client-80,https://github.com/k8ssandra/k8ssandra-client/issues/80,,unreadable,,issue page hit the fetch service's rate limit twice; no commit mentioning #80 in k8ssandra-client,-
+V,V2,9,kafkaop-10231,https://github.com/strimzi/strimzi-kafka-operator/issues/10231,,rejected,,certificates removed before pods restart; ordering; not fixed,github issue
+V,V2,10,kafkaop-11084,https://github.com/strimzi/strimzi-kafka-operator/issues/11084,,rejected,,invalid timeout breaks the health check; closed not planned,github issue
+V,V2,11,kafkaop-11085,https://github.com/strimzi/strimzi-kafka-operator/issues/11085,,rejected,,file ownership after a UID change; not a Strimzi bug,github issue
+V,V2,12,mariadbop-863,https://github.com/mariadb-operator/mariadb-operator/issues/863,,rejected,,file ownership after a UID change; unsupported,github issue
+V,V2,13,mariadbop-864,https://github.com/mariadb-operator/mariadb-operator/issues/864,,rejected,,"Galera recovery attempted before pods run Galera; desired versus actual state, no fix",github issue
+V,V2,14,mariadbop-866,https://github.com/mariadb-operator/mariadb-operator/issues/866,,rejected,,topology change at runtime unsupported,github issue
+V,V2,15,mariadbop-874,https://github.com/mariadb-operator/mariadb-operator/issues/874,,rejected,,MaxScale changes ignored by update condition; wrong logic,github issue
+V,V2,16,mariadbop-875,https://github.com/mariadb-operator/mariadb-operator/issues/875,,rejected,,ConfigMap left after MaxScale disabled; missing cleanup,github issue
+V,V2,17,mariadbop-876,https://github.com/mariadb-operator/mariadb-operator/issues/876,,rejected,,probe ConfigMap left; missing cleanup,github issue
+V,V2,18,mariadbop-927,https://github.com/mariadb-operator/mariadb-operator/issues/927,,rejected,,mariadbd refuses to run as root,github issue
+V,V2,19,mariadbop-1021,https://github.com/mariadb-operator/mariadb-operator/issues/1021,,rejected,,unsupported option combination; validation,github issue
+V,V2,20,mariadbop-1022,https://github.com/mariadb-operator/mariadb-operator/issues/1022,,rejected,,Galera options change does not roll pods (fixed by #1118); missing rollout,github issue
+V,V2,21,mariadbop-1023,https://github.com/mariadb-operator/mariadb-operator/issues/1023,https://github.com/mariadb-operator/mariadb-operator/commit/1b190237ff2d8f5198881ad7e8ed439bffd6da60,rejected,U,"bootstrap flag left on the pod's volume by an earlier recovery is read by the database at start (label U); the operator code the fix changes holds no stale observation, it adds a clean-up step (SCREENING rule 1)",github issue + fix commit
+V,V2,22,mariadbop-1024,https://github.com/mariadb-operator/mariadb-operator/issues/1024,,rejected,,database-side tc log after unclean shutdown; no fix,github issue
+V,V2,23,mariadbop-1072,https://github.com/mariadb-operator/mariadb-operator/issues/1072,,rejected,,startup statement fails with skip-grant-tables,github issue
+V,V2,24,mariadbop-1096,https://github.com/mariadb-operator/mariadb-operator/issues/1096,,rejected,,health check uses a prepared statement the config forbids,github issue
+V,V2,25,mariadbop-1226,https://github.com/mariadb-operator/mariadb-operator/issues/1226,,rejected,,restart ordering causes outages,github issue
+V,V2,26,MDEV-35569,https://jira.mariadb.org/browse/MDEV-35569,,rejected,,entrypoint statement fails with skip-grant-tables; open,mariadb jira
+V,V2,27,MDEV-35722,https://jira.mariadb.org/browse/MDEV-35722,,rejected,,read-only variable; documentation,mariadb jira
+V,V2,28,MDEV-35754,https://jira.mariadb.org/browse/MDEV-35754,,rejected,,variables documented differently from behaviour; documentation,mariadb jira
+V,V2,29,mysql-116879,https://bugs.mysql.com/bug.php?id=116879,,rejected,,skip-external-locking option design; documentation,mysql bug tracker
+V,V2,30,minioop-1100,https://github.com/minio/operator/issues/1100,,rejected,,feature request,github issue
+V,V2,31,minioop-2392,https://github.com/minio/operator/issues/2392,,rejected,,"config secret not watched; missing watch, no fix",github issue
+V,V2,32,K8SPSMDB-1103,https://jira.percona.com/browse/K8SPSMDB-1103,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,33,K8SPSMDB-1143,https://jira.percona.com/browse/K8SPSMDB-1143,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,34,K8SPSMDB-1144,https://jira.percona.com/browse/K8SPSMDB-1144,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,35,K8SPSMDB-1145,https://jira.percona.com/browse/K8SPSMDB-1145,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,36,K8SPSMDB-1154,https://jira.percona.com/browse/K8SPSMDB-1154,https://github.com/percona/percona-server-mongodb-operator/commit/c3ff004e318301466a634f4f363e794d3ca2f5dd,rejected,,encryption default for inMemory; configuration,fix commit (Percona Jira not readable)
+V,V2,37,K8SPSMDB-1155,https://jira.percona.com/browse/K8SPSMDB-1155,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,38,K8SPSMDB-1156,https://jira.percona.com/browse/K8SPSMDB-1156,https://github.com/percona/percona-server-mongodb-operator/commit/8abe4952f66e8c87d4952d7793bc45da1132a51b,rejected,,error state not set on a failed reconcile; error handling,fix commit (Percona Jira not readable)
+V,V2,39,K8SPSMDB-1157,https://jira.percona.com/browse/K8SPSMDB-1157,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,40,K8SPSMDB-1178,https://jira.percona.com/browse/K8SPSMDB-1178,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,41,K8SPSMDB-1200,https://jira.percona.com/browse/K8SPSMDB-1200,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,42,K8SPSMDB-1201,https://jira.percona.com/browse/K8SPSMDB-1201,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,43,K8SPSMDB-1240,https://jira.percona.com/browse/K8SPSMDB-1240,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,44,K8SPSMDB-1241,https://jira.percona.com/browse/K8SPSMDB-1241,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,45,K8SPSMDB-1242,https://jira.percona.com/browse/K8SPSMDB-1242,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,46,K8SPSMDB-1333,https://jira.percona.com/browse/K8SPSMDB-1333,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,47,K8SPSMDB-1334,https://jira.percona.com/browse/K8SPSMDB-1334,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,48,K8SPSMDB-1335,https://jira.percona.com/browse/K8SPSMDB-1335,,unreadable,,Percona Jira not readable; no commit mentioning the issue in percona-server-mongodb-operator,-
+V,V2,49,tidbop-98,https://github.com/pingcap/tidb-operator/issues/98,,unreadable,,"tidb-operator issue #98 is a design note, not a bug; the OAT ID does not resolve to a readable bug report",github issue
+V,V2,50,tidbop-5728,https://github.com/pingcap/tidb-operator/issues/5728,,rejected,,client built from the desired TLS mode before the server has it (not an old observation); no fix,github issue
+V,V2,51,tidbop-5729,https://github.com/pingcap/tidb-operator/issues/5729,,rejected,,immutable storage engine change accepted silently,github issue
+V,V2,52,tidbop-5739,https://github.com/pingcap/tidb-operator/issues/5739,,rejected,,ConfigMap not created when config omitted,github issue
+V,V2,53,tidbop-5741,https://github.com/pingcap/tidb-operator/issues/5741,,rejected,,old ConfigMaps not deleted; missing cleanup,github issue
+V,V2,54,tidbop-5742,https://github.com/pingcap/tidb-operator/issues/5742,,rejected,,invalid example configuration,github issue
+V,V2,55,tidbop-5833,https://github.com/pingcap/tidb-operator/issues/5833,,rejected,,image tag inherited for a component without that tag,github issue
+V,V2,56,tidbop-5834,https://github.com/pingcap/tidb-operator/issues/5834,,rejected,U,"retained PVCs bring back tombstoned stores from an earlier incarnation (label U), but no fix",github issue
+V,V2,57,tidbop-5835,https://github.com/pingcap/tidb-operator/issues/5835,,rejected,,removing a component does not delete its pods; missing logic,github issue
+V,V2,58,tidbop-6013,https://github.com/pingcap/tidb-operator/issues/6013,,rejected,,config disables the endpoint the health check uses,github issue
+V,V2,59,tidbop-6014,https://github.com/pingcap/tidb-operator/issues/6014,,rejected,,user status port ignored; hard-coded default,github issue
+V,V2,60,tidbop-6015,https://github.com/pingcap/tidb-operator/issues/6015,,rejected,,user port ignored by probes; hard-coded default,github issue
+V,V2,61,tidbop-6131,https://github.com/pingcap/tidb-operator/issues/6131,,rejected,,restart before leader eviction completes; ordering,github issue
+V,V2,62,tidbop-6134,https://github.com/pingcap/tidb-operator/issues/6134,,rejected,,user settings overridden by hard-coded values,github issue
+V,V2,63,tidb-56643,https://github.com/pingcap/tidb/issues/56643,,rejected,,"latest image tag resolves to an older release; tagging policy, no fix",github issue

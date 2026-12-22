@@ -252,7 +252,35 @@ so that the new rules are tested in the way the time rule was.
 
 ## 11. Changes after registration
 
-None yet.
+Any change after the registration commit (22 December 2026, 16:01 IST) is listed here with its
+reason; the registered text above is left as it was. All were made while building and testing
+v0.3 on 22 December 2026, before any study-5 bug is opened.
+
+**Amendment 1: planted bug W9 replaced.** The registered W9 ("widen to a threshold without joining
+with the old head") is not a bug: each loop round merges the loop's entry state into the head, so
+the heads only grow and the join changes nothing. The randomised test confirmed it (same verdicts
+as the sound checker on 5,000 programs). W9 is now: *accept a widened loop head without analysing
+the body under it again*, which is unsound and is found (1,674 violating runs in 20,000 programs).
+
+**Amendment 2: I-absent needs the decision to rely only on the target's existence.** R15 said
+`pre absent` discharges `Inc` for the target observation. That is sound only if the decision used
+nothing but whether the target exists (`F ⊆ {uid}`): if it used other fields of an object that was
+present when read and is gone when the create runs, those facts no longer hold. The planted bug
+W13 is now exactly the registered rule (any fields), and it is found (102 violating runs).
+
+**Amendment 3: the simulator's oracle checks Inc (b′).** The v0.2 oracle checked the target's
+incarnation only when the decision relied on the target itself, so it could not catch an action
+that relies on a fresh non-object value and hits another incarnation by name. To test R13 against
+its own claim, the v0.3 oracle (`rf/runtime3.py`) checks (b′) whenever an action relies on any
+input. Planted bug W11 is found with it (21 violating runs).
+
+**Amendment 4: the randomised test generates facts made on one path and used after a merge.**
+Without them the registered W10 was never exercised (0 violating runs). With them it is found
+(104 violating runs).
+
+**Amendment 5: coverage counts for R11 and R12.** The checker records when a loop head stops at a
+threshold (`R11-threshold`) and when two observations are merged (`R12-merge`), so the randomised
+test can show both rules are used by accepted programs.
 
 ## Acknowledgements
 

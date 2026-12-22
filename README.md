@@ -37,7 +37,7 @@ iteration it may no longer hold, and the checker knows that.
   scored; the time rule is still untested and v0.2 found no fresh bug to test on
 - [Study 4](evaluation/study4/RESULTS.md): pre-registered; 600 commits from 8 projects screened,
   18 bugs scored; the time rule still changed no verdict, v0.2 had 4 real tests and accepted 1
-  fix, and three precision limits of the checkers were found (new after 0.2.0)
+  fix, and three precision limits of the checkers were found (new in 0.2.1)
 
 ## Results at a glance
 
@@ -178,7 +178,7 @@ otherwise hide, and a checker makes code handle it) to three questions:
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
-(Version 0.2.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
+(Version 0.2.1). Zenodo. https://doi.org/10.5281/zenodo.25330422
 
 That DOI covers all versions and always resolves to the newest release. Earlier versions have
 their own DOIs: 0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1

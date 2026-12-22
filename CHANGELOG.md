@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 (22 December 2026)
+
+The fourth study; no change to either checker.
 
 - **Study 4 (pre-registered 21 December 2026):** stale-state fixes found by symptom words in the
   commit histories of 8 projects; 600 commits screened, 18 cases converted and frozen, scored

@@ -98,7 +98,7 @@ Pre-registered; 194 candidates screened (one retry-bug list, the Acto and OAT op
 
 Full report: [evaluation/study3/RESULTS.md](evaluation/study3/RESULTS.md).
 
-## Study 4 (22 December 2026, after 0.2.0)
+## Study 4 (22 December 2026, added in 0.2.1)
 
 Pre-registered; 600 commits matching symptom words in 8 projects screened; 18 cases scored.
 

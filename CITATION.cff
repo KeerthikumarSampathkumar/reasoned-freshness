@@ -24,6 +24,9 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25490572
     description: Zenodo archive of version 0.2.0
+  - type: doi
+    value: 10.5281/zenodo.25522317
+    description: Zenodo archive of version 0.2.1
 references:
   - type: software
     title: "Reasoned Absence: null values that carry a reason and an origin"

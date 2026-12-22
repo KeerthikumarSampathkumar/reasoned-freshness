@@ -1,0 +1,994 @@
+{
+ "summary": {
+  "cases": 18,
+  "part T": 3,
+  "part V": 15,
+  "T-M1 (time rule needed)": 0,
+  "T-M1 cases": [],
+  "T-M1 interpretation (METHOD section 3)": "time rule still untested: T-M1 = 0 with fewer than 5 qualifying cases",
+  "time rule needed, all 18 cases": [],
+  "T-M2 verdicts (v0.1)": {
+   "caught at faulty line": 2,
+   "caught at stale use": 1
+  },
+  "T-M3 fixes (v0.1)": {
+   "rejected": 3
+  },
+  "T-M7 verdicts (v0.2)": {
+   "caught at faulty line": 3
+  },
+  "V-M1 verdicts (v0.2)": {
+   "caught at faulty line": 10,
+   "caught at stale use": 5
+  },
+  "V-M2 fixes (v0.2)": {
+   "accepted": 9,
+   "rejected": 3,
+   "not expressible": 3
+  },
+  "V-M2 accepted (with or without assumptions)": "9 of 15 (9 of 12 expressible)",
+  "V-M2 on cases with v0.2 objects": {
+   "S4-3": "accepted",
+   "S4-5": "rejected (Inc)",
+   "S4-6": "rejected (Inc)",
+   "S4-76": "rejected (Inc)"
+  },
+  "V-M4 verdicts (v0.1)": {
+   "caught at faulty line": 10,
+   "caught at stale use": 5
+  },
+  "V-M4 fixes (v0.1)": {
+   "not expressible": 4,
+   "accepted": 9,
+   "rejected": 2
+  },
+  "V-M5 B0 flags any sink (before), all cases": 18,
+  "V-M5 B0 flags any sink (after), expressible fixes": "9 of 14"
+ },
+ "cases": [
+  {
+   "id": "S4-110",
+   "order": 110,
+   "part": "T",
+   "label": "T",
+   "project": "hashicorp/consul",
+   "commit": "https://github.com/hashicorp/consul/commit/95f462d5f10571494760b7e64478846dc8741806",
+   "title": "server offline for a long time rejoins the cluster with its stored, old state",
+   "fix technique": "check added (age bound)",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:4] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:4] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:4] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "rejected",
+   "v0.1 fix errors": [
+    "[main:4.Future.0] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:4.Unknown.0] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:4] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir, raft_state@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (age)",
+   "v0.2 fix errors": [
+    "[main:4.Future.0] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir, raft_state@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:4.Unknown.0] sink rejoin needs data at most 6.048e+08 ms old, but 's' (from cell data_dir, raft_state@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "4"
+   ],
+   "B0 flagged sinks (after)": [
+    "4.Unknown.0",
+    "4.Future.0"
+   ]
+  },
+  {
+   "id": "S4-190",
+   "order": 190,
+   "part": "T",
+   "label": "T",
+   "project": "hashicorp/vault",
+   "commit": "https://github.com/hashicorp/vault/commit/2574caa9ebb602f0cc5851b8cc440005df238b0c",
+   "title": "lease watcher ignores the cache's Age header, sleeps on the full lease and renews after it expired",
+   "fix technique": "check added (age at receipt)",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] re-stamping 'sec' with the current time hides how old it is (from lease_via_cache@0); keep its observation time",
+    "[main:2.0] sink renew needs data at most 6000 ms old, but 's' (from stamp@1, stamp@2.2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.2] re-stamping 'sec' with the current time hides how old it is (from lease_via_cache@2.1); keep its observation time",
+    "[main:2.5] subtracting instants from different clocks (mono and unknown); use check, which applies the declared skew"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] re-stamping 'sec' with the current time hides how old it is (from lease_via_cache@0); keep its observation time",
+    "[main:2.2] re-stamping 'sec' with the current time hides how old it is (from lease_via_cache@2.1); keep its observation time"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:2.0] sink renew needs data at most 6000 ms old, but 's' (from stamp@1, stamp@2.2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "rejected",
+   "v0.1 fix errors": [
+    "[main:1.0] sink renew needs data at most 6000 ms old, but 'sec' (from lease_via_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:1.0] sink renew needs data at most 6000 ms old, but 'sec' (from lease_via_cache@0, lease_via_cache@1.1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1] re-stamping 'sec' with the current time hides how old it is (from lease_via_cache@0); keep its observation time",
+    "[main:2.0] sink renew needs data at most 6000 ms old, but 's' (from stamp@1, stamp@2.2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.2] re-stamping 'sec' with the current time hides how old it is (from lease_via_cache@2.1); keep its observation time",
+    "[main:2.5] subtracting instants from different clocks (mono and unknown); use check, which applies the declared skew"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (age)",
+   "v0.2 fix errors": [
+    "[main:1.0] sink renew needs data at most 6000 ms old, but 'sec' (from lease_via_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:1.0] sink renew needs data at most 6000 ms old, but 'sec' (from lease_via_cache@0, lease_via_cache@1.1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2.0"
+   ],
+   "B0 flagged sinks (after)": [
+    "1.0"
+   ]
+  },
+  {
+   "id": "S4-511",
+   "order": 511,
+   "part": "T",
+   "label": "T",
+   "project": "kubernetes/kubernetes",
+   "commit": "https://github.com/kubernetes/kubernetes/commit/66fdbe105831e08b588dd01039a7e3130fd2d36f",
+   "title": "kubectl drain retries eviction after a 5 s sleep using the pod read at the start",
+   "fix technique": "re-read before acting",
+   "v0.2 form": "v0.2 objects: the eviction is a delete by name (Inc), deletionTimestamp stable",
+   "v0.2 objects used": true,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:2] sink evict needs data at most 0 ms old, but 'active' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:3.1.else.2] sink evict (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:3.1.else.2] sink evict needs data at most 0 ms old, but 'active' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:2] sink evict needs data at most 0 ms old, but 'active' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:3.1.else.2] sink evict (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:3.1.else.2] sink evict needs data at most 0 ms old, but 'active' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at stale use",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "v0.1 verdict at 10x": "caught at stale use",
+   "v0.1 fix": "rejected",
+   "v0.1 fix errors": [
+    "[main:2] sink evict needs data at most 0 ms old, but 'active' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:3.1.else.3] sink evict (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pod_get@3.1.else.2.then.0, pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:3.1.else.3] sink evict (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:3.1.else.3] sink evict needs data at most 0 ms old, but 'active' (from pod_get@3.1.else.2.then.0, pod_list@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:2.1.else.1] action evict on 'pod' needs Inc: it relies on deleting of pod@0, but the target may have changed since it was read; write with pre ver"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (other)",
+   "v0.2 fix errors": [
+    "[main:2.0] 'pod' is not an object",
+    "[main:2.1] variable 'd' is not defined on every path here",
+    "[main:2.1.else.3] target 'pod' is not an object"
+   ],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "259/300",
+   "simulator after v0.1 (violating runs)": "259/300",
+   "simulator before v0.2 (violating runs)": "141/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2",
+    "3.1.else.2"
+   ],
+   "B0 flagged sinks (after)": [
+    "2",
+    "3.1.else.3"
+   ]
+  },
+  {
+   "id": "S4-3",
+   "order": 3,
+   "part": "V",
+   "label": "V",
+   "project": "kubernetes/kubernetes",
+   "commit": "https://github.com/kubernetes/kubernetes/commit/4220341362bdf07b166d762774ee723c94728b50",
+   "title": "informer has not seen another worker's eviction; apply overwrites its owners and labels",
+   "fix technique": "conditional write",
+   "v0.2 form": "v0.2 objects (section 10; create-only written as pre ver, choice C3)",
+   "v0.2 objects used": true,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:2] sink apply_eviction needs data at most 0 ms old, but 'name' (from eviction_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:2] sink apply_eviction needs data at most 0 ms old, but 'name' (from eviction_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:2] sink apply_eviction needs data at most 0 ms old, but 'name' (from eviction_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "not expressible",
+   "v0.1 fix errors": [],
+   "after_status": "fix not expressible in v0.1 (METHOD 5.3: a conditional write; v0.1 has no precondition)",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:3] action apply_eviction on 'l' needs Inc: it relies on names of evictions@0, but the target may have changed since it was read; write with pre ver"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "267/300",
+   "simulator after v0.1 (violating runs)": null,
+   "simulator before v0.2 (violating runs)": "85/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2"
+   ],
+   "B0 flagged sinks (after)": null
+  },
+  {
+   "id": "S4-5",
+   "order": 5,
+   "part": "V",
+   "label": "V",
+   "project": "kubernetes/kubernetes",
+   "commit": "https://github.com/kubernetes/kubernetes/commit/1efdf39a5e33af76f8644d6b25adfe151ea17761",
+   "title": "preemption eligibility read from the informer's lagging nomination; second set of victims preempted",
+   "fix technique": "other: read the authoritative in-memory source",
+   "v0.2 form": "v0.2 objects (section 10: victims deleted by name -> Inc)",
+   "v0.2 objects used": true,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:2.then.0] sink preempt (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pod_informer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink preempt needs data at most 0 ms old, but 'eligible' (from pod_informer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:2.then.0] sink preempt (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from pod_informer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink preempt needs data at most 0 ms old, but 'eligible' (from pod_informer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at stale use",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "v0.1 verdict at 10x": "caught at stale use",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at stale use",
+   "v0.2 verdict without time rule": "caught at stale use",
+   "v0.2 errors (before)": [
+    "[main:2.then.1] action preempt on 'v' needs Inc: it relies on nominated of preemptor@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (Inc)",
+   "v0.2 fix errors": [
+    "[main:1.fresh.0.then.1] action preempt on 'v' needs Inc: it relies on * of nominator_memory@0, but it is not an object observation, so only a fresh (0 ms) value is enough"
+   ],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "193/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "66/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": "244/3000",
+   "B0 flagged sinks (before)": [
+    "2.then.0"
+   ],
+   "B0 flagged sinks (after)": [
+    "1.fresh.1.then.0"
+   ]
+  },
+  {
+   "id": "S4-6",
+   "order": 6,
+   "part": "V",
+   "label": "V",
+   "project": "kubernetes/kubernetes",
+   "commit": "https://github.com/kubernetes/kubernetes/commit/0323d3cac57d40d509328d692ed8d2420ce2674c",
+   "title": "scoring counts extra allocatable resources left by an earlier failed PreBind",
+   "fix technique": "check added",
+   "v0.2 form": "v0.2 objects (nodeName stable, cited; Binding carries the pod UID)",
+   "v0.2 objects used": true,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:2] sink score_and_bind needs data at most 0 ms old, but 'req' (from sched_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:2] sink score_and_bind needs data at most 0 ms old, but 'req' (from sched_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at stale use",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "v0.1 verdict at 10x": "caught at stale use",
+   "v0.1 fix": "rejected",
+   "v0.1 fix errors": [
+    "[main:3] sink score_and_bind needs data at most 0 ms old, but 'req' (from sched_cache@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at stale use",
+   "v0.2 verdict without time rule": "caught at stale use",
+   "v0.2 errors (before)": [
+    "[main:2] action bind on 'p' needs Inc: it relies on extra of pod@0, but the target may have changed since it was read; write with pre ver"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (Inc)",
+   "v0.2 fix errors": [
+    "[main:2.else.0] action bind on 'p' needs Inc: it relies on node_name of pod@0, but the target may have changed since it was read; write with pre ver",
+    "[main:2.then.1] action bind on 'p' needs Inc: it relies on extra, node_name of pod@0, but the target may have changed since it was read; write with pre ver"
+   ],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "267/300",
+   "simulator after v0.1 (violating runs)": "267/300",
+   "simulator before v0.2 (violating runs)": "16/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": "205/3000",
+   "B0 flagged sinks (before)": [
+    "2"
+   ],
+   "B0 flagged sinks (after)": [
+    "3"
+   ]
+  },
+  {
+   "id": "S4-13",
+   "order": 13,
+   "part": "V",
+   "label": "V",
+   "project": "kubernetes-sigs/controller-runtime",
+   "commit": "https://github.com/kubernetes-sigs/controller-runtime/commit/e64357168e8a19b5bb5668e50bea501457884b9a",
+   "title": "fake client decides a write from an object another call may change before the write",
+   "fix technique": "other: mutual exclusion (lock)",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:2] sink tracker_write needs data at most 0 ms old, but 'upd' (from tracker@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:2] sink tracker_write needs data at most 0 ms old, but 'upd' (from tracker@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:2] sink tracker_write needs data at most 0 ms old, but 'upd' (from tracker@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "not expressible",
+   "v0.1 fix errors": [],
+   "after_status": "fix not expressible (METHOD 5.3): a lock held across read and write; neither v0.1 nor v0.2 has mutual exclusion",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:2] sink tracker_write needs data at most 0 ms old, but 'upd' (from tracker@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "not expressible",
+   "v0.2 fix errors": [],
+   "after_status_v02": "fix not expressible (METHOD 5.3): a lock held across read and write; neither v0.1 nor v0.2 has mutual exclusion",
+   "simulator before v0.1 (violating runs)": "267/300",
+   "simulator after v0.1 (violating runs)": null,
+   "simulator before v0.2 (violating runs)": "267/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2"
+   ],
+   "B0 flagged sinks (after)": null
+  },
+  {
+   "id": "S4-17",
+   "order": 17,
+   "part": "V",
+   "label": "V",
+   "project": "kubernetes-sigs/controller-runtime",
+   "commit": "https://github.com/kubernetes-sigs/controller-runtime/commit/8f9d0dfc84464e8a8fd5f5def0837d748be3bb8f",
+   "title": "Get into a reused object leaves fields from its earlier content",
+   "fix technique": "other: discard the earlier observation before re-reading",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:3.fresh.1] sink use_object needs data at most 0 ms old, but 'obj' (from api_get@0, api_get@2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:3.fresh.1] sink use_object needs data at most 0 ms old, but 'obj' (from api_get@0, api_get@2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at stale use",
+    "no_pc": "caught at stale use",
+    "min_derive": "missed"
+   },
+   "v0.1 verdict at 10x": "caught at stale use",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at stale use",
+   "v0.2 verdict without time rule": "caught at stale use",
+   "v0.2 errors (before)": [
+    "[main:3.fresh.1] sink use_object needs data at most 0 ms old, but 'obj' (from api_get@0, api_get@2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "39/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "39/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "3.fresh.1"
+   ],
+   "B0 flagged sinks (after)": [
+    "3.fresh.1"
+   ]
+  },
+  {
+   "id": "S4-26",
+   "order": 26,
+   "part": "V",
+   "label": "V",
+   "project": "etcd-io/etcd",
+   "commit": "https://github.com/etcd-io/etcd/commit/9f83a29b3b654efbe72078613ea839164f536a21",
+   "title": "read index from before a leader change used to serve a linearizable read",
+   "fix technique": "check added",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] sink serve_read needs data at most 0 ms old, but 'rs' (from read_state@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] sink serve_read needs data at most 0 ms old, but 'rs' (from read_state@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:1] sink serve_read needs data at most 0 ms old, but 'rs' (from read_state@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1] sink serve_read needs data at most 0 ms old, but 'rs' (from read_state@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "252/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "252/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "1"
+   ],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S4-43",
+   "order": 43,
+   "part": "V",
+   "label": "U",
+   "project": "hashicorp/nomad",
+   "commit": "https://github.com/hashicorp/nomad/commit/81504bce76b2b61e913ab711cb5836d7936903b8",
+   "title": "symlink target checked, then archived by path after a task could replace it",
+   "fix technique": "other: root-relative file access",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:2.then.0] sink archive_entry (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink archive_entry needs data at most 0 ms old, but 'info' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:2.then.0] sink archive_entry (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink archive_entry needs data at most 0 ms old, but 'info' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:2.then.0] sink archive_entry (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink archive_entry needs data at most 0 ms old, but 'info' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "not expressible",
+   "v0.1 fix errors": [],
+   "after_status": "fix not expressible (METHOD 5.3): the OS checks containment when the file is used (os.Root); neither version has a use-time condition other than a uid or version precondition",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:2.then.0] sink archive_entry (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink archive_entry needs data at most 0 ms old, but 'info' (from fs_lstat@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "not expressible",
+   "v0.2 fix errors": [],
+   "after_status_v02": "fix not expressible (METHOD 5.3): the OS checks containment when the file is used (os.Root); neither version has a use-time condition other than a uid or version precondition",
+   "simulator before v0.1 (violating runs)": "204/300",
+   "simulator after v0.1 (violating runs)": null,
+   "simulator before v0.2 (violating runs)": "204/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2.then.0"
+   ],
+   "B0 flagged sinks (after)": null
+  },
+  {
+   "id": "S4-73",
+   "order": 73,
+   "part": "V",
+   "label": "V",
+   "project": "apache/kafka",
+   "commit": "https://github.com/apache/kafka/commit/e487d88812745efcf6188f97abf81547a6812cb4",
+   "title": "upgrade of a rebalancing classic group treats last generation's assignment as current",
+   "fix technique": "other: force recomputation (epoch bump)",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] sink set_target needs data at most 0 ms old, but 'asg' (from classic_group@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] sink set_target needs data at most 0 ms old, but 'asg' (from classic_group@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:1] sink set_target needs data at most 0 ms old, but 'asg' (from classic_group@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1] sink set_target needs data at most 0 ms old, but 'asg' (from classic_group@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "267/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "267/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "1"
+   ],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S4-76",
+   "order": 76,
+   "part": "V",
+   "label": "V",
+   "project": "apache/kafka",
+   "commit": "https://github.com/apache/kafka/commit/19b61135aa626342c3402daba6c092f4e4b7fa2f",
+   "title": "assignment by topic name keeps partitions a re-created topic no longer has",
+   "fix technique": "check added",
+   "v0.2 form": "v0.2 objects (topic identity; assignment links by name, weak)",
+   "v0.2 objects used": true,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] sink assign needs data at most 0 ms old, but 'asg' (from classic_assignment@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] sink assign needs data at most 0 ms old, but 'asg' (from classic_assignment@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:1] sink assign needs data at most 0 ms old, but 'asg' (from classic_assignment@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "rejected",
+   "v0.1 fix errors": [
+    "[main:2.fresh.1] sink assign needs data at most 0 ms old, but 'kept' (from classic_assignment@0, metadata_image@1) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:2] action assign on 'a' needs Inc: it relies on partitions of classic_assignment@0, but the target may have changed since it was read; write with pre ver"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (Inc)",
+   "v0.2 fix errors": [
+    "[main:5] action assign on 'a' needs Inc: it relies on partitions of classic_assignment@0, but the target may have changed since it was read; write with pre ver",
+    "[main:5] action assign on 'a' needs Inc: it relies on partitions of topic@1, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh"
+   ],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "261/300",
+   "simulator after v0.1 (violating runs)": "38/300",
+   "simulator before v0.2 (violating runs)": "74/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": "811/3000",
+   "B0 flagged sinks (before)": [
+    "1"
+   ],
+   "B0 flagged sinks (after)": [
+    "2.fresh.1"
+   ]
+  },
+  {
+   "id": "S4-77",
+   "order": 77,
+   "part": "V",
+   "label": "V",
+   "project": "apache/kafka",
+   "commit": "https://github.com/apache/kafka/commit/7c46508d6c1a6a7c9f757e9c087f6e00e053e460",
+   "title": "DescribeGroups reports partitions eager members already revoked",
+   "fix technique": "check added",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] sink describe_response needs data at most 0 ms old, but 'asg' (from member_assignment@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] sink describe_response needs data at most 0 ms old, but 'asg' (from member_assignment@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:1] sink describe_response needs data at most 0 ms old, but 'asg' (from member_assignment@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1] sink describe_response needs data at most 0 ms old, but 'asg' (from member_assignment@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "267/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "267/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "1"
+   ],
+   "B0 flagged sinks (after)": [
+    "1.Superseded.1"
+   ]
+  },
+  {
+   "id": "S4-103",
+   "order": 103,
+   "part": "V",
+   "label": "V",
+   "project": "hashicorp/consul",
+   "commit": "https://github.com/hashicorp/consul/commit/958227ebd6c980acd7d611c289b4551c519ee39d",
+   "title": "secondary datacenter commits an older ACL policy read from a lagging follower",
+   "fix technique": "check added",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:3] sink apply_local needs data at most 0 ms old, but 'pols' (from remote_batch@2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:3] sink apply_local needs data at most 0 ms old, but 'pols' (from remote_batch@2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:3] sink apply_local needs data at most 0 ms old, but 'pols' (from remote_batch@2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:3] sink apply_local needs data at most 0 ms old, but 'pols' (from remote_batch@2) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "271/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "271/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "3"
+   ],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S4-107",
+   "order": 107,
+   "part": "V",
+   "label": "V",
+   "project": "hashicorp/consul",
+   "commit": "https://github.com/hashicorp/consul/commit/9f7626d50180f057f4361ebf33c1440be8150ac7",
+   "title": "after a snapshot restore, controllers keep reconciling from the replaced state",
+   "fix technique": "other: invalidate subscriptions so consumers re-read",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:1.0] sink reconcile needs data at most 0 ms old, but 'view' (from event_stream@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:1.0] sink reconcile needs data at most 0 ms old, but 'view' (from event_stream@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at stale use",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "v0.1 verdict at 10x": "caught at stale use",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at stale use",
+   "v0.2 verdict without time rule": "caught at stale use",
+   "v0.2 errors (before)": [
+    "[main:1.0] sink reconcile needs data at most 0 ms old, but 'view' (from event_stream@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "226/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "226/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "1.0"
+   ],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S4-112",
+   "order": 112,
+   "part": "V",
+   "label": "V",
+   "project": "hashicorp/nomad",
+   "commit": "https://github.com/hashicorp/nomad/commit/c6f64ed19d1716a24e9a3463824ae203d4d03c51",
+   "title": "after a region switch the UI shows data loaded for the previous region",
+   "fix technique": "re-read before acting",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:2] sink render needs data at most 0 ms old, but 'data' (from ui_store@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:2] sink render needs data at most 0 ms old, but 'data' (from ui_store@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:2] sink render needs data at most 0 ms old, but 'data' (from ui_store@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:2] sink render needs data at most 0 ms old, but 'data' (from ui_store@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "297/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "297/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2"
+   ],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S4-119",
+   "order": 119,
+   "part": "V",
+   "label": "V",
+   "project": "hashicorp/nomad",
+   "commit": "https://github.com/hashicorp/nomad/commit/4b91c3407825c67312961dd12ab3dd5098e7d04e",
+   "title": "existing claims read outside the write transaction miss its own writes",
+   "fix technique": "re-read before acting",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:2.then.0] sink upsert_claim (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from committed_view@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink upsert_claim needs data at most 0 ms old, but 'missing' (from committed_view@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:2.then.0] sink upsert_claim (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from committed_view@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink upsert_claim needs data at most 0 ms old, but 'missing' (from committed_view@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at stale use",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "v0.1 verdict at 10x": "caught at stale use",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at stale use",
+   "v0.2 verdict without time rule": "caught at stale use",
+   "v0.2 errors (before)": [
+    "[main:2.then.0] sink upsert_claim (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from committed_view@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+    "[main:2.then.0] sink upsert_claim needs data at most 0 ms old, but 'missing' (from committed_view@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "after_status_v02": "written",
+   "simulator before v0.1 (violating runs)": "193/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "193/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2.then.0"
+   ],
+   "B0 flagged sinks (after)": [
+    "1.fresh.1.then.0"
+   ]
+  },
+  {
+   "id": "S4-158",
+   "order": 158,
+   "part": "V",
+   "label": "V",
+   "project": "etcd-io/etcd",
+   "commit": "https://github.com/etcd-io/etcd/commit/2dcfa83094fa0f396c10467090d31208a574f920",
+   "title": "watch uses a token from an earlier auth revision; server cancels, client stuck",
+   "fix technique": "refresh on rejection",
+   "v0.2 form": "same program as v0.1 (no registered v0.2 requirement applies; CONVERSION.md)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:2] sink watch needs data at most 0 ms old, but 'tok' (from auth_token@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:2] sink watch needs data at most 0 ms old, but 'tok' (from auth_token@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:2] sink watch needs data at most 0 ms old, but 'tok' (from auth_token@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "not expressible",
+   "v0.1 fix errors": [],
+   "after_status": "fix not expressible (METHOD 5.3, as study 3): it sends with the old token, observes the rejection, gets a new token and resends; neither version has an action whose rejection is observed",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:2] sink watch needs data at most 0 ms old, but 'tok' (from auth_token@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "not expressible",
+   "v0.2 fix errors": [],
+   "after_status_v02": "fix not expressible (METHOD 5.3, as study 3): it sends with the old token, observes the rejection, gets a new token and resends; neither version has an action whose rejection is observed",
+   "simulator before v0.1 (violating runs)": "294/300",
+   "simulator after v0.1 (violating runs)": null,
+   "simulator before v0.2 (violating runs)": "294/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "2"
+   ],
+   "B0 flagged sinks (after)": null
+  }
+ ]
+}

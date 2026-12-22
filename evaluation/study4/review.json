@@ -1,0 +1,92 @@
+{
+ "S4-110": {
+  "review": "Caught at the faulty line: stored state is used after an unbounded gap with no proof. Storage drops proofs, so the time rule plays no part. The fix is rejected for two real paths it leaves open: a missing last-seen file (state written before the fix) and a recorded time in the future; with those refusing, it is accepted (sensitivity S1).",
+  "time_rule_role": "none (proof lost on storage)",
+  "fix": "rejected: missing-file and future-time paths still rejoin"
+ },
+ "S4-190": {
+  "review": "Caught at the faulty line by the re-stamp rule (rule 4), not the time rule: the watcher stamps a cached lease with the arrival time. The fix is rejected because the first renewal is unguarded, and, even when guarded, because v0.1's loop analysis widens the proof carried round the loop to unbounded (limit 1).",
+  "time_rule_role": "none (re-stamp rule)",
+  "fix": "rejected: first renewal unguarded; loop widening (limit 1)"
+ },
+ "S4-511": {
+  "review": "Caught at the stale use: the listed pod is never checked, so every eviction is flagged with or without the time rule. The v0.1 fix is rejected for an unchecked first eviction the fix did not touch, the keep-old path, and the retry decision taken on the previous attempt's pod. The v0.2 fix is rejected because a variable holding one of two observations is not an object (limit 2).",
+  "time_rule_role": "none (never checked)",
+  "fix": "rejected: partly unchanged code; keep-old path; limit 2 in v0.2"
+ },
+ "S4-3": {
+  "review": "Caught at the faulty line: the apply relies on the informer's list. v0.1 cannot express the create-only fix; v0.2 accepts it as pre ver, which rests on conversion choice C3.",
+  "time_rule_role": "none",
+  "fix": "v0.1 not expressible; v0.2 accepted (choice C3)"
+ },
+ "S4-5": {
+  "review": "Caught at the stale use: preemption decided from the informer's nomination. v0.1 accepts the fix (in-memory nomination, checked); v0.2 rejects it because the victims are deleted by name and v0.2 requires the target fresh when a delete relies on a non-object value (limit 3). Simulator search finds violations in the model.",
+  "time_rule_role": "none",
+  "fix": "v0.1 accepted; v0.2 rejected (Inc, limit 3)"
+ },
+ "S4-6": {
+  "review": "Caught at the stale use: requests computed from a cached pod with a field left by a failed attempt. Both checkers reject the fix, which still reads the field from the cache when the pod is bound.",
+  "time_rule_role": "none",
+  "fix": "rejected by both (still uses cached data)"
+ },
+ "S4-13": {
+  "review": "Caught at the faulty line: a write decided from a read with no check. The fix is a lock, which neither checker can express.",
+  "time_rule_role": "none",
+  "fix": "not expressible (lock)"
+ },
+ "S4-17": {
+  "review": "Caught at the stale use: the decoded object mixes an earlier read with the new one. The fix decodes only the new response and is accepted by both (the check stands for 'the response just arrived').",
+  "time_rule_role": "none",
+  "fix": "accepted by both"
+ },
+ "S4-26": {
+  "review": "Caught at the faulty line: the read index is used with no leader-change test. The fix, written as a check whose Superseded arm returns ErrLeaderChanged, is accepted by both.",
+  "time_rule_role": "none",
+  "fix": "accepted by both (Superseded stand-in)"
+ },
+ "S4-43": {
+  "review": "Caught at the faulty line: the symlink is checked and then used by path. The fix (os.Root) relies on the operating system checking containment at the time of use, which neither checker can express.",
+  "time_rule_role": "none",
+  "fix": "not expressible (use-time OS check)"
+ },
+ "S4-73": {
+  "review": "Caught at the faulty line: last generation's assignment set as the target. The fix, written as a check whose Superseded arm stands for 'rebalancing', is accepted by both.",
+  "time_rule_role": "none",
+  "fix": "accepted by both (Superseded stand-in)"
+ },
+ "S4-76": {
+  "review": "Caught at the faulty line: assignment by topic name used unchecked. Both checkers reject the fix, which filters by the current image but still uses the assignment by name; the simulator search finds violations, consistent with the fix allowing old partition numbers that exist in the new topic.",
+  "time_rule_role": "none",
+  "fix": "rejected by both (identity not checked)"
+ },
+ "S4-77": {
+  "review": "Caught at the faulty line: a superseded assignment reported. The fix, written as a check whose Superseded arm reports an empty assignment, is accepted by both.",
+  "time_rule_role": "none",
+  "fix": "accepted by both (Superseded stand-in)"
+ },
+ "S4-103": {
+  "review": "Caught at the faulty line: a batch read from a lagging follower applied unchecked. The fix, written as a check whose Superseded arm stands for the ModifyIndex comparison, is accepted by both.",
+  "time_rule_role": "none",
+  "fix": "accepted by both (Superseded stand-in)"
+ },
+ "S4-107": {
+  "review": "Caught at the stale use: reconciling from a subscription after a restore. The fix (re-subscribe in a loop) is accepted by both.",
+  "time_rule_role": "none",
+  "fix": "accepted by both"
+ },
+ "S4-112": {
+  "review": "Caught at the faulty line: data loaded for the previous region rendered after an unbounded gap. The fix (reload, then render) is accepted by both.",
+  "time_rule_role": "none",
+  "fix": "accepted by both"
+ },
+ "S4-119": {
+  "review": "Caught at the stale use: claims read outside the write transaction. The fix (read through the transaction) is accepted by both.",
+  "time_rule_role": "none",
+  "fix": "accepted by both"
+ },
+ "S4-158": {
+  "review": "Caught at the faulty line: a token from an earlier auth revision used unchecked. The fix (resend with a new token after the rejection) is not expressible, as in study 3.",
+  "time_rule_role": "none",
+  "fix": "not expressible (refresh on rejection)"
+ }
+}

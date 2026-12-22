@@ -1,0 +1,51 @@
+[
+ {
+  "case": "S4-110",
+  "variant": "Unknown and Future arms refuse instead of rejoining",
+  "checker": "v0.1",
+  "frozen verdict": "rejected (2 errors)",
+  "variant verdict": "accepted"
+ },
+ {
+  "case": "S4-190",
+  "variant": "first renewal also guarded (check before the loop)",
+  "checker": "v0.1",
+  "frozen verdict": "rejected (2 errors)",
+  "variant verdict": "rejected (1 errors)"
+ },
+ {
+  "case": "S4-511",
+  "variant": "initial list checked; re-read always used (no keep-old path)",
+  "checker": "v0.1",
+  "frozen verdict": "rejected (4 errors)",
+  "variant verdict": "rejected (2 errors)"
+ },
+ {
+  "case": "S4-511",
+  "variant": "initial list checked; keep-old path kept as in the fix",
+  "checker": "v0.1",
+  "frozen verdict": "rejected (4 errors)",
+  "variant verdict": "rejected (3 errors)"
+ },
+ {
+  "case": "S4-511",
+  "variant": "re-read always used (no keep-old path)",
+  "checker": "v0.2",
+  "frozen verdict": "rejected (3 errors)",
+  "variant verdict": "rejected (3 errors)"
+ },
+ {
+  "case": "S4-5",
+  "variant": "victim view read in 0 ms (in-memory snapshot)",
+  "checker": "v0.2",
+  "frozen verdict": "rejected (1 errors)",
+  "variant verdict": "rejected (1 errors)"
+ },
+ {
+  "case": "S4-5",
+  "variant": "victim view in 0 ms and victims deleted with a UID precondition",
+  "checker": "v0.2",
+  "frozen verdict": "rejected (1 errors)",
+  "variant verdict": "rejected (1 errors)"
+ }
+]

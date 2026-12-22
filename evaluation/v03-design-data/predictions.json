@@ -1,0 +1,109 @@
+{
+ "D1": {
+  "prediction": "every program v0.2 accepts stays accepted",
+  "held": true,
+  "counter_examples": []
+ },
+ "D2": {
+  "prediction": "every buggy version of studies 1-4 is still flagged",
+  "held": false,
+  "buggy programs": 71,
+  "missed": [
+   "study 1 SWR1 before"
+  ]
+ },
+ "D3": {
+  "prediction": "Vault S2 accepted; frozen fix rejected only at the unguarded first renewal",
+  "S2": "accepted",
+  "S2 v0.2": "rejected",
+  "frozen fix": "rejected",
+  "frozen fix error locations": [
+   "1.0"
+  ],
+  "held": true
+ },
+ "D4": {
+  "prediction": "kubectl #511 frozen v0.2 fix rejected for Inc, no 'not an object'",
+  "errors": [
+   "[main:2.1.else.3] action evict on 'pod' needs Inc: it relies on deleting of pod@0, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh",
+   "[main:2.1.else.3] action evict on 'pod' needs Inc: it relies on deleting of pod@2#pod, but these facts can change; only stable facts (a set stable field, the uid, a link) survive, otherwise read fresh",
+   "[main:2.1.else.3] action evict on 'pod' needs Inc: it relies on deleting of pod@2.1.else.2#pod, but the target may have changed since it was read; write with pre ver"
+  ],
+  "held": true
+ },
+ "D5": {
+  "prediction": "#5 frozen v0.2 fix rejected; S5 (uid precondition) accepted",
+  "frozen": "rejected",
+  "S5": "accepted",
+  "S5 simulator violating runs (300)": 0,
+  "held": true
+ },
+ "D6": {
+  "prediction": "#3 as create with pre absent accepted; buggy version flagged",
+  "re-conversion": true,
+  "before": "rejected",
+  "fix": "accepted",
+  "simulator before / fix violating runs (300)": [
+   0,
+   0
+  ],
+  "held": true
+ },
+ "D7": {
+  "prediction": "HIVE-20349, KAFKA-8341, etcd #158 with sink_try accepted under A9",
+  "re-conversion": true,
+  "verdicts": {
+   "HIVE-20349": "accepted under A9 server checks (query_host)",
+   "KAFKA-8341": "accepted under A9 server checks (group_request)",
+   "S4-158": "accepted under A9 server checks (watch)"
+  },
+  "simulator violating runs (300 each)": {
+   "HIVE-20349": 0,
+   "KAFKA-8341": 0,
+   "S4-158": 0
+  },
+  "held": true
+ },
+ "D8": {
+  "prediction": "#43 with OS-checked sink_try accepted under A9; #13 stays not expressible",
+  "re-conversion": true,
+  "#43": "rejected",
+  "#13": "not expressible (no lock in v0.3)",
+  "held": false
+ },
+ "D9": {
+  "prediction": "study 4 part-T fixes as frozen stay rejected (0 of 3)",
+  "verdicts": {
+   "S4-110": {
+    "v0.1 form": "rejected",
+    "v0.2 form": "rejected"
+   },
+   "S4-190": {
+    "v0.1 form": "rejected",
+    "v0.2 form": "rejected"
+   },
+   "S4-511": {
+    "v0.1 form": "rejected",
+    "v0.2 form": "rejected"
+   }
+  },
+  "held": true
+ },
+ "D10": {
+  "prediction": "the time rule changes no verdict on any real bug",
+  "buggy versions whose verdict depends on the time rule": [],
+  "held": true
+ },
+ "summary": {
+  "D1": true,
+  "D2": false,
+  "D3": true,
+  "D4": true,
+  "D5": true,
+  "D6": true,
+  "D7": true,
+  "D8": false,
+  "D9": true,
+  "D10": true
+ }
+}

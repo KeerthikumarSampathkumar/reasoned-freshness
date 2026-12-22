@@ -1,0 +1,84 @@
+{
+ "A9 broken (receivers accept stale requests)": {
+  "programs": 20000,
+  "accepted": 2691,
+  "rejected": 17309,
+  "runs_of_accepted": 53820,
+  "violating_runs_of_accepted": 4288,
+  "accepted_programs_with_violation": 457,
+  "accepted_programs_using_rule": {
+   "R12-merge": 334,
+   "I-uid": 343,
+   "R11-threshold": 556,
+   "I-ver": 700,
+   "I-fresh-pre": 489,
+   "A9": 546,
+   "I-link": 243,
+   "I-absent": 549,
+   "I-fresh": 62,
+   "Mono-server": 121,
+   "I-snap": 83,
+   "Mono-guard": 107,
+   "NoRollback": 60
+  },
+  "accepted_relying_on": {
+   "A9 server checks": 559,
+   "A8 server-enforced monotone field": 121,
+   "A7 snapshot": 83,
+   "A6 ordered versions": 60
+  },
+  "runs_of_rejected": 51927,
+  "violating_runs_of_rejected": 9880,
+  "seconds": 37.3,
+  "examples": [
+   {
+    "program": 31,
+    "seed": 31000,
+    "inc": [],
+    "stale": [
+     [
+      "srv",
+      "x1",
+      "939.4",
+      "0"
+     ]
+    ],
+    "unhandled": [],
+    "rollback": [],
+    "mono": []
+   },
+   {
+    "program": 31,
+    "seed": 31001,
+    "inc": [],
+    "stale": [
+     [
+      "srv",
+      "x1",
+      "3536.8",
+      "0"
+     ]
+    ],
+    "unhandled": [],
+    "rollback": [],
+    "mono": []
+   },
+   {
+    "program": 31,
+    "seed": 31002,
+    "inc": [],
+    "stale": [
+     [
+      "srv",
+      "x1",
+      "2.6",
+      "0"
+     ]
+    ],
+    "unhandled": [],
+    "rollback": [],
+    "mono": []
+   }
+  ]
+ }
+}

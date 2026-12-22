@@ -106,6 +106,18 @@ Building the checker led to four recorded amendments to the registered rules
 ([design, section 11](docs/DESIGN-v0.2.md#11-changes-after-registration)), all made before
 study 3 opens any bug.
 
+## Version 0.3 (experimental, not yet released)
+
+Designed from study 4's findings and registered before any code
+([design](docs/DESIGN-v0.3.md), [formal changes](docs/FORMAL-v0.3.md)). It removes the three
+precision limits study 4 found (loops, merged observations, decisions from fresh non-object values),
+adds `sink_try` / `act_try` for receivers that refuse stale requests and say so, and create-only
+writes. In the model it is sound on 50,000 random programs, catches five planted checker bugs and
+a broken receiver assumption, and accepts everything v0.2 accepts. On design data, 8 of 10
+predictions held; one failure revealed a fourth limit (a stale decision that only filters an
+attempt). **It has not been tested on any bug it was not designed from**
+([results](evaluation/v03-design-data/RESULTS.md)).
+
 ## Repository layout
 
 | Path | Contents |
@@ -123,6 +135,7 @@ study 3 opens any bug.
 | `examples/corpus2.py` | 24 v0.2 example programs |
 | `evaluation/kubernetes-v02/` | Study-2 cases re-scored under v0.2 (design data, not evidence) |
 | `evaluation/study3/` | Pre-registered third study: method, sources, screening of 194 candidates, frozen cases, results |
+| `evaluation/v03-design-data/` | v0.3 predictions on design data (studies 1–4), with re-conversions marked |
 | `evaluation/study4/` | Pre-registered fourth study: method, sources, screening of 600 commits, frozen cases, results, sensitivity variants |
 | `CHANGELOG.md` | What changed in each version |
 | `docs/CONCEPT_NOTE.md` | Concept note |

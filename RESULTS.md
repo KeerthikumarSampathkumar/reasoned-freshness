@@ -113,3 +113,15 @@ Pre-registered; 600 commits matching symptom words in 8 projects screened; 18 ca
 | Precision limits found | 3 (loop widening in v0.1; object merge and non-object inputs in v0.2) |
 
 Full report: [evaluation/study4/RESULTS.md](evaluation/study4/RESULTS.md).
+
+## Version 0.3 checker (22 December 2026, unreleased, experimental)
+
+| Test | Result |
+| --- | --- |
+| Refinement of v0.2: 170 named + 40,000 random programs | accepts everything v0.2 accepts; errors a subset of v0.2's |
+| 50,000 random programs with R11–R15 near-misses | 0 violations in 135,120 runs of 6,756 accepted programs |
+| Planted checker bugs W9–W13 (20,000 programs each) | all found (21 to 3,559 violating runs) |
+| Broken receiver assumption A9 | visible (4,288 violating runs) |
+| Predictions on design data (studies 1–4) | 8 of 10 held; D2 failed as worded (study 1's old miss), D8 failed (limit L4) |
+
+Full report: [evaluation/v03-design-data/RESULTS.md](evaluation/v03-design-data/RESULTS.md).

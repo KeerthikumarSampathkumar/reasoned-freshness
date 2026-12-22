@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **v0.3 (experimental):** design registered before code (`docs/DESIGN-v0.3.md`, 22 December 2026,
+  with five recorded amendments) and formal changes (`docs/FORMAL-v0.3.md`). New files
+  `rf/ir3.py`, `rf/checker3.py`, `rf/runtime3.py`; v0.1 and v0.2 unchanged. Loop heads widen to
+  program thresholds (R11); merged observations of one view (R12); `Inc` restated and I-fresh-pre
+  (R13); `sink_try` / `act_try` with receiver checks, assumption A9 (R14); create with `pre absent`
+  (R15). Tests: refinement of v0.2 (`tests/test_refinement3.py`), soundness and planted bugs
+  W9–W13 and the A9 breach (`tests/fuzz_soundness3.py`); predictions on design data
+  (`evaluation/v03-design-data/`): 8 of 10 held, a fourth limit (L4) found.
+
 ## 0.2.1 (22 December 2026)
 
 The fourth study; no change to either checker.

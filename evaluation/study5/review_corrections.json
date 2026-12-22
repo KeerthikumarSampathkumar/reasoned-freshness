@@ -1,0 +1,55 @@
+{
+ "S5-221": {
+  "error": "E1: re-read in the Superseded arm written without a check (CONVERSION rule: re-read = read + check)",
+  "frozen fix verdict": "rejected (all three)",
+  "corrected": {
+   "v0.1": "accepted",
+   "v0.3": "accepted",
+   "v0.1 errors": [],
+   "simulator v0.1 (violating runs of 300)": 0,
+   "simulator v0.3 (violating runs of 300)": 0
+  }
+ },
+ "S5-520": {
+  "error": "E2: cell activity_info declared without Expired, Unknown",
+  "frozen fix verdict": "rejected (all three)",
+  "corrected": {
+   "before": {
+    "v0.1": "rejected",
+    "v0.3": "rejected",
+    "v0.1 errors": [
+     "[main:6.then.0] sink dispatch_cancel (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cell activity_info) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+     "[main:6.then.0] sink dispatch_cancel needs data at most 0 ms old, but 'c' (from cell activity_info) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+    ]
+   },
+   "after": {
+    "v0.1": "rejected",
+    "v0.3": "rejected",
+    "v0.1 errors": [
+     "[main:6.then.0] sink dispatch_cancel (decision taken under a branch) needs data at most 0 ms old, but 'branch condition' (from cell activity_info) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)",
+     "[main:6.then.0] sink dispatch_cancel needs data at most 0 ms old, but 'c' (from cell activity_info) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+    ]
+   }
+  }
+ },
+ "S5-525": {
+  "error": "E2: cell load_data declared without Expired, Unknown",
+  "frozen fix verdict": "rejected (all three)",
+  "corrected": {
+   "before": {
+    "v0.1": "rejected",
+    "v0.3": "rejected",
+    "v0.1 errors": [
+     "[main:2.1] sink split_bundle needs data at most 0 ms old, but 'x' (from cell load_data) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+    ]
+   },
+   "after": {
+    "v0.1": "rejected",
+    "v0.3": "rejected",
+    "v0.1 errors": [
+     "[main:2.3] sink split_bundle needs data at most 0 ms old, but 'x' (from cell load_data) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+    ]
+   }
+  }
+ }
+}

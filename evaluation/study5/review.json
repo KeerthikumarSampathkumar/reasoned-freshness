@@ -1,0 +1,117 @@
+{
+ "S5-125": {
+  "review": "Caught at the faulty line: the reset uses the generation read before the round trip, never checked. The fix's manual test (generationUnchanged) is a check with a Superseded arm, so all three accept it; the v0.3 form (sink_try, Rejected arm) gets the same verdicts as v0.1/v0.2.",
+  "time_rule_role": "none (never checked)",
+  "fix": "accepted (check added); same in v0.3 form"
+ },
+ "S5-221": {
+  "review": "Caught at the faulty line. The fix is rejected because the Superseded arm re-reads the push context without a check: a conversion error (E1, review_corrections.json); corrected, all accept and 0/300 violating runs.",
+  "time_rule_role": "none (never checked)",
+  "fix": "rejected: conversion error E1; corrected: accepted"
+ },
+ "S5-356": {
+  "review": "Caught at the stale use: auth data loaded from storage, no proof. The re-read + check stand-in is accepted.",
+  "time_rule_role": "none (proof lost on storage)",
+  "fix": "accepted (stand-in)"
+ },
+ "S5-422": {
+  "review": "Caught at the faulty line: the stale-OK path serves a stored value with no check. The fix checks at 0 (TTL 0) and is accepted.",
+  "time_rule_role": "none (never checked on that path)",
+  "fix": "accepted"
+ },
+ "S5-421": {
+  "review": "Caught at the faulty line, as #422. The fix's 3 s age bound is a check and is accepted. The simulator finds no violation in the buggy version (0/300): its schedules did not produce a gap longer than the bound.",
+  "time_rule_role": "none (never checked on that path)",
+  "fix": "accepted"
+ },
+ "S5-480": {
+  "review": "Caught at the stale use: the kubeconfig token is loaded and used with no proof. Fix not expressible (C8).",
+  "time_rule_role": "none (proof lost on storage)",
+  "fix": "not expressible"
+ },
+ "S5-520": {
+  "review": "Caught at the faulty line. The fix is rejected: the cleared field is a constant the model cannot follow (C10), so the cancel stays reachable with an unchecked stored value; also the cell was declared without Expired, Unknown (conversion error E2; corrected, still rejected).",
+  "time_rule_role": "none",
+  "fix": "rejected: C10 (model does not track the cleared value); E2"
+ },
+ "S5-525": {
+  "review": "As #520: removal before the split is a stored constant the model cannot follow (C10); conversion error E2 (corrected, still rejected).",
+  "time_rule_role": "none",
+  "fix": "rejected: C10; E2"
+ },
+ "S5-8": {
+  "review": "Caught at the faulty line. The fix is rejected only because the not-found decision is taken under branch conditions from the earlier cache and lister reads (limit L4); the API read is checked. The V-M3 search finds no violating run (0/3000).",
+  "time_rule_role": "none (never checked)",
+  "fix": "rejected: L4 only (false alarm)"
+ },
+ "S5-12": {
+  "review": "Caught at the stale use. The fix takes the newer of two cache views and adds no check; rejected, and the search finds violating runs (2729/3000): in the model the queued view can also be stale.",
+  "time_rule_role": "none (never checked)",
+  "fix": "rejected: fix adds no check (both views are caches)"
+ },
+ "S5-31": {
+  "review": "As #12: the mutation cache is still a cache, no check; rejected (2645/3000 violating runs in the search). The real fix relies on the claim update's resourceVersion conflict, which no registered v0.2 requirement covers (C1).",
+  "time_rule_role": "none (never checked)",
+  "fix": "rejected: fix adds no check"
+ },
+ "S5-17": {
+  "review": "Caught at the faulty line. v0.1 accepts the fix (epoch test as Superseded). v0.2 rejects its object form: comparing the incarnation seen by two views does not establish the target's incarnation at the action (needs Inc; write with pre ver). The search finds no violating run (0/3000): a false alarm of v0.2 on its own construct.",
+  "time_rule_role": "none",
+  "fix": "v0.1 accepted; v0.2/v0.3 rejected (needs Inc; false alarm)"
+ },
+ "S5-18": {
+  "review": "Caught at the faulty line; the re-read + check stand-in is accepted.",
+  "time_rule_role": "none",
+  "fix": "accepted (stand-in)"
+ },
+ "S5-24": {
+  "review": "Caught at the faulty line. The fix ignores only records detected as older; records not detected (Expired, Unknown arms) are applied as before, so it is rejected, with violating runs in the search (2630/3000).",
+  "time_rule_role": "none",
+  "fix": "rejected: fix detects only one kind of staleness"
+ },
+ "S5-206": {
+  "review": "Caught at the faulty line. Fix not expressible (conditional write, C9).",
+  "time_rule_role": "none",
+  "fix": "not expressible"
+ },
+ "S5-209": {
+  "review": "Caught at the faulty line. The fix is rejected for the cache-hit path it leaves unchanged (unchecked cached manifests, default bound 0) and for the branch on the cache read (L4-like); search 1976/3000.",
+  "time_rule_role": "none",
+  "fix": "rejected: unchanged cache-hit path"
+ },
+ "S5-211": {
+  "review": "As #24: conditions without a detectable generation mismatch are reported as before; rejected (2632/3000).",
+  "time_rule_role": "none",
+  "fix": "rejected: fix detects only one kind of staleness"
+ },
+ "S5-216": {
+  "review": "As #24 (2632/3000).",
+  "time_rule_role": "none",
+  "fix": "rejected: fix detects only one kind of staleness"
+ },
+ "S5-217": {
+  "review": "Caught at the stale use; the recomputation written as read + check is accepted. B0 flags this fix (the derived value is not the checked variable); v0.1 does not.",
+  "time_rule_role": "none",
+  "fix": "accepted (stand-in)"
+ },
+ "S5-218": {
+  "review": "As #24: the fix skips clusters with an unknown identity; other staleness of the push context is not detected (2950/3000).",
+  "time_rule_role": "none",
+  "fix": "rejected: fix detects only one kind of staleness"
+ },
+ "S5-237": {
+  "review": "Caught at the faulty line. Fix not expressible (conditional write, C9).",
+  "time_rule_role": "none",
+  "fix": "not expressible"
+ },
+ "S5-238": {
+  "review": "Caught at the stale use; the fix (final LAC as a constant, otherwise bookie read + check) is accepted.",
+  "time_rule_role": "none",
+  "fix": "accepted"
+ },
+ "S5-239": {
+  "review": "Caught at the faulty line. As #8, the fix is rejected only for the branch on the cached metadata (L4); search 0/3000.",
+  "time_rule_role": "none",
+  "fix": "rejected: L4 only (false alarm)"
+ }
+}

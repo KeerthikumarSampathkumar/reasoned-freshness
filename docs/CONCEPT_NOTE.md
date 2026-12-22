@@ -1,7 +1,7 @@
 # Reasoned Freshness: Concept Note
 
 Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
-(ORCID 0009-0005-5615-015X). Version 0.2.1, 22 December 2026 (first version 0.1, 14 December
+(ORCID 0009-0005-5615-015X). Version 0.3.0, 22 December 2026 (first version 0.1, 14 December
 2026). Companion to
 [Reasoned Absence](https://doi.org/10.5281/zenodo.25045018).
 
@@ -32,6 +32,12 @@ Version 0.2.1 adds a fourth pre-registered study: 600 commits matching symptom w
 projects were screened and 18 bugs scored. All were caught, again without the time rule; v0.2's
 own constructs applied to only 4 of them and accepted 1 fix; and three precision limits of the
 checkers were found, one of which rejects the correct form of the check-then-wait pattern.
+Version 0.3.0 adds an experimental third checker, designed to remove those limits and to accept
+fixes that let a receiver refuse a stale request, and a fifth pre-registered study on 23 fresh
+bugs from eight projects (six of them new). Every buggy version was caught again, the time rule
+had its first fair test (8 check-then-wait cases) and changed no verdict, and v0.3's new rules
+changed no verdict either: real fixes are almost all re-reads or added version tests, which the
+earlier checkers already handle.
 
 ## The problem
 
@@ -167,9 +173,9 @@ that could be found.
   code in its original manual form. The study shows that code written this way cannot contain
   these bugs, not that the checker finds them in existing code.
 - **The time rule was not exercised by real bugs.** Removing it changes no verdict in any of the
-  four studies (50 real bugs in all; studies 3 and 4 had fewer than 5 check-then-wait cases each,
-  too few to count as a test). In every one of the 50 bugs the code never checked the stale value
-  at all, so a rule about how a proof decays had nothing to act on. The rule is needed for
+  five studies (73 real bugs in all). Study 5 was its first fair test (8 check-then-wait cases,
+  at least the 5 the method requires): a negative result. In every one of the 73 bugs the code
+  never checked the stale value at all, so a rule about how a proof decays had nothing to act on. The rule is needed for
   soundness (the randomised test shows this), and check-then-await bugs are known in principle
   (for example the AWS outage of October 2025), but the samples contain few with a public fix.
 - **The checkers are imprecise on loops and merged observations** (study 4). v0.1 widens the age of
@@ -183,7 +189,12 @@ that could be found.
   it accepted none of the 11 Kubernetes fixes. Version 0.2 (experimental, 0.2.0) expresses these.
   On fresh bugs (study 4) its registered rules fit only 4 of 15 identity and version cases, all
   but one from Kubernetes, and it accepted 1 of those 4 fixes.
-- **Refresh on rejection is not expressible.** Two of the three study-3 fixes and one of the
+- **Version 0.3's extensions found almost nothing to do on real fixes** (study 5): only 2 of 23
+  cases used anything its new rules apply to, and it changed no verdict. Its known limit L4 (a
+  stale value that only decides whether to try) rejected two correct fixes.
+- **Refresh on rejection is not expressible in v0.1 or v0.2**; v0.3 can write it when the
+  receiver's refusal is documented, but the one study-5 fix of that shape refuses on a field value,
+  which v0.3's receiver checks (age, identity) do not cover. Two of the three study-3 fixes and one of the
   study-4 fixes act on the old value, let the server reject it, then look the value up again and
   retry; neither version can write that. Nor can either express a lock or a check the operating
   system makes at the time of use (study 4).
@@ -206,16 +217,15 @@ freshness, unlike presence, is not stable once checked.
 
 ## Next steps
 
-1. Done in 0.2.0 and 0.2.1: version 0.2 and studies 3 and 4. Study 4 gave v0.2 four tests on
-   fresh bugs; more are needed, outside Kubernetes as well.
-2. Version 0.3: fix the three precision limits found in study 4; actions that can report
-   "refused because the observation is stale" as a handled reason, so that refresh-on-rejection
-   fixes can be accepted; and a decision on whether the time rule is worth its cost after four
-   studies without a real use.
+1. Done in 0.2.0, 0.2.1 and 0.3.0: versions 0.2 and 0.3 and studies 3 to 5.
+2. A write-up of all five studies. Their main finding is about real stale-state fixes (almost
+   all re-reads or added version tests) and about what a checker must do to accept them, more than
+   about the checkers themselves; whether the time rule is worth its cost is now answered for
+   these samples: it was never needed.
 3. A static checker for TypeScript or Python on top of the run-time library, as was done for
    Reasoned Absence.
-4. An independent conversion of a sample of cases from all four studies, by someone who has
-   not seen the verdicts (study 4 set aside 5 cases for this).
+4. An independent conversion of a sample of cases, by someone who has not seen the verdicts
+   (studies 4 and 5 set aside 5 cases each for this).
 
 ## Acknowledgements and use of AI tools
 

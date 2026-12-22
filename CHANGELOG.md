@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.3.0 (22 December 2026)
+
+Version 0.3 of the checker (experimental) and the fifth, pre-registered study. The v0.1 and v0.2
+checkers are unchanged; v0.3 is in new files and frozen for study 5
+(`evaluation/study5/FROZEN_CHECKER_V03.sha256`).
 
 - **v0.3 (experimental):** design registered before code (`docs/DESIGN-v0.3.md`, 22 December 2026,
   with five recorded amendments) and formal changes (`docs/FORMAL-v0.3.md`). New files

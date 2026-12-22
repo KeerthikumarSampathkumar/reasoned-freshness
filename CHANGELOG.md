@@ -10,6 +10,13 @@
   (R15). Tests: refinement of v0.2 (`tests/test_refinement3.py`), soundness and planted bugs
   W9–W13 and the A9 breach (`tests/fuzz_soundness3.py`); predictions on design data
   (`evaluation/v03-design-data/`): 8 of 10 held, a fourth limit (L4) found.
+- **Study 5 (pre-registered 22 December 2026):** v0.3 frozen and tested on fresh bugs; 600 commits
+  screened (study 4's unscreened matches and six new projects), 23 cases converted and frozen,
+  scored with all three checkers. N-M1 = 0 (v0.3's new rules changed no verdict: a negative
+  result); time rule needed 0 of 8 part-T cases (its first fair test: a negative result); all
+  buggy versions caught; fixes accepted 8 / 7 / 7 of 20 (v0.1 / v0.2 / v0.3); L4 hit twice; 0
+  violating runs for v0.3-accepted fixes; 3 conversion errors found after the freeze, reported with
+  corrected verdicts. `evaluation/study5/`.
 
 ## 0.2.1 (22 December 2026)
 

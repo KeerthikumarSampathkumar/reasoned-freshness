@@ -1,0 +1,240 @@
+"""Independent conversion of the blind-sample cases (evaluation/blind/INSTRUCTIONS.md).
+
+Converter: <your name or handle>
+Date: <date>
+Time taken: <hours>
+Looked at anything on the "do not open" list? <no / yes: what>
+"""
+from rf.ir import Program, Fn, Source, Sink, Cell
+from rf.ir2 import ObjSource, Act
+from rf.ir3 import Sink3, Act3
+
+FAIL = [("fail", "x")]
+CASES = []
+
+
+def P(name, sources, sinks, cells, main):
+    p = Program(name, sources, sinks, cells)
+    p.fns["main"] = Fn("main", body=main)
+    return p
+
+
+# ---------------------------------------------------------------------------
+# 1. study5 #17  apache/kafka  d46781d4db3f9330c64a01078b96637f75a02419
+#    KAFKA-15221; Fix the race between fetch requests from a rebooted follower. (#14053)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-5-17", study="study5", order=17,
+    before=None,      # P("B-17", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    before_v03=None,  # same as the v0.2 form unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 2. study4 #5  kubernetes/kubernetes  1efdf39a5e33af76f8644d6b25adfe151ea17761
+#    scheduler: check preemption eligibility against the in-memory nomination
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-4-5", study="study4", order=5,
+    before=None,      # P("B-5", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 3. study5 #125  apache/kafka  5c0fd36ee53052fa8a92dac1266fee3aaf16d7a1
+#    KAFKA-9823: Remember the sent generation for the coordinator request (#8445)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-5-125", study="study5", order=125,
+    before=None,      # P("B-125", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    before_v03=None,  # same as the v0.2 form unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 4. study4 #511  kubernetes/kubernetes  66fdbe105831e08b588dd01039a7e3130fd2d36f
+#    fix using stale pod when evict failed and retry (#133461)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-4-511", study="study4", order=511,
+    before=None,      # P("B-511", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 5. study5 #239  apache/pulsar  2a4d158948cb4bacb0d99be9520a83502427f962
+#    [fix][broker] Refresh stale partition metadata before rejecting a partition (#27105)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-5-239", study="study5", order=239,
+    before=None,      # P("B-239", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    before_v03=None,  # same as the v0.2 form unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 6. study4 #76  apache/kafka  19b61135aa626342c3402daba6c092f4e4b7fa2f
+#    KAFKA-21649: Do not assign partitions that no longer exist when upgrading a classic group (#24366)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-4-76", study="study4", order=76,
+    before=None,      # P("B-76", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 7. study5 #356  apache/pulsar  075b625993746a6c2d72343cb969845aed2cd28a
+#    [fix][proxy] Refresh auth data if ProxyLookupRequests (#20067)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-5-356", study="study5", order=356,
+    before=None,      # P("B-356", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    before_v03=None,  # same as the v0.2 form unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 8. study4 #6  kubernetes/kubernetes  0323d3cac57d40d509328d692ed8d2420ce2674c
+#    scheduler/noderesources: ignore stale extraNodeAllocatableResources on unbound pods
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-4-6", study="study4", order=6,
+    before=None,      # P("B-6", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 9. study5 #238  apache/pulsar  fb8916a266f8ed64203eb2e0241efe0e37307762
+#    [fix][ml] Read published positions through stale read-only caches (#27223)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-5-238", study="study5", order=238,
+    before=None,      # P("B-238", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    before_v03=None,  # same as the v0.2 form unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 10. study4 #119  hashicorp/nomad  4b91c3407825c67312961dd12ab3dd5098e7d04e
+#    DHV: fix unmet claims handling for terminal allocations (#27613)
+# Functions read (parent commit):
+# Choices made:
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...) / ObjSource(...)
+snk = {}       # name -> Sink(...) / Act(...)  (Sink3 / Act3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-4-119", study="study4", order=119,
+    before=None,      # P("B-119", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v02=None,  # same program as `before` if no v0.2 rule applies (rule 9)
+    after_v02=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))

@@ -202,7 +202,7 @@ Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and or
 That DOI covers all versions and always resolves to the newest release. Earlier versions have
 their own DOIs: 0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1
 https://doi.org/10.5281/zenodo.25369931, 0.2.0 https://doi.org/10.5281/zenodo.25490572,
-0.2.1 https://doi.org/10.5281/zenodo.25522317.
+0.2.1 https://doi.org/10.5281/zenodo.25522317, 0.3.0 https://doi.org/10.5281/zenodo.25527446.
 
 See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
 

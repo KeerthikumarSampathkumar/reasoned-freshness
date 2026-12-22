@@ -35,6 +35,9 @@ iteration it may no longer hold, and the checker knows that.
   Sieve's list; a negative result for v0.1 (new in 0.1.1)
 - [Study 3](evaluation/study3/RESULTS.md): pre-registered; 194 candidates screened, 3 retry bugs
   scored; the time rule is still untested and v0.2 found no fresh bug to test on
+- [Study 4](evaluation/study4/RESULTS.md): pre-registered; 600 commits from 8 projects screened,
+  18 bugs scored; the time rule still changed no verdict, v0.2 had 4 real tests and accepted 1
+  fix, and three precision limits of the checkers were found (new after 0.2.0)
 
 ## Results at a glance
 
@@ -46,6 +49,7 @@ iteration it may no longer hold, and the checker knows that.
 | 18 real stale-data bugs (google-auth, botocore, cachecontrol, requests-cache, aiohttp, SWR, TanStack Query, PX4, ArduPilot, Home Assistant) | 16 caught, 1 for an unrelated reason, 1 missed; all 18 fixes accepted. Existing type checkers: 0 |
 | 11 Kubernetes controller bugs (Sieve, OSDI 2022), pre-registered | Time rule needed: **0**. All 11 flagged by the discipline; **0 of 11 project fixes accepted** (7 rejected, 4 not expressible in v0.1) |
 | Study 3, pre-registered: 194 candidates from a retry-bug list and the Acto and OAT operator-bug lists | 3 retry bugs qualify (HIVE-20349, KAFKA-8341, SPARK-27515): all caught, time rule needed **0**; 1 fix accepted, 2 not expressible. No operator bug qualifies, so v0.2 is untested on fresh bugs |
+| Study 4, pre-registered: 600 commits matching symptom words in 8 projects (Kubernetes, controller-runtime, etcd, Consul, Nomad, Vault, ZooKeeper, Kafka) | 18 bugs scored (3 check-then-wait, 15 identity/version): all 18 caught by v0.1, v0.2 and the naive baseline; time rule needed **0**; fixes accepted: 9 of 18 by each checker, none of the 3 part-T fixes; v0.2's own constructs applied to 4 part-V cases and accepted 1 fix |
 
 What the real-bug numbers do and do not show is spelled out in the
 [study](evaluation/real-bugs/RESULTS.md#headline): the catches come from the discipline
@@ -91,7 +95,12 @@ stricter than predicted. The v0.2 checker is now frozen
 (`evaluation/study3/FROZEN_CHECKER_V02.sha256`) for study 3.
 
 Study 3 found no qualifying identity or version bug in either registered operator-bug list (124
-distinct bugs), so **v0.2 has not yet been tested on bugs it was not designed from**.
+distinct bugs). [Study 4](evaluation/study4/RESULTS.md) searched commit histories instead and
+found 15. Only 4 of them could use v0.2's constructs (its registered rules fit Kubernetes);
+v0.2 accepted 1 of those 4 fixes, on a conversion choice that favours it. Study 4 also found three
+precision limits: v0.1 rejects a correctly guarded check-sleep-use loop (the very pattern the time
+rule targets), and v0.2 loses track of an object that may hold one of two observations, and is
+strict when a delete relies on a value that is not an object observation.
 
 Building the checker led to four recorded amendments to the registered rules
 ([design, section 11](docs/DESIGN-v0.2.md#11-changes-after-registration)), all made before
@@ -114,6 +123,7 @@ study 3 opens any bug.
 | `examples/corpus2.py` | 24 v0.2 example programs |
 | `evaluation/kubernetes-v02/` | Study-2 cases re-scored under v0.2 (design data, not evidence) |
 | `evaluation/study3/` | Pre-registered third study: method, sources, screening of 194 candidates, frozen cases, results |
+| `evaluation/study4/` | Pre-registered fourth study: method, sources, screening of 600 commits, frozen cases, results, sensitivity variants |
 | `CHANGELOG.md` | What changed in each version |
 | `docs/CONCEPT_NOTE.md` | Concept note |
 | `docs/DESIGN-v0.2.md`, `docs/FORMAL-v0.2.md` | v0.2 rules (registered) and formal core, with amendments |

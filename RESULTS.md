@@ -97,3 +97,19 @@ Pre-registered; 194 candidates screened (one retry-bug list, the Acto and OAT op
 | Part V: qualifying operator bugs | 0 of 124 distinct bugs; v0.2 untested on fresh bugs |
 
 Full report: [evaluation/study3/RESULTS.md](evaluation/study3/RESULTS.md).
+
+## Study 4 (22 December 2026, after 0.2.0)
+
+Pre-registered; 600 commits matching symptom words in 8 projects screened; 18 cases scored.
+
+| Measure | Result |
+| --- | --- |
+| Part T: qualifying check-then-wait bugs | 3 (Consul, Vault, kubectl) |
+| T-M1: time rule needed | 0 of 3 (fewer than 5 cases: still untested); 0 of all 18 |
+| Buggy versions caught | 18 of 18 by v0.1, by v0.2 and by baseline B0 |
+| Fixes accepted | v0.1: 9 of 18 (4 not expressible); v0.2: 9 of 18 (3 not expressible); part T: 0 of 3 |
+| v0.2 on cases where its constructs apply | 4 cases; 1 fix accepted, 3 rejected (Inc) |
+| B0 on expressible fixes | flags 9 of 14 (v0.1 rejects 5; B0's other 4 are false alarms) |
+| Precision limits found | 3 (loop widening in v0.1; object merge and non-object inputs in v0.2) |
+
+Full report: [evaluation/study4/RESULTS.md](evaluation/study4/RESULTS.md).

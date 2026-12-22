@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- **Study 4 (pre-registered 21 December 2026):** stale-state fixes found by symptom words in the
+  commit histories of 8 projects; 600 commits screened, 18 cases converted and frozen, scored
+  with both frozen checkers. Time rule needed 0 (3 part-T cases: still untested); all buggy
+  versions caught by both checkers and by the baseline; fixes accepted 9 of 18 by each checker;
+  v0.2's constructs applied to 4 cases and accepted 1 fix. Three precision limits found (loop
+  widening in v0.1; object merging and non-object inputs in v0.2). `evaluation/study4/`.
+
 ## 0.2.0 (21 December 2026)
 
 Version 0.2 of the checker (experimental) and the third, pre-registered study. The v0.1 checker

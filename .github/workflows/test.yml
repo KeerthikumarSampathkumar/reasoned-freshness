@@ -83,6 +83,27 @@ jobs:
               "SPARK-27515": ("caught at stale use", "accepted")})
           sys.exit(0 if ok else 1)
           EOF
+      - name: "Study 4 cases unchanged since the freeze"
+        run: sha256sum -c evaluation/study4/CASES.sha256
+      - name: "Study 4 results match the report"
+        run: |
+          python3 evaluation/study4/evaluate.py
+          python3 - <<'EOF'
+          import json, sys
+          d = json.load(open("evaluation/study4/results.json"))
+          s = d["summary"]
+          fix1 = {c["id"]: c["v0.1 fix"] for c in d["cases"]}
+          fix2 = {c["id"]: c["v0.2 fix"].split(" (")[0] for c in d["cases"]}
+          ok = (s["cases"] == 18 and s["T-M1 (time rule needed)"] == 0
+                and s["time rule needed, all 18 cases"] == []
+                and all(c["v0.1 verdict (before)"] != "missed" for c in d["cases"])
+                and all(c["v0.2 verdict (before)"] != "missed" for c in d["cases"])
+                and sum(v == "accepted" for v in fix1.values()) == 9
+                and sum(v == "accepted" for v in fix2.values()) == 9
+                and fix2["S4-3"] == "accepted"
+                and all(fix2[k] == "rejected" for k in ("S4-5", "S4-6", "S4-76")))
+          sys.exit(0 if ok else 1)
+          EOF
       - name: "v0.2 (in progress): example programs"
         run: python3 tests/run_corpus2.py
       - name: "v0.2: same verdicts as v0.1 for v0.1 programs"

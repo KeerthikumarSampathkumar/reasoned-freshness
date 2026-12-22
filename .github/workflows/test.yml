@@ -104,6 +104,28 @@ jobs:
                 and all(fix2[k] == "rejected" for k in ("S4-5", "S4-6", "S4-76")))
           sys.exit(0 if ok else 1)
           EOF
+      - name: "Study 5 cases unchanged since the freeze"
+        run: sha256sum -c evaluation/study5/CASES.sha256
+      - name: "Study 5 results match the report"
+        run: |
+          python3 evaluation/study5/evaluate.py
+          python3 evaluation/study5/review.py
+          python3 - <<'EOF'
+          import json, sys
+          d = json.load(open("evaluation/study5/results.json"))
+          s = d["summary"]
+          r = json.load(open("evaluation/study5/review_corrections.json"))
+          ok = (s["cases"] == 23 and s["T-M1 (time rule needed)"] == 0
+                and s["N-M1 (cases where v0.3 differs from v0.2)"] == 0
+                and s["N-M4 (fixes rejected only by L4)"] == ["S5-8", "S5-239"]
+                and all(v == "0/300" for v in s["N-M5 (v0.3-accepted fixes, violating runs of 300)"].values())
+                and len(s["N-M5 (v0.3-accepted fixes, violating runs of 300)"]) == 7
+                and s["buggy versions missed"] == {"v0.1": [], "v0.2": [], "v0.3": []}
+                and s["N-M3 fixes"]["v0.1"] == {"accepted": 8, "rejected": 12, "not expressible": 3}
+                and s["N-M3 fixes"]["v0.3"] == {"accepted": 7, "rejected": 13, "not expressible": 3}
+                and r["S5-221"]["corrected"]["v0.1"] == "accepted")
+          sys.exit(0 if ok else 1)
+          EOF
       - name: "v0.2 (in progress): example programs"
         run: python3 tests/run_corpus2.py
       - name: "v0.2: same verdicts as v0.1 for v0.1 programs"

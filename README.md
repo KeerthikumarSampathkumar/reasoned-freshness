@@ -22,6 +22,17 @@ check reading <= 50 ms {
 Unlike a null check, a freshness proof decays: after a slow call, an `await` or another loop
 iteration it may no longer hold, and the checker knows that.
 
+> **What 73 real bugs showed** (five pre-registered studies, Kubernetes, Kafka, Istio, Vitess and
+> others): almost every stale-data bug used an outside value with no check at all, and almost every
+> fix re-reads it or compares a version. The decaying-proof rule above was never needed, and a
+> simple baseline did about as well as the checkers. Summary:
+> [the six patterns, with links to the fixes](https://dev.to/keerthikumarsampathkumar/i-studied-73-real-stale-data-bugs-in-kubernetes-kafka-istio-and-others-heres-what-they-have-in-kj6);
+> details: [study 5 results](evaluation/study5/RESULTS.md).
+>
+> **Help wanted:** an independent conversion of 10 cases by someone who has not seen the results
+> (Go or Java, about 2 to 4 hours for 5). See [the instructions](evaluation/blind/INSTRUCTIONS.md)
+> and the [help-wanted issues](https://github.com/KeerthikumarSampathkumar/reasoned-freshness/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
+
 > **Status: research prototype.** A model-language checker with a simulator, its test results,
 > a real-bug study, and a small run-time library for Python. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25045018) and [Keyed Values](https://doi.org/10.5281/zenodo.25232783).

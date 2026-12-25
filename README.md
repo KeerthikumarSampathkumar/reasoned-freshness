@@ -33,6 +33,9 @@ iteration it may no longer hold, and the checker knows that.
 > (Go or Java, about 2 to 4 hours for 5). See [the instructions](evaluation/blind/INSTRUCTIONS.md)
 > and the [help-wanted issues](https://github.com/KeerthikumarSampathkumar/reasoned-freshness/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
+> **Parked since 25 December 2026** (not abandoned): see [docs/PARKED.md](docs/PARKED.md) for why,
+> what is still open, and the idea for later.
+
 > **Status: research prototype.** A model-language checker with a simulator, its test results,
 > a real-bug study, and a small run-time library for Python. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25045018) and [Keyed Values](https://doi.org/10.5281/zenodo.25232783).

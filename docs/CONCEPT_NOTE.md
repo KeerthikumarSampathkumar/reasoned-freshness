@@ -37,7 +37,11 @@ fixes that let a receiver refuse a stale request, and a fifth pre-registered stu
 bugs from eight projects (six of them new). Every buggy version was caught again, the time rule
 had its first fair test (8 check-then-wait cases) and changed no verdict, and v0.3's new rules
 changed no verdict either: real fixes are almost all re-reads or added version tests, which the
-earlier checkers already handle.
+earlier checkers already handle. Version 0.4.0 adds a sixth pre-registered study, an attempt to
+falsify that negative result in the setting most favourable to the time rule (TTL caches,
+credentials, tokens). It succeeded: the rule was needed in 5 of 23 cases by the registered rule
+(2 to 4 distinct bugs read conservatively), and for the first time a simple baseline missed buggy
+versions the checkers caught (14 of 23 flagged, against 23).
 
 ## The problem
 
@@ -172,8 +176,12 @@ that could be found.
   without `check` and any manual timestamp arithmetic. It would also refuse the projects' fixed
   code in its original manual form. The study shows that code written this way cannot contain
   these bugs, not that the checker finds them in existing code.
-- **The time rule was not exercised by real bugs.** Removing it changes no verdict in any of the
-  five studies (73 real bugs in all). Study 5 was its first fair test (8 check-then-wait cases,
+- **The time rule is needed by few real bugs.** Study 6 (pre-registered, in TTL caches,
+  credentials and tokens) found it needed in 5 of 23 cases by the registered rule; read
+  conservatively (one catch on an unchanged path, one relying on a wait added by conversion, two
+  fixes to the same code) that is 2 to 4 distinct bugs, in a sample chosen to find them. Before
+  that, removing it changed no verdict in any of the
+  first five studies (73 real bugs in all). Study 5 was its first fair test (8 check-then-wait cases,
   at least the 5 the method requires): a negative result. In every one of the 73 bugs the code
   never checked the stale value at all, so a rule about how a proof decays had nothing to act on. The rule is needed for
   soundness (the randomised test shows this), and check-then-await bugs are known in principle
@@ -220,8 +228,9 @@ freshness, unlike presence, is not stable once checked.
 1. Done in 0.2.0, 0.2.1 and 0.3.0: versions 0.2 and 0.3 and studies 3 to 5.
 2. A write-up of all five studies. Their main finding is about real stale-state fixes (almost
    all re-reads or added version tests) and about what a checker must do to accept them, more than
-   about the checkers themselves; whether the time rule is worth its cost is now answered for
-   these samples: it was never needed.
+   about the checkers themselves; whether the time rule is worth its cost: it was never needed in
+   the general samples (studies 1 to 5), and needed by a few bugs where values have a lifetime
+   (study 6).
 3. A static checker for TypeScript or Python on top of the run-time library, as was done for
    Reasoned Absence.
 4. An independent conversion of a sample of cases, by someone who has not seen the verdicts

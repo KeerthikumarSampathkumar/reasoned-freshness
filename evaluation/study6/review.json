@@ -1,0 +1,117 @@
+{
+ "S6-A4": {
+  "review": "Counted in T-M1, but not for the bug. The catch is on the verify path (serve the stale entry after an upstream call that may take unbounded time), which the fix leaves unchanged; the faulty marker matches both serve_stale statements, as study 4's marker rule says. The bug itself (served without verifying) is not an age violation (C4) and is not what was caught. The fix is rejected for the same unchanged path. Minor conversion inaccuracy: the upstream call is bounded by the forward plugin's timeout in the code, written as unbounded; with that bound the verdict is the same (the stale-window proof still decays during the call).",
+  "time_rule": "not the bug: artifact of an unchanged path",
+  "fix": "rejected (unchanged path)"
+ },
+ "S6-A135": {
+  "review": "Caught only with the time rule: the check before the CAS point no longer covers the CAS after the gap. The gap is the wait added by conversion choice C3 (a preemption point, not a wait in the code). Simulator: 31/300 violating runs before, 0/300 after.",
+  "time_rule": "needed, with the C3 caveat",
+  "fix": "accepted"
+ },
+ "S6-A137": {
+  "review": "Caught only with the time rule: the deadline check before the loader no longer covers the commit after it. The loader is a real unbounded call. Simulator: 31/300 before, 0/300 after.",
+  "time_rule": "needed",
+  "fix": "accepted"
+ },
+ "S6-A148": {
+  "review": "Caught only with the time rule: credentials checked against their 1 h lifetime are used up to 10 min later (cloudstorage.timeout). The fix's 15-30 s window does not cover a 10 min request, so the fix is rejected too. At 10x scaled bounds the buggy version is missed (the flight is then small against the lifetime). The simulator found no violating run in 300 (a violation needs a credential checked within 10 min of its expiry).",
+  "time_rule": "needed; depends on the 10 min request bound",
+  "fix": "rejected (window shorter than the request bound)"
+ },
+ "S6-A149": {
+  "review": "Same buggy code as A#148 (its parent predates #148's fix), so the same catch. The fix retries when S3 refuses expired credentials: v0.1 rejects it (the first request still uses credentials checked before the flight); v0.3 accepts it, because S3's documented refusal discharges the age requirement (A9). The one case where v0.3 differs from v0.1.",
+  "time_rule": "needed (same code as A#148)",
+  "fix": "v0.1 rejected; v0.3 accepted under A9"
+ },
+ "S6-B12": {
+  "review": "Labelled CW, but caught without the time rule, as CONVERSION.md C6 announced: the cached verification is a cell, and a load drops the earlier proof, so the storage rule catches it.",
+  "time_rule": "not needed (storage rule)",
+  "fix": "accepted"
+ },
+ "S6-A70": {
+  "review": "Caught: the Future arm serves a value whose wall-clock age is unknown. No time rule needed (no wait between check and use).",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-A245": {
+  "review": "Caught: the 1 h check does not cover a 1 min requirement, with no wait. Time rule not needed.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-A179": {
+  "review": "Caught by rule 4 (stamp_now), as C9 said.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B114": {
+  "review": "Caught by rule 4 (stamp_now), as C9 said.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B15": {
+  "review": "Caught: tokens without timestamps are used on the else path with no check.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B100": {
+  "review": "Caught: the OIDC link is used unchecked.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-A10": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-A370": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-A380": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B2": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B17": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B25": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B89": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B95": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B103": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B117": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S6-B124": {
+  "review": "Never checked before the fix; caught without the time rule; the fix's check is accepted.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ }
+}

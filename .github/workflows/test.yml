@@ -126,6 +126,26 @@ jobs:
                 and r["S5-221"]["corrected"]["v0.1"] == "accepted")
           sys.exit(0 if ok else 1)
           EOF
+      - name: "Study 6 plan and cases unchanged since registration"
+        run: |
+          (cd evaluation/study6 && sha256sum -c METHOD.sha256)
+          sha256sum -c evaluation/study6/CASES.sha256
+      - name: "Study 6 results match the report"
+        run: |
+          python3 evaluation/study6/evaluate.py
+          python3 - <<'EOF'
+          import json, sys
+          s = json.load(open("evaluation/study6/results.json"))["summary"]
+          ok = (s["cases"] == 23
+                and s["Q1 cases"] == ["S6-A4", "S6-A135", "S6-A137", "S6-A148", "S6-A149"]
+                and s["Q1 without S6-A135 (CONVERSION C3)"]["T-M1"] == 4
+                and s["buggy versions missed"] == {"v0.1": [], "v0.3": []}
+                and s["fixes"]["v0.1"] == {"accepted": 20, "rejected": 3, "not expressible": 0}
+                and s["fixes"]["v0.3"] == {"accepted": 21, "rejected": 2, "not expressible": 0}
+                and s["B0 flags (before)"] == 14
+                and all(v == "0/300" for v in s["simulator, v0.3-accepted fixes (violating runs of 300)"].values()))
+          sys.exit(0 if ok else 1)
+          EOF
       - name: "v0.2 (in progress): example programs"
         run: python3 tests/run_corpus2.py
       - name: "v0.2: same verdicts as v0.1 for v0.1 programs"

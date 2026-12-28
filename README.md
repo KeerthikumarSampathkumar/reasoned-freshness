@@ -33,8 +33,13 @@ iteration it may no longer hold, and the checker knows that.
 > (Go or Java, about 2 to 4 hours for 5). See [the instructions](evaluation/blind/INSTRUCTIONS.md)
 > and the [help-wanted issues](https://github.com/KeerthikumarSampathkumar/reasoned-freshness/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
-> **Parked since 25 December 2026** (not abandoned): see [docs/PARKED.md](docs/PARKED.md) for why,
-> what is still open, and the idea for later.
+> **Study 6 (28 December 2026), a pre-registered falsification attempt** in TTL caches,
+> credentials and tokens: the time rule **was** needed — by the registered rule T-M1 = 5 of 23, which
+> falsifies the earlier "never needed"; read conservatively, 2 to 4 distinct bugs (credentials
+> expiring in flight, a reload outliving its entry). For the first time the checker caught buggy
+> versions the simple baseline missed (23 vs 14). [Results](evaluation/study6/RESULTS.md).
+>
+> **Parked since 25 December 2026** (not abandoned): see [docs/PARKED.md](docs/PARKED.md).
 
 > **Status: research prototype.** A model-language checker with a simulator, its test results,
 > a real-bug study, and a small run-time library for Python. Part of a family with

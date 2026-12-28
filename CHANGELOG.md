@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Study 6 (pre-registered 28 December 2026): does any real bug need the time rule?** A
+  falsification attempt in the setting most favourable to it: commit histories of CoreDNS,
+  Caffeine, CockroachDB, Envoy, grpc-go and Cassandra, and GitHub security advisories about
+  expiry. 23 cases scored. T-M1 = 5 (4 without the case whose wait was added by conversion): by
+  the registered rule the earlier negative result is falsified; read conservatively, 2 to 4
+  distinct bugs need the rule. v0.1 flagged all 23 buggy versions, the baseline B0 only 14 (the
+  first study where it missed any). Fixes accepted: 20 of 23 (v0.1), 21 (v0.3; one through the
+  documented-refusal rule A9). `evaluation/study6/`.
+
 ## 0.3.0 (22 December 2026)
 
 Version 0.3 of the checker (experimental) and the fifth, pre-registered study. The v0.1 and v0.2

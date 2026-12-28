@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (28 December 2026)
 
 - **Study 6 (pre-registered 28 December 2026): does any real bug need the time rule?** A
   falsification attempt in the setting most favourable to it: commit histories of CoreDNS,

@@ -24,8 +24,8 @@ iteration it may no longer hold, and the checker knows that.
 
 > **What 73 real bugs showed** (five pre-registered studies, Kubernetes, Kafka, Istio, Vitess and
 > others): almost every stale-data bug used an outside value with no check at all, and almost every
-> fix re-reads it or compares a version. The decaying-proof rule above was never needed, and a
-> simple baseline did about as well as the checkers. Summary:
+> fix re-reads it or compares a version. The decaying-proof rule above was never needed there, and
+> a simple baseline did about as well as the checkers (but see study 6 below). Summary:
 > [the six patterns, with links to the fixes](https://dev.to/keerthikumarsampathkumar/i-studied-73-real-stale-data-bugs-in-kubernetes-kafka-istio-and-others-heres-what-they-have-in-kj6);
 > details: [study 5 results](evaluation/study5/RESULTS.md).
 >
@@ -60,6 +60,10 @@ iteration it may no longer hold, and the checker knows that.
 - [Study 5](evaluation/study5/RESULTS.md): pre-registered; 600 commits from Kubernetes, Kafka and
   six new projects screened, 23 bugs scored; v0.3's new rules changed no verdict, and the time rule
   had its first fair test (8 cases) and changed none (new in 0.3.0)
+- [Study 6](evaluation/study6/RESULTS.md): pre-registered falsification attempt in TTL caches,
+  credentials and tokens (6 projects and GitHub advisories); 23 bugs scored; the time rule was
+  needed (5 by the registered rule, 2 to 4 distinct bugs read conservatively) and the baseline
+  missed 9 buggy versions the checkers caught (new in 0.4.0)
 
 ## Results at a glance
 
@@ -73,6 +77,7 @@ iteration it may no longer hold, and the checker knows that.
 | Study 3, pre-registered: 194 candidates from a retry-bug list and the Acto and OAT operator-bug lists | 3 retry bugs qualify (HIVE-20349, KAFKA-8341, SPARK-27515): all caught, time rule needed **0**; 1 fix accepted, 2 not expressible. No operator bug qualifies, so v0.2 is untested on fresh bugs |
 | Study 4, pre-registered: 600 commits matching symptom words in 8 projects (Kubernetes, controller-runtime, etcd, Consul, Nomad, Vault, ZooKeeper, Kafka) | 18 bugs scored (3 check-then-wait, 15 identity/version): all 18 caught by v0.1, v0.2 and the naive baseline; time rule needed **0**; fixes accepted: 9 of 18 by each checker, none of the 3 part-T fixes; v0.2's own constructs applied to 4 part-V cases and accepted 1 fix |
 | Study 5, pre-registered: 205 unscreened study-4 matches plus 395 from Argo CD, Istio, Temporal, Pulsar, HBase, Vitess | 23 bugs scored (8 check-then-wait, 15 identity/version): all 23 caught by v0.1, v0.2, v0.3 and the baseline; time rule needed **0 of 8** (a negative result); fixes accepted 8 of 20 expressible by v0.1, 7 by v0.2 and v0.3; **v0.3 changed no verdict**; 3 conversion errors found after the freeze and reported |
+| Study 6, pre-registered: 400 commits from CoreDNS, Caffeine, CockroachDB, Envoy, grpc-go, Cassandra and 124 expiry advisories | 23 bugs scored: time rule needed **5** by the registered rule (**falsifies** "never needed"; 2 to 4 distinct bugs read conservatively); all 23 caught by v0.1 and v0.3, **baseline 14**; fixes accepted 20 (v0.1), 21 (v0.3, first verdict changed by a v0.3 rule) |
 
 What the real-bug numbers do and do not show is spelled out in the
 [study](evaluation/real-bugs/RESULTS.md#headline): the catches come from the discipline
@@ -216,7 +221,7 @@ otherwise hide, and a checker makes code handle it) to three questions:
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
-(Version 0.3.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
+(Version 0.4.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
 
 That DOI covers all versions and always resolves to the newest release. Earlier versions have
 their own DOIs: 0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1

@@ -19,7 +19,12 @@ everything in it stays public, reproducible and tested by the workflow.
   [cases](../evaluation/blind/CASES.md)). Contributions are welcome at any time and will be
   scored and published as described there.
 
-## Idea for later (not started)
+## Idea for later: done as study 6 (28 December 2026)
+
+Run as a pre-registered study; see [study 6 results](../evaluation/study6/RESULTS.md). The
+time rule was needed by a few real bugs (T-M1 = 5 by the registered rule; 2 to 4 distinct bugs read
+conservatively). The original plan follows.
+
 
 A study aimed at **stale cached values** (TTL and invalidation bugs), where Reasoned Freshness and
 Keyed Values overlap, designed as a **falsification attempt**: look specifically for bugs where an

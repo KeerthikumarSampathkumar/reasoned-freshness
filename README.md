@@ -29,8 +29,8 @@ iteration it may no longer hold, and the checker knows that.
 > [the six patterns, with links to the fixes](https://dev.to/keerthikumarsampathkumar/i-studied-73-real-stale-data-bugs-in-kubernetes-kafka-istio-and-others-heres-what-they-have-in-kj6);
 > details: [study 5 results](evaluation/study5/RESULTS.md).
 >
-> **Help wanted:** an independent conversion of 10 cases by someone who has not seen the results
-> (Go or Java, about 2 to 4 hours for 5). See [the instructions](evaluation/blind/INSTRUCTIONS.md)
+> **Help wanted:** an independent conversion of up to 17 cases by someone who has not seen the results
+> (Go, Java, TypeScript or Python; about 2 to 4 hours for 5). See [the instructions](evaluation/blind/INSTRUCTIONS.md)
 > and the [help-wanted issues](https://github.com/KeerthikumarSampathkumar/reasoned-freshness/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
 > **Study 6 (28 December 2026), a pre-registered falsification attempt** in TTL caches,

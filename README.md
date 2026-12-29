@@ -22,7 +22,7 @@ check reading <= 50 ms {
 Unlike a null check, a freshness proof decays: after a slow call, an `await` or another loop
 iteration it may no longer hold, and the checker knows that.
 
-> **What 73 real bugs showed** (five pre-registered studies, Kubernetes, Kafka, Istio, Vitess and
+> **What 73 real bugs showed** (five studies, four of them pre-registered; Kubernetes, Kafka, Istio, Vitess and
 > others): almost every stale-data bug used an outside value with no check at all, and almost every
 > fix re-reads it or compares a version. The decaying-proof rule above was never needed there, and
 > a simple baseline did about as well as the checkers (but see study 6 below). Summary:
@@ -223,8 +223,8 @@ otherwise hide, and a checker makes code handle it) to three questions:
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
 (Version 0.4.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
 
-That DOI covers all versions and always resolves to the newest release. Earlier versions have
-their own DOIs: 0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1
+That DOI covers all versions. To cite one exact version, use its own DOI:
+0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1
 https://doi.org/10.5281/zenodo.25369931, 0.2.0 https://doi.org/10.5281/zenodo.25490572,
 0.2.1 https://doi.org/10.5281/zenodo.25522317, 0.3.0 https://doi.org/10.5281/zenodo.25527446,
 0.4.0 https://doi.org/10.5281/zenodo.25720717.

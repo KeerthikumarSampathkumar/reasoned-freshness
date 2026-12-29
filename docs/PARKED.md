@@ -6,7 +6,7 @@ everything in it stays public, reproducible and tested by the workflow.
 
 ## Why
 
-- Five pre-registered studies (73 real bugs) found that staleness is almost always about
+- Five studies (73 real bugs; four of them pre-registered) found that staleness is almost always about
   **identity or version**, and that the time rule (a freshness proof that decays) was **never
   needed**. A sixth study of the same kind would most likely repeat that.
 - The approach has low novelty, and no outside demand for it was found.

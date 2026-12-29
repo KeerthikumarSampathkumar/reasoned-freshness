@@ -225,8 +225,8 @@ freshness, unlike presence, is not stable once checked.
 
 ## Next steps
 
-1. Done in 0.2.0, 0.2.1 and 0.3.0: versions 0.2 and 0.3 and studies 3 to 5.
-2. A write-up of all five studies. Their main finding is about real stale-state fixes (almost
+1. Done in 0.2.0 to 0.4.0: versions 0.2 and 0.3 and studies 3 to 6.
+2. A write-up of all six studies. Their main finding is about real stale-state fixes (almost
    all re-reads or added version tests) and about what a checker must do to accept them, more than
    about the checkers themselves; whether the time rule is worth its cost: it was never needed in
    the general samples (studies 1 to 5), and needed by a few bugs where values have a lifetime

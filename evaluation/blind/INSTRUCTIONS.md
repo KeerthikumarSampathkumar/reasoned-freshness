@@ -1,7 +1,8 @@
 # Independent ("blind") conversion: instructions for helpers
 
 Thank you for helping. This page is all you need. It takes about **2 to 4 hours for 5 cases**, or
-twice that for all 10, for someone who reads Go or Java. No installation is needed beyond Python 3.
+about 3 to 4 times that for all 17, for someone who reads Go or Java (study 6 adds cases in
+TypeScript and Python). No installation is needed beyond Python 3.
 
 ## Why this is needed
 
@@ -18,11 +19,13 @@ together with the comparison, whichever way it comes out.
 
 ## Please do not open these before you send your conversions
 
-- `evaluation/study4/cases/`, `evaluation/study5/cases/` (our conversions)
-- `evaluation/study4/RESULTS.md`, `evaluation/study5/RESULTS.md`, any `results.json`,
+- `evaluation/study4/cases/`, `evaluation/study5/cases/`, `evaluation/study6/cases/` (our conversions)
+- `evaluation/study4/RESULTS.md`, `evaluation/study5/RESULTS.md`, `evaluation/study6/RESULTS.md`,
+  `evaluation/study6/BLIND_ADDENDUM.md`, any `results.json`,
   `review.json`, `review.py`, `review_corrections.json`, `sensitivity.*`
 - `evaluation/v03-design-data/`
-- the project's dev.to article, beyond what you have already read
+- the project's dev.to article, and the README's and CHANGELOG's notes on study 6, beyond what you
+  have already read
 
 Reading the language reference (`rf/ir.py`, `rf/ir2.py`, `rf/ir3.py`), the design documents in
 `docs/`, `METHOD.md` and `SCREENING.md` files and `candidates.csv` is fine. **Please do not run
@@ -31,8 +34,10 @@ frozen before any checker sees them).
 
 ## The cases
 
-See [`CASES.md`](CASES.md): 10 bugs, each with the project, the fix commit and its subject. Do
-as many as you can, in the order listed; 5 is already very useful. For each one, read the fix
+See [`CASES.md`](CASES.md): 17 bugs, each with the project, the fix commit and its subject
+(cases 11 to 17, from study 6, were added on 29 December 2026). Do as many as you can, in the
+order listed; 5 is already very useful. If you are drawn to the study 6 cases (TTL caches,
+credentials, tokens), you may do them first, starting with 11 and 12. For each one, read the fix
 commit's diff and the code it changes in the parent commit (on GitHub: open the commit, then
 "Browse files" on the parent).
 
@@ -44,7 +49,7 @@ Fill in [`blind_cases_template.py`](blind_cases_template.py). For each case:
 2. **`after`**: the same for the project's fix, or `None` with a sentence saying why it cannot be
    written in the language ("not expressible").
 3. **`before_v02` / `after_v02`**: the version 0.2 forms (see rule 9). Often the same programs.
-4. **study-5 cases only: `before_v03` / `after_v03`**: the version 0.3 forms (rule 10). Often the
+4. **study-5 and study-6 cases: `before_v03` / `after_v03`**: the version 0.3 forms (rule 10). Often the
    same programs as the v0.2 forms.
 5. **Markers**: `faulty` = the statement the fix changed or replaces; `use` = the statement that
    acted on the stale value. Format `("main", op, key)`, where key is the destination variable
@@ -87,13 +92,21 @@ and `rf/ir3.py` (v0.3). A program is a list of tuples such as `("read", "x", "ca
    Kubernetes stable fields: `metadata.uid`, `metadata.deletionTimestamp`; others only with a
    cited document. Ordered versions: `metadata.generation`. Otherwise the v0.2 form is the v0.1
    program.
-10. **v0.3 forms (study-5 cases).** Same as the v0.2 form, except: where the code relies on a
+10. **v0.3 forms (study-5 and study-6 cases).** Same as the v0.2 form, except: where the code relies on a
     receiver that refuses a request and says so, you may use `sink_try` / `act_try` with arms
     `ok` and `Rejected`, **only if the refusal is documented** by the project or protocol (cite
     it); and a create that the receiver refuses if the object exists is `Act(effect="create")`
     with `pre "absent"`.
 11. **Scope:** model the action the fix concerns and the stale value it uses; leave out other
     inputs of that action.
+12. **Study 6 cases (time-limited values).** Two points of rules 2 and 3 matter most here:
+    - **Bounds come from the project.** A TTL, lease duration, token lifetime or max-age stated in
+      code, configuration defaults or documentation is the sink's `require_ms`; only when none is
+      stated is 0 used, and you say so in your comment.
+    - **Waits are written where the code waits.** A sleep, a retry back-off, a network call, an
+      `await`, a loop iteration or a queue between a check and the use is a `sleep` with the
+      project's value when it has one, otherwise `("await", None)`. Do not add or remove a wait
+      for any other reason, and say in your comment where each wait comes from in the code.
 
 When a rule leaves something open, choose, and write your choice and reason in the comment.
 Disagreeing with a rule is useful too: say so.

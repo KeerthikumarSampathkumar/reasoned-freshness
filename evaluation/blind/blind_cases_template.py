@@ -238,3 +238,150 @@ CASES.append(dict(
     use=None,         # ("main", op, key)
     notes="",
 ))
+
+# ---------------------------------------------------------------------------
+# 11. study6 A#137  ben-manes/caffeine  5603fd1f8a14576d3b94174c31f00deca83b4553
+#    drop a reload whose entry expires during the load  (chosen by hand; see CASES.md)
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-6-A137", study="study6", order=137, part="A",
+    before=None,      # P("B-6-A137", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 12. study6 A#148  cockroachdb/cockroach  0e5a2c290159bf04681cf053ef6d7aae9089b74e
+#    cloud/amazon: pre-refresh AWS credentials to avoid in-flight expiry  (chosen by hand)
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-6-A148", study="study6", order=148, part="A",
+    before=None,      # P("B-6-A148", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 13. study6 A#70  coredns/coredns  c0adbae99b704ca1d6b9e56165203299eca22e70
+#    plugin/cache: preserve monotonic time for TTL expiry (#8346)
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-6-A70", study="study6", order=70, part="A",
+    before=None,      # P("B-6-A70", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 14. study6 B#12  nearform/fast-jwt  fc1ddbbe5ce38066ba2cea0b0ce0233932757167
+#    GHSA-x937-hj6v-793p: Verifier cache accepts expired JWTs without iat
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-6-B12", study="study6", order=12, part="B",
+    before=None,      # P("B-6-B12", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 15. study6 B#15  zitadel/zitadel  4925fab849d39a88674485d937b79e54318b48a8
+#    GHSA-v77h-2w3m-94hx: Missing token expiration validation in JWT IdP provider
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-6-B15", study="study6", order=15, part="B",
+    before=None,      # P("B-6-B15", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 16. study6 B#89  goauthentik/authentik  6672e6aaa41e0f2c9bfb1e4d8b51cf114969e830
+#    GHSA-ch7q-53v8-73pc: invitation expiry is delayed by at least 5 minutes
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-6-B89", study="study6", order=89, part="B",
+    before=None,      # P("B-6-B89", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 17. study6 B#103  auth0/nextjs-auth0  a4f061aed02ffa132feca8adfbd11704df17e1c3
+#    GHSA-pjr6-jx7r-j4r6: SDK v4 missing session invalidation
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-6-B103", study="study6", order=103, part="B",
+    before=None,      # P("B-6-B103", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))

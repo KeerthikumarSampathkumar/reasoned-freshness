@@ -3,7 +3,7 @@
 Drawn at random, before any conversion, with recorded seeds (study 4: `random.Random(20261221)`;
 study 5: `random.Random(20261222)`; see each study's `candidates.csv`, column `blind_sample`).
 Please do them in this order. Study-4 cases need v0.1 and v0.2 forms; study-5 cases also need a
-v0.3 form.
+v0.3 form. Cases 11 to 17 (study 6) were added on 29 December 2026; see the section at the end.
 
 | # | Study | Case | Project | Fix commit | Commit subject | Part |
 |---|---|---|---|---|---|---|
@@ -25,3 +25,28 @@ described in the `reason` column of row 119 of `evaluation/study4/candidates.csv
 
 **Note on case 4 (#511):** the bug is in `kubectl drain`'s eviction retry; read the retry loop in
 the parent commit as well as the lines the fix changes.
+
+## Study 6 cases (added 29 December 2026)
+
+Study 6 looked at time-limited values (TTL caches, credentials, tokens). Its cases need a v0.1 form
+and a v0.3 form (the v0.2 form is the v0.1 program); follow rule 12 in INSTRUCTIONS.md.
+
+**Cases 11 and 12 were chosen by hand after study 6 was scored, not drawn at random.** Why is
+written in `evaluation/study6/BLIND_ADDENDUM.md`; please read it only after sending your file.
+Cases 13 to 17 are study 6's registered random sample (`random.Random(20261228)`, drawn before any
+conversion; `evaluation/study6/candidates.csv`, column `blind_sample`).
+
+If you do study 6 cases, please start with 11 and 12.
+
+| # | Study | Case | Project | Fix commit | Commit subject or advisory |
+|---|---|---|---|---|---|
+| 11 | 6 | A#137 | ben-manes/caffeine | [5603fd1f8a](https://github.com/ben-manes/caffeine/commit/5603fd1f8a14576d3b94174c31f00deca83b4553) | drop a reload whose entry expires during the load |
+| 12 | 6 | A#148 | cockroachdb/cockroach | [0e5a2c2901](https://github.com/cockroachdb/cockroach/commit/0e5a2c290159bf04681cf053ef6d7aae9089b74e) | cloud/amazon: pre-refresh AWS credentials to avoid in-flight expiry |
+| 13 | 6 | A#70 | coredns/coredns | [c0adbae99b](https://github.com/coredns/coredns/commit/c0adbae99b704ca1d6b9e56165203299eca22e70) | plugin/cache: preserve monotonic time for TTL expiry (#8346) |
+| 14 | 6 | B#12 | nearform/fast-jwt | [fc1ddbbe5c](https://github.com/nearform/fast-jwt/commit/fc1ddbbe5ce38066ba2cea0b0ce0233932757167) | GHSA-x937-hj6v-793p: Verifier cache accepts expired JWTs without iat |
+| 15 | 6 | B#15 | zitadel/zitadel | [4925fab849](https://github.com/zitadel/zitadel/commit/4925fab849d39a88674485d937b79e54318b48a8) | GHSA-v77h-2w3m-94hx: Missing token expiration (`exp`) validation in JWT IdP provider |
+| 16 | 6 | B#89 | goauthentik/authentik | [6672e6aaa4](https://github.com/goauthentik/authentik/commit/6672e6aaa41e0f2c9bfb1e4d8b51cf114969e830) | GHSA-ch7q-53v8-73pc: invitation expiry is delayed by at least 5 minutes |
+| 17 | 6 | B#103 | auth0/nextjs-auth0 | [a4f061aed0](https://github.com/auth0/nextjs-auth0/commit/a4f061aed02ffa132feca8adfbd11704df17e1c3) | GHSA-pjr6-jx7r-j4r6: SDK v4 missing session invalidation |
+
+For the advisory cases (14 to 17), read the advisory on github.com/advisories as well as the fix
+commit.

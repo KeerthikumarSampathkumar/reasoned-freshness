@@ -41,6 +41,11 @@ iteration it may no longer hold, and the checker knows that.
 > expiring in flight, a reload outliving its entry). For the first time the checker caught buggy
 > versions the simple baseline missed (23 vs 14). [Results](evaluation/study6/RESULTS.md).
 >
+> **Study 7 (31 December 2026)**, pre-registered, in credential code (cloud SDK credential providers,
+> SPIFFE, External Secrets, cert-manager): the time rule was needed again, by 2 of 8 bugs ("rare"
+> by the registered rule), both a credential checked and then used after a network call; the
+> baseline missed 4 of 8 buggy versions. [Results](evaluation/study7/RESULTS.md).
+>
 > **Parked since 25 December 2026** (not abandoned): see [docs/PARKED.md](docs/PARKED.md).
 
 > **Status: research prototype.** A model-language checker with a simulator, its test results,
@@ -66,6 +71,10 @@ iteration it may no longer hold, and the checker knows that.
   credentials and tokens (6 projects and GitHub advisories); 23 bugs scored; the time rule was
   needed (5 by the registered rule, 2 to 4 distinct bugs read conservatively) and the baseline
   missed 9 buggy versions the checkers caught (new in 0.4.0)
+- [Study 7](evaluation/study7/RESULTS.md): pre-registered, in credential code (AWS, Azure and
+  Google SDK credential code, go-spiffe, External Secrets, cert-manager); 126 commits screened, 8
+  bugs scored; the time rule was needed by 2 (rare by the registered rule) and the baseline missed
+  4 buggy versions (unreleased)
 
 ## Results at a glance
 
@@ -80,6 +89,7 @@ iteration it may no longer hold, and the checker knows that.
 | Study 4, pre-registered: 600 commits matching symptom words in 8 projects (Kubernetes, controller-runtime, etcd, Consul, Nomad, Vault, ZooKeeper, Kafka) | 18 bugs scored (3 check-then-wait, 15 identity/version): all 18 caught by v0.1, v0.2 and the naive baseline; time rule needed **0**; fixes accepted: 9 of 18 by each checker, none of the 3 part-T fixes; v0.2's own constructs applied to 4 part-V cases and accepted 1 fix |
 | Study 5, pre-registered: 205 unscreened study-4 matches plus 395 from Argo CD, Istio, Temporal, Pulsar, HBase, Vitess | 23 bugs scored (8 check-then-wait, 15 identity/version): all 23 caught by v0.1, v0.2, v0.3 and the baseline; time rule needed **0 of 8** (a negative result); fixes accepted 8 of 20 expressible by v0.1, 7 by v0.2 and v0.3; **v0.3 changed no verdict**; 3 conversion errors found after the freeze and reported |
 | Study 6, pre-registered: 400 commits from CoreDNS, Caffeine, CockroachDB, Envoy, grpc-go, Cassandra and 124 expiry advisories | 23 bugs scored: time rule needed **5** by the registered rule (**falsifies** "never needed"; 2 to 4 distinct bugs read conservatively); all 23 caught by v0.1 and v0.3, **baseline 14**; fixes accepted 20 (v0.1), 21 (v0.3, first verdict changed by a v0.3 rule) |
+| Study 7, pre-registered: 126 commits from the credential code of the AWS, Azure and Google SDKs, go-spiffe, External Secrets, cert-manager | 8 bugs scored: time rule needed **2** (rare by the registered rule; both credentials checked and then used after a network call); all 8 caught by v0.1 and v0.3, **baseline 4**; fixes accepted 4 of 6 expressible |
 
 What the real-bug numbers do and do not show is spelled out in the
 [study](evaluation/real-bugs/RESULTS.md#headline): the catches come from the discipline

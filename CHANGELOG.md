@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- **Study 7 (pre-registered 31 December 2026): do credential consumers need the time rule?** 126
+  commits from the credential code of the AWS, Azure and Google Go SDKs, go-spiffe, External Secrets
+  and cert-manager; 8 bugs scored. T-M1 = 2 (rare by the registered rule): a Google auth token
+  checked and then sent with an unbounded request, and a cached Vault token checked and then used
+  for a read (the latter resting on Vault's default bounds). v0.1 flagged all 8 buggy versions, the
+  baseline B0 only 4. Fixes accepted: 4 of 6 expressible. Three cases added to the blind pack.
+  `evaluation/study7/`.
+
 ## 0.4.0 (28 December 2026)
 
 - **Study 6 (pre-registered 28 December 2026): does any real bug need the time rule?** A

@@ -28,3 +28,12 @@ vehicle uses it. The details are sealed with the record.
 
 Written with the help of Claude (Anthropic), an AI assistant, under the author's direction: the
 AI wrote the device script and ran the simulator; the author reviewed the results.
+
+## Update (31 December 2026): reported publicly, seal ended (Amendment 3)
+
+ArduPilot's published security policy (`.github/SECURITY.md`) has no private channel and asks for
+public issues; by its definition this issue is a correctness bug, not a vulnerability. Under
+Amendment 3 the issue was reported on ArduPilot's public issue tracker (link and date in
+`RESULTS.md`). The sealed files are now published unchanged: `sealed_feasibility_P2.csv`,
+`sealed_sites_P2.csv` and `repro/`. The site is ArduPilot `libraries/AP_Mount/AP_Mount_Topotek.cpp`,
+`get_rangefinder_distance()`. At the pinned commit the only user of the value is the mount log.

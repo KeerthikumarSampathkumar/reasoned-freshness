@@ -39,3 +39,35 @@ the sealed file's hash are public. Other projects are unaffected.
 
 **Effect:** a reader cannot check ArduPilot's F, N and X classes for up to 90 days. This is a
 deviation from the letter of METHOD 5.6, reported as such.
+
+## Amendment 3 (31 December 2026): reporting follows the project's published policy; the seal ends
+
+**When:** written **after** the ArduPilot U was reproduced (`REPRODUCTION.md`, commit `1ea7980`)
+and after reading ArduPilot's `.github/SECURITY.md` at the pinned commit, which was still current
+`master` on this date.
+
+**What was found:** METHOD 5.6 says a U-run is reported privately first, "through the project's
+published security policy, or a private maintainer contact if it has none", with a 90-day seal.
+ArduPilot's published policy has **no private channel**: it asks for every report, security or
+not, to go to its public issue tracker. Its policy also defines a vulnerability narrowly (defeating
+MAVLink2 signing, secure firmware or Remote ID protection). The reproduced issue is a stale value
+reported as valid, and at the pinned commit only the mount log uses that value. By the project's
+own definition it is a correctness bug, not a vulnerability.
+
+**Change:** where a project's published policy asks for public reports, and the issue is outside
+that project's own definition of a vulnerability, the report follows the project's policy: a
+public issue, with the reproduction, AI use disclosed, and checked on current `master` as the
+policy asks. When the issue is opened, the seal on that project's records ends. That date is
+recorded in `RESULTS.md`, with the issue link. The sealed files are then published unchanged, so
+their committed hashes can be checked:
+- `sealed_feasibility_P2.csv`
+- `sealed_sites_P2.csv`
+- the `repro/` folder, whose file list is `repro/FILES.sha256`
+
+Amendment 2 lapses with the seal.
+
+**Why:** the seal was meant to keep users safe while maintainers fixed an issue in safety-critical
+code. Here the maintainers ask for public reports, and the issue does not put a vehicle at risk, so
+following their policy serves the purpose better than the letter of the rule. This changes a
+conduct rule after a result, and RESULTS.md reports it as a deviation. The rule stays as written for
+any other project and any future U.

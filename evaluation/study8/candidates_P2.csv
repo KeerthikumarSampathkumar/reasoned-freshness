@@ -1,0 +1,954 @@
+order,path,line,code,commit
+1,libraries/AP_ExternalAHRS/MicroStrain_common.cpp,111,if (valid_packet(message_in.packet)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+2,libraries/AP_Proximity/AP_Proximity.cpp,459,if (valid_instance(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+3,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,253,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::TEMPERATURE | AP_ESC_Telem_Backend::TelemetryType::TEMPERATURE_EXTERNAL)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+4,libraries/AP_HAL_ChibiOS/Storage.cpp,381,if (now - _last_re_init_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+5,libraries/AP_Filesystem/AP_Filesystem_FlashMemory_LittleFS.cpp,704,if (AP_HAL::millis() - t > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+6,libraries/AR_WPNav/AR_WPNav.cpp,613,"if (_check_speed_param_change && !is_equal(_speed_max.get(), _last_speed_param_ms)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+7,ArduSub/mode_guided.cpp,849,if ((guided_limit.timeout_ms > 0) && (AP_HAL::millis() - guided_limit.start_time_ms >= guided_limit.timeout_ms)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+8,libraries/AP_Mount/AP_Mount_Topotek.cpp,471,if (!healthy() || (_measure_dist_m < 0)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+9,libraries/AP_Vehicle/AP_Vehicle.cpp,1248,if (energy > 40.0f && AP_HAL::millis() - last_motor_noise_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+10,libraries/AP_Baro/AP_Baro.cpp,468,if (airspeed.healthy() && airspeed.get_temperature(temperature)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+11,libraries/AP_BattMonitor/AP_BattMonitor_FuelFlow.cpp,84,if (_state.last_time_micros == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+12,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,217,if ((now_ms - _last_check_face_timeout_ms) < PROXIMITY_BOUNDARY_3D_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+13,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,402,if (!face.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+14,libraries/AP_NavEKF3/AP_NavEKF3_MagFusion.cpp,475,if (imuSampleTime_ms - gpsYaw.lastUseTime_ms < 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+15,libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF.cpp,38,if (valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+16,ArduCopter/mode_land.cpp,139,if (land_pause && millis()-land_start_time >= LAND_WITH_DELAY_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+17,libraries/AP_Camera/AP_RunCam.cpp,757,if (!request_pending(AP_HAL::millis())) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+18,Blimp/radio.cpp,79,if (elapsed < timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+19,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp,773,if (airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+20,libraries/AP_HAL_Linux/Scheduler.cpp,331,if (time_usec < _stopped_clock_usec) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+21,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp,358,if (((SbgEComClass)msg.msgclass != SBG_ECOM_CLASS_LOG_ECOM_0) && !valid_class1_msg) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+22,libraries/Filter/DerivativeFilter.cpp,36,if (_timestamps[i1] == timestamp) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+23,libraries/AP_DroneCAN/AP_DroneCAN.cpp,1189,if (pkt_status.healthy && !gps.first_unconfigured_gps(idx)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+24,libraries/AP_Arming/AP_Arming.cpp,1167,if (!hal.storage->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+25,libraries/AP_RangeFinder/AP_RangeFinder_Backend.cpp,104,if (state.temperature_valid && (AP_HAL::millis() - state.temperature_update_ms < 5000U)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+26,libraries/AP_NavEKF3/AP_NavEKF3.cpp,1035,if (primary != user_primary && core[user_primary].healthy() && !armed) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+27,libraries/AP_Proximity/AP_Proximity_RangeFinder.cpp,93,if ((AP_HAL::millis() - _last_upward_update_ms <= PROXIMITY_RANGEFIDER_TIMEOUT_MS) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+28,AntennaTracker/tracking.cpp,209,if (vehicle.last_update_ms != 0 && (AP_HAL::millis() - vehicle.last_update_ms) < TRACKING_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+29,libraries/AP_OSD/AP_OSD_MAX7456.cpp,320,if (AP_HAL::millis() < 1500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+30,libraries/AP_HAL_Linux/RCInput.cpp,256,"if (dsm_decode(AP_HAL::micros64(), bytes, values, &num_values, 8) &&",7d4e836d3205736d32858c7b6ee367574a0ba11f
+31,libraries/AP_Filesystem/AP_Filesystem.cpp,359,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+32,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,154,if (now_ms - _last_send_motor_ms > TORQEEDO_SEND_MOTOR_SPEED_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+33,libraries/AP_GPS/AP_GPS_NMEA.cpp,255,if (now - _last_RMC_ms > 150 ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+34,libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF_I2C.cpp,188,} else if (AP_HAL::millis() - state.last_reading_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+35,libraries/AP_Follow/AP_Follow.cpp,260,if ((_last_location_update_ms == 0) || ((AP_HAL::millis() - _last_location_update_ms) > (uint32_t)(_timeout * 1000.0f))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+36,libraries/AP_Common/Bitmask.h,93,if (!validate(bit)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+37,libraries/SRV_Channel/SRV_Channel_aux.cpp,657,if (!SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+38,libraries/AP_ICEngine/AP_ICEngine.cpp,649,if (!ap_rpm || rpm_instance == 0 || !ap_rpm->healthy(rpm_instance-1)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+39,libraries/AP_AHRS/AP_AHRS.cpp,1407,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+40,libraries/AP_WindVane/AP_WindVane_Analog.cpp,70,if ((AP_HAL::millis() - _cal_start_ms) > 30000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+41,libraries/AP_VideoTX/AP_Tramp.cpp,373,if ((now - last_time_us) >= TRAMP_MIN_REQUEST_PERIOD_US && send_change()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+42,libraries/AP_Filesystem/AP_Filesystem.cpp,296,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+43,libraries/AP_NavEKF3/AP_NavEKF3.cpp,966,if (!core[primary].healthy() || lastUnhealthyTime_us == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+44,libraries/AP_RangeFinder/AP_RangeFinder_MAVLink.cpp,83,if (AP_HAL::millis() - state.last_reading_ms > AP_RANGEFINDER_MAVLINK_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+45,libraries/AP_GPS/GPS_Backend.cpp,246,if (_last_pps_time_us != 0 && (state.status >= AP_GPS_FixType::FIX_2D)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+46,libraries/AP_Mission/AP_Mission.cpp,3305,if (_last_contains_relative_calculated_ms != _last_change_time_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+47,libraries/AP_Filesystem/AP_Filesystem.cpp,314,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+48,libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c,182,if (svr->validity.surfHeading),7d4e836d3205736d32858c7b6ee367574a0ba11f
+49,libraries/AP_Networking/lwip_hal/arch/sys_arch.cpp,309,return sem->wait(timeout_ms*1000U)?0:SYS_ARCH_TIMEOUT;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+50,libraries/AP_Airspeed/AP_Airspeed_Scripting.cpp,11,if (last_pressure_ms == 0 || AP_HAL::millis() - last_pressure_ms > AP_AIRSPEED_SCRIPTING_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+51,libraries/AP_Filesystem/AP_Filesystem.cpp,448,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+52,libraries/AP_HAL_Linux/Semaphores.cpp,63,"if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+53,libraries/AP_AHRS/AP_AHRS_DCM.cpp,125,if (last_gps_ms != _last_wind_gps_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+54,ArduCopter/motors.cpp,79,if (ap.in_arming_delay && (!motors->armed() || millis()-arm_time_ms > ARMING_DELAY_MS || flightmode->mode_number() == Mode::Number::THROW)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+55,libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp,47,if ((imuSampleTime_ms - lastTimeGpsReceived_ms < 250) && (velResetSource == resetDataSource::DEFAULT || velResetSource == resetDataSource::GPS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+56,libraries/AC_WPNav/AC_WPNav.cpp,726,"if (!is_equal(_wp_speed_ms.get(), _last_wp_speed_ms)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+57,libraries/AP_Mount/AP_Mount_Viewpro.cpp,47,if (now_ms - _last_update_ms < AP_MOUNT_VIEWPRO_UPDATE_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+58,libraries/GCS_MAVLink/GCS_Common.cpp,3643,while (AP_HAL::millis() - tstart_ms < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+59,libraries/AP_Networking/lwip_hal/arch/sys_arch.cpp,264,if (!mbox->not_empty.wait(timeout_ms*1000U)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+60,libraries/AP_Proximity/AP_Proximity_MAV.cpp,45,if ((_last_upward_update_ms != 0) && (AP_HAL::millis() - _last_upward_update_ms <= PROXIMITY_MAV_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+61,libraries/AP_Follow/AP_Follow.cpp,345,if (valid_kinematic_params) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+62,libraries/AP_NavEKF2/AP_NavEKF2.cpp,892,if (!core[i].healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+63,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,123,if (_telem_data[i].last_update_ms == 0 && !was_rpm_data_ever_reported(_rpm_data[i])) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+64,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SensAItion.cpp,297,if (pressure_changed || temp_changed || timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+65,libraries/AP_Airspeed/AP_Airspeed_DLVR.cpp,150,if ((AP_HAL::millis() - last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+66,libraries/AP_GPS/AP_GPS_UBLOX.cpp,1917,if (_new_position && _new_speed && _last_vel_time == _last_pos_time) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+67,ArduPlane/fence.cpp,12,"if (!AP_HAL::timeout_expired(fence_breaches.last_check_ms, now, 333U)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+68,libraries/AP_BattMonitor/AP_BattMonitor_AD7091R5.cpp,191,if (!_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+69,libraries/AP_Baro/AP_Baro_ICP101XX.cpp,290,if (AP_HAL::micros() - last_measure_us > measure_interval*3) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+70,libraries/APM_Control/AR_AttitudeControl.cpp,699,if ((_steer_lat_accel_last_ms == 0) || ((AP_HAL::millis() - _steer_lat_accel_last_ms) > AR_ATTCONTROL_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+71,libraries/AC_PrecLand/AC_PrecLand.cpp,320,if (now - _last_log_ms > 40) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+72,libraries/AP_NavEKF2/AP_NavEKF2_Measurements.cpp,602,if (gpsGoodToAlign && !validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+73,libraries/AP_DroneCAN/AP_Canard_iface.cpp,346,"if (ifaces[i]->receive(rxmsg, timestamp, flags) <= 0) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+74,libraries/AP_ADSB/AP_ADSB_Sagetech.cpp,208,if (validFlags & SAGETECH_VALIDFLAG_LATLNG) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+75,libraries/AP_Winch/AP_Winch_Daiwa.cpp,224,if ((config.control_mode == AP_Winch::ControlMode::POSITION) && healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+76,libraries/AP_HAL_QURT/Scheduler.cpp,150,while (AP_HAL::micros() - start_us < delay_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+77,libraries/AP_Baro/AP_Baro.cpp,943,if (_primary_baro >= 0 && _primary_baro < _num_sensors && healthy(_primary_baro)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+78,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,189,if (!face.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+79,libraries/AP_HAL_ChibiOS/USB_Debug.cpp,1454,"if (!hex_number(p, a) || *p++ != ',' || !hex_number(p, n) || *p != 0 || !valid_memory(a, n)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+80,libraries/AC_WPNav/AC_Loiter.cpp,377,"if ((AP_HAL::millis() - _brake_timer_ms) > MAX(_brake_delay_s, dt_s) * 1000.0) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+81,ArduPlane/altitude.cpp,698,if (millis() - rangefinder_state.last_correction_time_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+82,libraries/AP_Button/AP_Button.cpp,392,if (pin[i] != -1 && !hal.gpio->valid_pin(pin[i])) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+83,libraries/AP_NavEKF2/AP_NavEKF2_Control.cpp,434,if (validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+84,libraries/AP_AIS/AP_AIS.cpp,244,if (_list[i].last_update_ms < deadline && _list[i].last_update_ms != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+85,libraries/AP_Proximity/AP_Proximity_LightWareSF45B.cpp,70,if ((now_ms - _last_init_ms) < PROXIMITY_SF45B_REINIT_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+86,libraries/AP_Camera/AP_Camera_MAVLinkCamV2.cpp,477,if (now_ms - _last_config_warning_ms >= 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+87,libraries/AP_HAL_Linux/Scheduler.cpp,141,if (now - _last_stack_debug_msec > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+88,libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp,418,if (compass.healthy(mag_idx) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+89,libraries/AP_GPS/AP_GPS_DroneCAN.cpp,418,if ((msg.timestamp.usec > msg.gnss_timestamp.usec) && (msg.gnss_timestamp.usec > 0)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+90,libraries/AP_HAL_SITL/Scheduler.cpp,304,if (_sitlState->_sitl != nullptr && time_usec - _last_io_run > 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+91,libraries/AP_OpenDroneID/AP_OpenDroneID.cpp,300,if (now_ms - last_msg_send_ms >= msg_spacing_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+92,libraries/AP_HAL_ChibiOS/CANFDIface.cpp,570,if ((AP_HAL::millis() - while_start_ms) > REG_SET_TIMEOUT) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+93,libraries/AP_Generator/AP_Generator_Loweheiser.cpp,88,if (AP_HAL::millis() - last_packet_received_ms > LOWEHEISER_EFI_COMS_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+94,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,319,if ((AP_HAL::millis() - _display_system_state.last_update_ms) <= TORQEEDO_BATT_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+95,libraries/AP_ExternalAHRS/AP_ExternalAHRS_VectorNav.cpp,774,if (healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+96,libraries/AP_RangeFinder/AP_RangeFinder_JRE_Serial.cpp,226,if (valid_count > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+97,ArduSub/commands_logic.cpp,528,if (AP_HAL::millis() - nav_delay_time_start_ms > nav_delay_time_max_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+98,Rover/mode_auto.cpp,901,if (guided_target.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+99,libraries/AP_AdvancedFailsafe/AP_AdvancedFailsafe.cpp,278,if (now - _last_gps_loss_ms > 30*1000UL) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+100,libraries/GCS_MAVLink/GCS_Signing.cpp,220,if (status && status->signing && status->signing->timestamp > key.timestamp) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+101,libraries/AP_RangeFinder/AP_RangeFinder_Wasp.cpp,138,if (AP_HAL::millis() - state.last_reading_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+102,libraries/AP_EFI/AP_EFI_NWPMU.cpp,109,if (!_emitted_version && (AP_HAL::millis() > 10000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+103,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp,738,if (compass.available() || compass.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+104,libraries/AP_Baro/AP_Baro.cpp,973,const LogErrorCode code = sensors[_primary].healthy ? LogErrorCode::ERROR_RESOLVED : LogErrorCode::UNHEALTHY;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+105,libraries/AP_Vehicle/AP_Vehicle.cpp,988,if (AP_HAL::millis() - _poweroff_start_ms < AP_POWEROFF_DELAY_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+106,libraries/AP_HAL_SITL/UARTDriver.cpp,1117,} else if (!_auto_flow_detected && AP_HAL::millis() - _auto_flow_start_ms > 500U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+107,libraries/AP_BattMonitor/AP_BattMonitor_TIBQ76952.cpp,1083,const uint32_t timeout_ms = uint32_t(sleep_timeout_sec) * 1000 * (sleep_timeout_extended ? 10 : 1);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+108,libraries/AP_Soaring/AP_Soaring.cpp,482,if (_last_update_status == ActiveStatus::SOARING_DISABLED) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+109,libraries/AP_HAL_ChibiOS/RCOutput.cpp,1468,"if (!AP_HAL::timeout_expired(last_pulse_trigger_us, now, trigger_widest_pulse)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+110,libraries/AP_ExternalAHRS/AP_ExternalAHRS_GSOF.cpp,227,if (!last_init_state && new_init_state && AP_HAL::millis() > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+111,libraries/AP_OSD/AP_OSD_MAX7456.cpp,301,if (AP_HAL::millis() - video_detect_time > VIDEO_SIGNAL_DEBOUNCE_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+112,libraries/SRV_Channel/SRV_Channel_aux.cpp,640,if (SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+113,libraries/AP_Mount/AP_Mount.cpp,768,if ((_backends[i] != nullptr) && !_backends[i]->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+114,libraries/AP_RCProtocol/spm_srxl.cpp,1055,if(pBus->timeoutCount_ms >= 50),7d4e836d3205736d32858c7b6ee367574a0ba11f
+115,libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp,513,if (dal.millis() - extNav.velInnovTime_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+116,libraries/AC_PrecLand/AC_PrecLand_Backend.h,32,if (!_los_meas.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+117,libraries/AP_ADSB/AP_ADSB_Sagetech.cpp,231,if ((validFlags & SAGETECH_VALIDFLAG_V_RATE_GEO) || (validFlags & SAGETECH_VALIDFLAG_V_RATE_BARO)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+118,libraries/AP_BattMonitor/AP_BattMonitor_Generator.cpp,236,if (!generator->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+119,libraries/AP_Landing/AP_Landing_Slope.cpp,108,if (is_flying && (AP_HAL::millis()-last_flying_ms) > 3000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+120,libraries/AP_BattMonitor/AP_BattMonitor_Sum.cpp,79,if (!_mon.healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+121,libraries/AP_Relay/AP_Relay.cpp,563,if (dronecan.valid_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+122,libraries/AP_VideoTX/AP_Tramp.cpp,379,} else if ((now - last_time_us) >= TRAMP_STATUS_REQUEST_PERIOD_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+123,libraries/AP_Proximity/AP_Proximity_DroneCAN.cpp,115,if ((_last_update_ms == 0 || (AP_HAL::millis() - _last_update_ms > PROXIMITY_TIMEOUT_MS))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+124,libraries/AP_Math/SCurve.cpp,580,if (!valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+125,libraries/AC_PrecLand/AC_PrecLand_StateMachine.cpp,271,if (AP_HAL::millis() - failsafe_start_ms < FAILSAFE_INIT_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+126,libraries/AP_EFI/AP_EFI_Currawong_ECU.cpp,104,if (valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+127,libraries/AP_HAL/system.h,51,return (dt >= timeout) ? T(0) : (timeout - dt);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+128,libraries/AP_Mount/AP_Mount_MAVLink.cpp,43,if (_last_target_msgid == msgid &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+129,libraries/RC_Channel/RC_Channel.cpp,546,last_override_time = timestamp_ms != 0 ? timestamp_ms : AP_HAL::millis();,7d4e836d3205736d32858c7b6ee367574a0ba11f
+130,libraries/AP_GPS/AP_GPS_NMEA.cpp,380,if (_last_3D_velocity_ms == 0 ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+131,libraries/AP_SmartRTL/AP_SmartRTL.cpp,586,while (AP_HAL::micros() - start_time_us < SMARTRTL_PRUNING_LOOP_TIME_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+132,libraries/AP_ExternalAHRS/AP_ExternalAHRS_MicroStrain5.cpp,255,if (healthy() && last_imu_pkt != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+133,libraries/AP_NavEKF2/AP_NavEKF2_Measurements.cpp,588,if (!validOrigin && frontend->common_origin_valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+134,libraries/AP_HAL_SITL/Semaphores.cpp,114,"if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+135,libraries/AP_HAL_ChibiOS/RCOutput.cpp,261,const rcout_timer_t timeout_period_us = _dshot_rate ? (_dshot_cycle + 1) * _dshot_period_us : _dshot_period_us;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+136,libraries/GCS_MAVLink/GCS_Common.cpp,2702,if (age > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+137,libraries/AP_HAL_ChibiOS/USB_Debug.cpp,1149,"if ((address & 1U) || (kind != 2 && kind != 4) || !valid_memory(address, 2, true)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+138,libraries/AP_Logger/AP_Logger_Backend.cpp,488,if (AP_HAL::millis() - _front._last_mavlink_log_transfer_message_handled_ms < 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+139,ArduSub/failsafe.cpp,142,if (AP_HAL::millis() > failsafe.last_ekf_warn_ms + 20000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+140,libraries/AP_Proximity/AP_Proximity_Utils.cpp,39,if (!_rangefinder_state.use || !_rangefinder_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+141,libraries/AP_InertialSensor/AP_InertialSensor_ZeroOne_FPGA_SCH16T.cpp,583,while (timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+142,libraries/AP_HAL_Linux/AnalogIn_ADS1115.cpp,74,if (AP_HAL::micros() - _last_update_timestamp < 100000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+143,libraries/AP_Math/SCurve.cpp,227,if (!valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+144,libraries/AP_HAL_ChibiOS/CANFDIface.cpp,551,if ((AP_HAL::millis() - while_start_ms) > REG_SET_TIMEOUT) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+145,libraries/AP_NavEKF2/AP_NavEKF2_PosVelFusion.cpp,81,if (imuSampleTime_ms - lastTimeGpsReceived_ms < 250) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+146,libraries/AP_DroneCAN/AP_Canard_iface.cpp,222,if (stats == nullptr || (AP_HAL::micros64() - last_transmit_us) < 200000UL) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+147,libraries/AP_Mount/AP_Mount_Siyi.cpp,1045,timeout ? NaNf : _thermal.min_pos.y);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+148,ArduCopter/surface_tracking.cpp,39,if (timeout && !reset_target) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+149,libraries/AP_PiccoloCAN/piccolo_protocol/ESCDefines.c,135,_pg_user->timeout = (((_pg_data[_pg_byteindex] >> 3) & 0x1)) ? true : false;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+150,libraries/GCS_MAVLink/GCS.cpp,634,if (optflow && optflow->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+151,libraries/AP_HAL_SITL/UARTDriver.cpp,812,if (AP_HAL::millis() - last_error_print_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+152,libraries/AP_Proximity/AP_Proximity_Backend.cpp,127,if (oaDb == nullptr || !oaDb->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+153,libraries/AP_Mount/AP_Mount_MAVLink.cpp,115,if (_link == nullptr || out_link == nullptr || _last_attitude_status_ms == 0 ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+154,libraries/AP_NavEKF2/AP_NavEKF2_Measurements.cpp,503,if (gps.last_message_time_ms(gps.primary_sensor()) - lastTimeGpsReceived_ms > 70) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+155,libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c,101,if (svr->validity.geoAlt),7d4e836d3205736d32858c7b6ee367574a0ba11f
+156,libraries/AP_Compass/CompassCalibrator.cpp,443,if (_attempt == 1 && (AP_HAL::millis()-_start_time_ms)*1.0e-3f < _delay_start_sec) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+157,libraries/AP_Baro/AP_Baro_ICP201XX.cpp,473,if (AP_HAL::micros() - last_measure_us > CONVERSION_INTERVAL*3) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+158,libraries/AP_RCProtocol/AP_RCProtocol_Emlid_RCIO.cpp,28,if (AP_HAL::micros() - _last_timestamp < 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+159,ArduCopter/ekf_check.cpp,85,if ((AP_HAL::millis() - ekf_check_state.last_warn_time) > EKF_CHECK_WARNING_TIME) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+160,libraries/AP_Compass/AP_Compass_BMM350.cpp,220,} while ((AP_HAL::millis() - start_tick) < timeout);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+161,libraries/AP_AHRS/AP_AHRS_NavEKF3.cpp,190,if (ret != UINT8_MAX && airspeed.healthy(ret) && airspeed.use(ret)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+162,libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp,1304,} else if ((frontend->sources.getPosZSource(core_index) == AP_NavEKF_Source::SourceZ::GPS) && ((imuSampleTime_ms - lastTimeGpsReceived_ms) < 500) && validOrigin && gpsAccuracyGood) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+163,libraries/AP_NavEKF2/AP_NavEKF2_PosVelFusion.cpp,275,if (validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+164,libraries/AP_DDS/AP_DDS_Client.cpp,441,if (!battery.healthy(instance)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+165,libraries/AP_CANManager/AP_SLCANIface.cpp,663,"if (write && _can_iface->send(out_frame, AP_HAL::micros64() + 100000, out_flags) == 1) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+166,ArduPlane/failsafe.cpp,41,if (in_failsafe && tnow - last_timestamp > 20000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+167,libraries/AP_DroneCAN/AP_Canard_iface.cpp,262,} else if ((txf->iface_mask & (1U<<iface)) && (AP_HAL::micros64() < txf->deadline_usec)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+168,libraries/AP_Gripper/AP_Gripper_EPM.cpp,110,if (AP_HAL::millis() - _last_grab_or_release > EPM_RETURN_TO_NEUTRAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+169,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,127,if (_telem_data[i].stale() && !_rpm_data[i].data_valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+170,libraries/AP_HAL_ChibiOS/CANFDIface.cpp,519,if ((AP_HAL::millis() - while_start_ms) > REG_SET_TIMEOUT) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+171,libraries/AP_LeakDetector/AP_LeakDetector.cpp,86,if (hal.analogin->valid_analog_pin(_pin[i])) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+172,libraries/AP_Gripper/AP_Gripper_Servo.cpp,84,if (AP_HAL::millis() - _last_grab_or_release < SERVO_ACTUATION_TIME) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+173,libraries/AP_AccelCal/AP_AccelCal.cpp,113,if (now - _last_position_request_ms > AP_ACCELCAL_POSITION_REQUEST_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+174,libraries/AP_Baro/AP_Baro_SITL.cpp,94,if (now - _last_store_time >= 10) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+175,libraries/AP_Servo_Telem/AP_Servo_Telem.cpp,113,if (telemdata.last_update_ms == _last_telem_log_ms[i]) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+176,libraries/AP_BattMonitor/AP_BattMonitor_SMBus_Generic.cpp,106,} else if ((tnow - _last_cell_update_us[i]) > AP_BATTMONITOR_SMBUS_TIMEOUT_MICROS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+177,libraries/AP_OpenDroneID/AP_OpenDroneID.cpp,751,} else if (timestamp < 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+178,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,268,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::MOTOR_TEMPERATURE | AP_ESC_Telem_Backend::TelemetryType::MOTOR_TEMPERATURE_EXTERNAL)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+179,ArduSub/motors.cpp,101,if (AP_HAL::millis() > (tLastInitializationFailed + 2000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+180,libraries/AP_Mount/AP_Mount_XFRobot.cpp,530,if (AP_HAL::millis() - recording.request_ms > RECORD_REQUEST_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+181,libraries/AP_GPS/AP_GPS_GSOF.cpp,81,if (!validate_com_port(com_port)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+182,libraries/AP_Proximity/AP_Proximity.cpp,344,if (!valid_instance(id)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+183,libraries/AP_GPS/AP_GPS.cpp,1247,if ((another_gps_has_1_or_more_sats && (now - _last_instance_swap_ms) >= 20000) ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+184,libraries/AP_BattMonitor/AP_BattMonitor_INA239.cpp,108,if (!_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+185,ArduPlane/altitude.cpp,939,if (hagl.last_update_ms != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+186,libraries/GCS_MAVLink/GCS_Common.cpp,1616,while (AP_HAL::millis() - start < 5) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+187,libraries/AP_Hott_Telem/AP_Hott_Telem.cpp,134,if (baro.healthy(1)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+188,libraries/AP_HAL_QURT/Semaphores.cpp,75,"if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+189,libraries/AP_Mount/AP_Mount_XFRobot.cpp,480,if (!healthy() || _uart->txspace() < sizeof(SimpleCommand)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+190,libraries/AP_Baro/AP_Baro.cpp,938,if (healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+191,libraries/AP_NavEKF/AP_NavEKF_Source.cpp,287,if (!valid_xy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+192,libraries/AP_Logger/AP_Logger.cpp,1270,"if (!validate_structure(&ls, (int16_t)-1)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+193,libraries/AC_Fence/AC_Fence.cpp,299,if (get_enabled_fences() && last_msg_count++ % 10 == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+194,libraries/AP_Generator/AP_Generator_IE_FuelCell.cpp,158,if (!healthy() && (!_health_warn_last_ms || (now - _health_warn_last_ms >= 20000))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+195,ArduPlane/takeoff.cpp,119,"if (AP_HAL::timeout_expired(takeoff_state.bad_launch_report_ms, now, 2000U)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+196,libraries/AP_BattMonitor/AP_BattMonitor_SMBus_Generic.cpp,112,if ((tnow - _state.last_time_micros) > AP_BATTMONITOR_SMBUS_TIMEOUT_MICROS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+197,libraries/AP_HAL_ChibiOS/GPIO.cpp,240,if (AP_BoardConfig::io_enabled() && iomcu.valid_GPIO_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+198,ArduPlane/quadplane.cpp,1827,if (AP_HAL::millis() - last_motors_active_ms < 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+199,libraries/AP_RangeFinder/AP_RangeFinder_DroneCAN.cpp,84,if ((AP_HAL::millis() - _last_reading_ms) > 500U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+200,libraries/AP_Airspeed/AP_Airspeed_SDP3X.cpp,309,if ((AP_HAL::millis() - _last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+201,libraries/AP_ADSB/AP_ADSB.cpp,940,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+202,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,426,if (!face.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+203,libraries/AP_GPS/AP_GPS_NMEA.cpp,276,if (_last_vaccuracy_ms != 0 &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+204,libraries/GCS_MAVLink/GCS_serial_control.cpp,152,while (packet.timeout != 0 &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+205,ArduCopter/mode_smart_rtl.cpp,165,} else if (AP_HAL::millis() - path_follow_last_pop_fail_ms > 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+206,libraries/AP_AIS/AP_AIS.cpp,266,if (_list[_send_index].last_update_ms != 0 &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+207,libraries/AP_Airspeed/AP_Airspeed_Scripting.cpp,40,if (last_airspeed_ms == 0 || AP_HAL::millis() - last_airspeed_ms > AP_AIRSPEED_SCRIPTING_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+208,libraries/AP_VideoTX/AP_Tramp.cpp,411,if ((now - last_time_us) >= TRAMP_MIN_REQUEST_PERIOD_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+209,libraries/AP_NavEKF3/AP_NavEKF3.cpp,1028,if (altCoreAvailable && (primaryErrorScore > 1.0f || !core[primary].healthy() || betterCore)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+210,ArduCopter/mode_guided.cpp,1166,if ((guided_limit.timeout_ms > 0) && (millis() - guided_limit.start_time_ms >= guided_limit.timeout_ms)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+211,libraries/AP_Proximity/AP_Proximity_MAV.cpp,34,if ((_last_update_ms == 0 || (AP_HAL::millis() - _last_update_ms > PROXIMITY_MAV_TIMEOUT_MS)) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+212,ArduCopter/mode_throw.cpp,301,if (possible_throw_detected && ((AP_HAL::millis() - free_fall_start_ms) > 500)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+213,libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp,387,if (validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+214,libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp,504,if (dal.millis() - gpsRetrieveTime_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+215,libraries/AP_HAL_ESP32/Scheduler.cpp,521,if (AP_HAL::millis64() - last_run > 60000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+216,libraries/AP_Follow/AP_Follow.cpp,284,if (_estimate_valid && valid_kinematic_params) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+217,ArduCopter/mode_auto.cpp,2452,if (millis() - nav_delay_time_start_ms > nav_delay_time_max_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+218,libraries/AP_BattMonitor/AP_BattMonitor_INA2xx.cpp,244,if (!_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+219,libraries/AC_Avoidance/AP_OAPathPlanner.cpp,213,if (now - _last_update_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+220,libraries/AP_Mount/SoloGimbal_Parameters.cpp,154,if ((_params[i].state == GMB_PARAMSTATE_ATTEMPTING_TO_SET) && (tnow_ms - _last_set_ms > _retry_period)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+221,libraries/AP_Baro/AP_Baro_ICM20789.cpp,329,if (AP_HAL::micros() - last_measure_us > CONVERSION_INTERVAL*3) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+222,libraries/AP_NavEKF2/AP_NavEKF2.cpp,809,if (altCoreAvailable && (!core[newPrimaryIndex].healthy() || altErrorScore < lowestErrorScore)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+223,libraries/AP_Mount/SoloGimbal.cpp,18,if (_state != GIMBAL_STATE_NOT_PRESENT && AP_HAL::millis()-_last_report_msg_ms > 3000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+224,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,456,if (face.valid() && distance_m < _distances[face.layer][face.sector]) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+225,libraries/AP_ServoRelayEvents/AP_ServoRelayEvents.cpp,161,if (repeat == 0 || (AP_HAL::millis() - start_time_ms) < delay_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+226,libraries/AP_HAL_Linux/Heat_Pwm.cpp,66,if (AP_HAL::millis() - _last_temp_update < 5) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+227,libraries/AP_BattMonitor/AP_BattMonitor_INA3221.cpp,321,if (state->last_time_micros != 0 && dt_us < 2000000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+228,libraries/AP_NMEA_Output/AP_NMEA_Output.cpp,93,"if ((now_ms - _last_run_ms) < static_cast<uint32_t>(MAX(_interval_ms.get(), 20))) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+229,libraries/AP_Compass/AP_Compass_BMM150.cpp,290,if (now - _last_read_ms > 250) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+230,Rover/fence.cpp,10,"if (!AP_HAL::timeout_expired(fence_breaches.last_check_ms, now, 100U)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+231,libraries/AP_BattMonitor/AP_BattMonitor_Scripting.cpp,84,if (last_update_us != 0 && !isnan(internal_state.current_amps) && isnan(internal_state.consumed_mah)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+232,libraries/AP_AHRS/AP_AHRS_Backend.cpp,306,if (takeoff_expected && AP_HAL::millis() - takeoff_expected_start_ms > timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+233,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,856,if (last_update_us == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+234,libraries/AP_Terrain/TerrainGCS.cpp,129,if (AP_HAL::millis() - last_request_time_ms[link.get_chan()] < 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+235,libraries/AP_AIS/AP_AIS.cpp,283,if (oaDb == nullptr || !oaDb->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+236,libraries/AP_HAL_ChibiOS/GPIO.cpp,544,if (AP_BoardConfig::io_enabled() && iomcu.valid_GPIO_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+237,libraries/AP_GPS/GPS_Backend.cpp,265,if (_last_rate_ms == dt_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+238,libraries/GCS_MAVLink/GCS.cpp,501,if (compass.available() && compass.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+239,libraries/AP_Airspeed/AP_Airspeed.cpp,756,if (healthy(i) && use(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+240,libraries/AP_Camera/AP_Camera_MAVLinkCamV2.cpp,493,if (now_ms - _last_caminfo_req_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+241,libraries/AP_OpticalFlow/AP_OpticalFlow_Pixart.cpp,334,if (now - last_update_ms < 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+242,libraries/AP_Mount/AP_Mount_Siyi.cpp,831,if (now_ms - _last_zoom_control_ms < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+243,libraries/AP_Baro/AP_Baro.cpp,1093,if (!healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+244,libraries/AP_HAL_SITL/Semaphores.cpp,65,} while ((AP_HAL::micros64() - start) < timeout_ms * 1000);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+245,libraries/AP_SmartRTL/AP_SmartRTL.cpp,275,} else if (AP_HAL::millis() - _last_position_save_ms > SMARTRTL_TIMEOUT) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+246,libraries/AP_GyroFFT/AP_GyroFFT.cpp,1069,if ((now - _last_output_ms) > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+247,libraries/AP_Mount/AP_Mount_Backend.cpp,1482,if (now_ms - _last_warning_ms < 30000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+248,libraries/AP_IOMCU/iofirmware/iofirmware.cpp,776,if (now_ms - telem.last_update_ms > ESC_TELEM_DATA_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+249,libraries/GCS_MAVLink/GCS_Common.cpp,580,if (dist_array.valid(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+250,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,126,if (!face.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+251,libraries/AP_RCProtocol/AP_RCProtocol_Radio.cpp,23,if (last_recv_us == last_input_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+252,libraries/AP_CANManager/AP_SLCANIface.cpp,482,if (((AP_HAL::millis() - _last_had_activity) > ((uint32_t)_slcan_timeout*1000)) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+253,libraries/AP_Winch/AP_Winch_PWM.cpp,57,if ((config.control_mode == AP_Winch::ControlMode::POSITION) && healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+254,libraries/AP_DAL/AP_DAL.cpp,339,if ((AP_HAL::micros() - imu.get_last_update_usec())*1.0e-6 > imu.get_loop_delta_t()*0.33) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+255,ArduCopter/surface_tracking.cpp,59,if (!valid_for_logging || (surface == Surface::NONE)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+256,libraries/AP_Mount/AP_Mount_Siyi.cpp,122,if (now_ms - _last_current_angle_rad_ms > AP_MOUNT_SIYI_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+257,Rover/failsafe.cpp,32,if (tnow - last_timestamp > 200000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+258,libraries/AP_HAL_ChibiOS/RCOutput.cpp,1522,"if (AP_HAL::timeout_expired(last_pulse_trigger_us, rcout_micros(), trigger_widest_pulse + 4000U)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+259,libraries/AP_Airspeed/AP_Airspeed_MS5525.cpp,290,if ((AP_HAL::millis() - last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+260,libraries/AP_NavEKF2/AP_NavEKF2_Outputs.cpp,308,if (validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+261,libraries/AP_AHRS/AP_AHRS_Backend.cpp,309,if (touchdown_expected && AP_HAL::millis() - touchdown_expected_start_ms > timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+262,libraries/AP_GPS/AP_GPS_NOVA.cpp,288,if (_new_position && _new_speed && _last_vel_time == state.time_week_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+263,libraries/AP_BattMonitor/AP_BattMonitor_TIBQ76952.cpp,727,if (!power_on_pending && (AP_HAL::millis() - deep_sleep_req_ms < HAL_BATTMON_BQ76952_DEEPSLEEP_WAKE_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+264,libraries/AP_Baro/AP_Baro.cpp,353,if (AP_HAL::millis() - tstart > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+265,ArduCopter/mode_auto.cpp,2367,if (((millis() - loiter_time) / 1000) >= loiter_time_max) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+266,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,161,} else if (now_ms - _last_send_motor_param_request_ms > TORQEEDO_SEND_MOTOR_PARAM_REQUEST_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+267,libraries/AP_RangeFinder/AP_RangeFinder_LightWareI2C.cpp,185,"if (!dev.transfer(&read_reg, 1, timeout.bytes, 2)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+268,libraries/AP_GPS/AP_GPS_NMEA.cpp,300,if (_last_AGRICA_ms != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+269,libraries/AP_Mount/AP_Mount_Topotek.cpp,72,if ((now_ms - _last_req_current_info_ms) < 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+270,libraries/AP_AHRS/AP_AHRS_SIM.cpp,260,if (timeStamp_ms - _last_body_odm_update_ms > 50) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+271,libraries/AP_Avoidance/AP_Avoidance.cpp,737,if (((now - _last_state_change_ms) > AP_AVOIDANCE_STATE_RECOVERY_TIME_MS) || (new_threat_level > _threat_level)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+272,libraries/AP_Baro/AP_Baro.cpp,902,if (sensors[i].healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+273,libraries/AP_Radio/AP_Radio_cypress.cpp,754,"if (!dsm_decode(AP_HAL::micros64(),",7d4e836d3205736d32858c7b6ee367574a0ba11f
+274,libraries/AC_Avoidance/AC_Avoid.cpp,316,if (_last_log_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+275,libraries/AP_ExternalAHRS/AP_ExternalAHRS_MicroStrain7.cpp,285,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+276,libraries/AP_GPS/AP_GPS_NMEA.cpp,436,if (_last_3D_velocity_ms == 0 ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+277,libraries/AP_Baro/AP_Baro.cpp,336,if (AP_HAL::millis() - tstart > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+278,libraries/AP_Generator/AP_Generator_IE_FuelCell.cpp,163,} else if (healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+279,libraries/RC_Channel/RC_Channel.cpp,1100,if (!adsb->enabled() || !adsb->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+280,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp,695,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+281,libraries/AC_Avoidance/AP_OADatabase.cpp,278,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+282,libraries/AP_DAL/AP_DAL.cpp,36,if (_last_imu_time_us == imu_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+283,libraries/AP_InertialSensor/AP_InertialSensor.cpp,1960,} else if (AP_HAL::millis()-_startup_ms > 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+284,libraries/AP_Notify/Buzzer.cpp,64,if (AP_HAL::millis() - _pattern_start_time < _pattern_start_interval_time_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+285,libraries/SRV_Channel/SRV_Channel_aux.cpp,788,if (SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+286,libraries/AP_HAL_SITL/Storage.cpp,341,if (now - _last_re_init_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+287,libraries/GCS_MAVLink/GCS_Common.cpp,6294,if (AP::rtc().get_utc_usec(time_usec)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+288,libraries/AP_Proximity/AP_Proximity.cpp,294,if (!valid_instance(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+289,libraries/AP_HAL_ChibiOS/RCOutput_iofirmware.cpp,97,const rcout_timer_t timeout_period_us = _dshot_rate ? (_dshot_cycle + 1) * _dshot_period_us : _dshot_period_us;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+290,libraries/AP_Compass/AP_Compass_MMC3416.cpp,150,if (AP_HAL::millis() - refill_start_ms > MIN_DELAY_SET_RESET &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+291,ArduSub/commands_logic.cpp,415,if (((AP_HAL::millis() - loiter_time) / 1000) >= loiter_time_max) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+292,libraries/AP_HAL/utility/Socket.cpp,558,if (!pollin(timeout_ms)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+293,ArduCopter/mode_brake.cpp,65,if (_timeout_ms != 0 && millis()-_timeout_start >= _timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+294,libraries/AP_RangeFinder/AP_RangeFinder_NoopLoop.cpp,89,if (dist > 0 && reading_m < NOOPLOOP_DIST_MAX_MM && valid < 255) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+295,libraries/SRV_Channel/SRV_Channel_aux.cpp,262,if (c.valid_function() && !(disabled_mask & (1U<<c.ch_num))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+296,libraries/AP_Stats/AP_Stats.cpp,192,if (!ahrs.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+297,libraries/AP_Proximity/AP_Proximity.cpp,491,if (!valid_instance(instance)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+298,ArduPlane/mode_rtl.cpp,92,if ((AP_HAL::millis() - plane.last_mode_change_ms > 1000) && switch_QRTL()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+299,libraries/AP_Winch/AP_Winch_Daiwa.cpp,332,if (user_update.healthy != now_healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+300,libraries/AP_InertialSensor/AP_InertialSensor_Invensense.cpp,1044,if (_last_stat_user_ctrl & BIT_USER_CTRL_I2C_MST_EN) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+301,libraries/GCS_MAVLink/GCS_Common.cpp,2506,if (!airspeed.healthy(index)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+302,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp,724,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+303,libraries/AP_Mount/AP_Mount_Backend.cpp,731,"time_us       : (timestamp_us > 0) ? timestamp_us : AP_HAL::micros64(),",7d4e836d3205736d32858c7b6ee367574a0ba11f
+304,libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp,456,if (svr.validity.surfSpeed) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+305,libraries/AP_VideoTX/AP_Tramp.cpp,403,} else if ((now - last_time_us) >= TRAMP_MIN_REQUEST_PERIOD_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+306,libraries/AP_GPS/AP_GPS_GSOF.cpp,101,if (!validate_com_port(com_port)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+307,libraries/AP_Airspeed/AP_Airspeed_DLVR.cpp,169,if ((AP_HAL::millis() - last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+308,libraries/AC_PrecLand/AC_PrecLand_IRLock.cpp,30,if (irlock.num_targets() > 0 && irlock.last_update_ms() != _los_meas.time_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+309,libraries/GCS_MAVLink/GCS.cpp,487,if (ahrs.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+310,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,405,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::POWER_PERCENTAGE)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+311,libraries/AP_BattMonitor/AP_BattMonitor_SMBus_NeoDesign.cpp,67,if ((tnow - _state.last_time_micros) > AP_BATTMONITOR_SMBUS_TIMEOUT_MICROS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+312,ArduPlane/commands_logic.cpp,733,if ((millis() - loiter.start_time_ms) > loiter.time_max_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+313,libraries/AP_Mount/AP_Mount_SToRM32_serial.cpp,28,if ((AP_HAL::millis() - _last_send) > AP_MOUNT_STORM32_SERIAL_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+314,libraries/AP_HAL_ChibiOS/UARTDriver.cpp,833,if (now - t0 >= timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+315,ArduPlane/tailsitter.cpp,566,if (AP_HAL::millis() - transition->fw_transition_start_ms > ((transition_angle_fw+(transition->fw_transition_initial_pitch*0.01f))/transition_rate_fw)*1500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+316,libraries/AP_HAL_SITL/GPIO.cpp,51,if (!valid_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+317,libraries/AP_Camera/AP_Camera_MAVLinkCamV2.cpp,461,if (now_ms - _last_config_warning_ms >= 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+318,libraries/AP_HAL_SITL/SITL_Periph_State.cpp,129,while (AP_HAL::micros64() < wait_time_usec) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+319,libraries/AP_Proximity/AP_Proximity_Cygbot_D1.cpp,17,if ((AP_HAL::millis() - _last_init_ms) < CYGBOT_INIT_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+320,libraries/AC_PrecLand/AC_PrecLand.cpp,619,} else if (AP_HAL::millis()-_estimator_init_ms > EKF_INIT_TIME_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+321,libraries/AP_FETtecOneWire/AP_FETtecOneWire.cpp,199,if (now - _last_transmit_us < _min_fast_throttle_period_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+322,libraries/AP_ESC_Telem/AP_ESC_Telem_SITL.cpp,41,if (AP_HAL::millis64() < 6000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+323,libraries/AP_HAL_ESP32/Scheduler.cpp,209,while (AP_HAL::micros() - start_us < delay_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+324,libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp,431,return healthy(instance) ? _params[instance].source_id.get() : 0;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+325,libraries/AP_OSD/AP_OSD_Screen.cpp,2426,if (airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+326,libraries/AP_Scripting/lua/src/lcode.c,988,"if (!tonumeral(e1, &v1) || !tonumeral(e2, &v2) || !validop(op, &v1, &v2))",7d4e836d3205736d32858c7b6ee367574a0ba11f
+327,libraries/AP_InertialSensor/AP_InertialSensor_LSM6DSV.cpp,441,while (AP_HAL::millis() - start_ms < LSM6DSV_RESET_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+328,ArduCopter/GCS_Copter.cpp,90,if (copter.precland.enabled() && copter.precland.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+329,libraries/AP_Mount/AP_Mount_Siyi.cpp,86,if ((_hardware_model == HardwareModel::ZT30) && (now_ms - _last_rangefinder_req_ms > 100)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+330,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,375,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::OUTPUT_DUTY)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+331,libraries/GCS_MAVLink/GCS.cpp,534,if (battery.healthy() && !battery.has_failsafed()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+332,libraries/AP_IOMCU/bootloader/bootloader.cpp,39,} while (chVTTimeElapsedSinceX(start) < sysinterval_t(timeout_ms));,7d4e836d3205736d32858c7b6ee367574a0ba11f
+333,libraries/AP_BattMonitor/AP_BattMonitor_Scripting.cpp,39,if (_state.last_time_micros == last_update_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+334,libraries/AP_IOMCU/iofirmware/rc.cpp,210,while (now == AP_HAL::millis()) ;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+335,libraries/AC_Fence/AC_PolyFence_loader.cpp,261,if (valid_distance) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+336,libraries/AP_DroneCAN/AP_Canard_iface.cpp,394,while (AP_HAL::micros64() < deadline) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+337,libraries/AP_RPM/RPM_Pin.cpp,105,if (AP_HAL::millis() - state.last_reading_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+338,libraries/AP_EFI/AP_EFI_Loweheiser.cpp,57,if (backend->last_packet_received_ms == internal_state.last_updated_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+339,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,157,} else if (now_ms - _last_send_motor_status_request_ms > TORQEEDO_SEND_MOTOR_STATUS_REQUEST_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+340,libraries/AP_NavEKF2/AP_NavEKF2_Measurements.cpp,202,if (compass.healthy(tempIndex) && compass.use_for_yaw(tempIndex) && tempIndex != magSelectIndex) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+341,ArduSub/mode_motordetect.cpp,102,if (AP_HAL::millis() < (thrusting_timer + 500)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+342,libraries/AP_Radio/AP_Radio_cc2500.cpp,181,if (lost != 0 || timeouts != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+343,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,698,if (telemdata.last_update_ms != _last_telem_log_ms[i],7d4e836d3205736d32858c7b6ee367574a0ba11f
+344,libraries/AC_Avoidance/AP_OADatabase.cpp,144,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+345,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,87,if (valid_escs > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+346,libraries/AP_Generator/AP_Generator_IE_FuelCell.cpp,126,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+347,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,62,if (!face.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+348,libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp,288,if (esc_index == 0 || !_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+349,libraries/SRV_Channel/SRV_Channel_aux.cpp,236,if (!channels[i].valid_function()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+350,libraries/AP_Radio/AP_Radio_cypress.cpp,562,} while (AP_HAL::millis() - start_ms < 5);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+351,libraries/AP_BattMonitor/AP_BattMonitor.cpp,806,if (state[i].healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+352,libraries/AP_ExternalAHRS/AP_ExternalAHRS_MicroStrain7.cpp,100,if (!last_init_state && new_init_state && AP_HAL::millis() > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+353,libraries/AP_HAL_ChibiOS/USB_Debug.cpp,1263,"if (!valid_memory(address, length, true)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+354,libraries/AP_Proximity/AP_Proximity_TeraRangerTower.cpp,40,if ((_last_distance_received_ms == 0) || (AP_HAL::millis() - _last_distance_received_ms > PROXIMITY_TRTOWER_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+355,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,344,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::USAGE)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+356,libraries/AP_BLHeli/AP_BLHeli.cpp,493,buf[0] = battery.healthy() ? uint8_t(roundf(v / 3.85)) : 0;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+357,libraries/AC_Avoidance/AP_OABendyRuler.cpp,684,if (oaDb == nullptr || !oaDb->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+358,libraries/AP_Baro/AP_Baro.cpp,948,if (healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+359,libraries/AC_Avoidance/AP_OAPathPlanner.cpp,237,if (destination_matches && next_destination_matches && !timed_out) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+360,libraries/GCS_MAVLink/GCS_FTP.cpp,690,if (valid_channel(request.chan)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+361,libraries/AP_Proximity/AP_Proximity_MAV.cpp,234,if ((previous_msg_timestamp != _last_msg_update_timestamp_ms) || (time_diff > PROXIMITY_TIMESTAMP_MSG_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+362,libraries/AP_AdvancedFailsafe/AP_AdvancedFailsafe.cpp,264,if (now - _last_comms_loss_ms > 30*1000UL) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+363,libraries/AP_HAL/utility/dsm.cpp,526,"if (dsm_parse(micros64(), b, nread, values, &num_values, &dsm_11_bit, &frame_drops, 18)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+364,ArduCopter/mode_flowhold.cpp,388,if (!copter.optflow.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+365,libraries/AP_Mount/SoloGimbal_Parameters.cpp,136,if(!received_all() && ((tnow_ms - _last_request_ms) > _retry_period) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+366,libraries/AP_NavEKF2/AP_NavEKF2_Outputs.cpp,178,if(validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+367,libraries/AP_Networking/lwip_hal/arch/sys_arch.cpp,263,if (timeout_ms != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+368,ArduPlane/commands_logic.cpp,946,if ((unsigned)(millis() - condition_start) > (unsigned)condition_value) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+369,libraries/AP_NavEKF2/AP_NavEKF2_PosVelFusion.cpp,999,} else if ((frontend->_altSource == 3) && validOrigin && rngBcnGoodToAlign) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+370,ArduCopter/compassmot.cpp,226,if (AP_HAL::millis() - last_send_time_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+371,libraries/AP_Airspeed/AP_Airspeed_SDP3X.cpp,161,if (now - _last_sample_time_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+372,libraries/AP_Compass/AP_Compass_Calibration.cpp,590,if (!healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+373,Blimp/radio.cpp,78,const uint32_t timeout = RC_Channels::has_active_overrides() ? FS_RADIO_RC_OVERRIDE_TIMEOUT_MS : rc().get_fs_timeout_ms();,7d4e836d3205736d32858c7b6ee367574a0ba11f
+374,libraries/AP_Mount/AP_Mount_Backend.cpp,1253,if (AP_HAL::millis() - _target_sysid_update_ms > AP_MOUNT_SYSID_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+375,libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp,446,if (svr.validity.geoAlt) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+376,libraries/AP_Filesystem/AP_Filesystem.cpp,487,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+377,libraries/AP_OpticalFlow/AP_OpticalFlow_Calibrator.cpp,138,if (timestamp_ms == _last_sample_timestamp_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+378,libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c,115,if (svr->validity.airSpeed),7d4e836d3205736d32858c7b6ee367574a0ba11f
+379,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,818,_last_log_us += (elapsed_us < 2 * interval_us) ? interval_us : elapsed_us - interval_us;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+380,libraries/AP_Notify/OreoLED_I2C.cpp,468,if (now - _last_sync_ms > 4100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+381,libraries/AP_NavEKF3/AP_NavEKF3_VehicleStatus.cpp,346,if (arsp && arsp->healthy(selected_airspeed) && arsp->use(selected_airspeed)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+382,libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp,464,if (svr.validity.airSpeed) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+383,libraries/AP_Proximity/AP_Proximity.cpp,388,if (valid_instance(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+384,libraries/AP_Beacon/AP_Beacon.cpp,182,if (AP_HAL::millis() - veh_pos_update_ms > AP_BEACON_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+385,libraries/AP_NavEKF2/AP_NavEKF2.cpp,796,if ((primaryErrorScore > 1.0f || !core[primary].healthy()) && runCoreSelection) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+386,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,145,if (_telem_data[i].stale() && !_rpm_data[i].data_valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+387,libraries/AP_HAL_ChibiOS/Semaphores.cpp,103,if (timeout_us == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+388,libraries/AP_Mount/AP_Mount_Siyi.cpp,654,if (now_ms - _last_current_angle_rad_ms >= 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+389,libraries/AP_Winch/AP_Winch.cpp,145,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+390,libraries/AP_IRLock/AP_IRLock_I2C.cpp,151,if (_target_info.timestamp - lastt > 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+391,ArduCopter/AP_Arming_Copter.cpp,570,if (!ahrs.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+392,ArduPlane/mode_thermal.cpp,89,if (!exit_heading_aligned() && loiterStatus != SoaringController::LoiterStatus::ALT_TOO_LOW && time_in_loiter_ms < timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+393,libraries/AP_CustomControl/AP_CustomControl.cpp,103,if (now_ms - _last_warning_ms < 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+394,libraries/AP_NavEKF3/AP_NavEKF3_Control.cpp,753,if (validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+395,libraries/AP_NavEKF/AP_NavEKF_Source.cpp,309,if (!valid_z) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+396,libraries/AP_GPS/AP_GPS_NMEA.cpp,570,if (now - _last_AGRICA_ms > 500 || ag.heading_status != 4) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+397,libraries/AP_Compass/AP_Compass.cpp,1925,if (healthy(uint8_t(i))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+398,libraries/AP_Proximity/AP_Proximity_Backend.cpp,93,if (oaDb == nullptr || !oaDb->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+399,libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp,200,if (AP_HAL::millis() - _last_request_time > 550) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+400,libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp,571,if (gps.last_message_time_ms(selected_gps) - lastTimeGpsReceived_ms <= frontend->sensorIntervalMin_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+401,libraries/AP_IOMCU/iofirmware/iofirmware.cpp,571,if (do_reboot && (last_ms > reboot_time)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+402,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,328,if ((AP_HAL::millis() - _motor_param.last_update_ms) <= TORQEEDO_BATT_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+403,libraries/AP_HAL_ChibiOS/UARTDriver.cpp,1086,if (_last_write_completed_us != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+404,libraries/AP_GPS/AP_GPS_NMEA.cpp,299,if (now - _last_AGRICA_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+405,libraries/AP_EFI/AP_EFI_Serial_Lutan.cpp,48,if (pkt_nbytes > 0 && now - last_recv_ms > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+406,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,360,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::INPUT_DUTY)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+407,libraries/AP_ExternalAHRS/AP_ExternalAHRS_VectorNav.cpp,749,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+408,libraries/AP_RangeFinder/AP_RangeFinder_PWM.cpp,115,if (AP_HAL::millis() - state.last_reading_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+409,libraries/AP_Proximity/AP_Proximity.cpp,375,if (valid_instance(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+410,libraries/GCS_MAVLink/GCS_Common.cpp,3502,if (airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+411,libraries/AP_MSP/AP_MSP_Telem_Backend.cpp,1131,if (AP::rtc().get_utc_usec(time_usec)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+412,ArduPlane/failsafe.cpp,33,if (tnow - last_timestamp > 200000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+413,libraries/AC_Avoidance/AP_OADatabase.cpp,406,if ((_output_level <= OutputLevel::NONE) || !healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+414,libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp,278,if (compass.healthy(mag_index) && compass.use_for_yaw(mag_index) && mag_index != magSelectIndex) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+415,libraries/AP_Vehicle/AP_Vehicle.cpp,966,if (now - _last_notch_update_ms[i] > 5) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+416,libraries/SRV_Channel/SRV_Channel_aux.cpp,648,if (SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+417,libraries/AP_IRLock/AP_IRLock_SITL.cpp,44,if (_sitl->precland_sim.last_update_ms() != _last_timestamp) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+418,libraries/AP_Airspeed/AP_Airspeed.cpp,1079,if (!healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+419,libraries/AP_IRLock/AP_IRLock_SITL_Gazebo.cpp,60,if (!_flags.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+420,libraries/AP_ExternalAHRS/AP_ExternalAHRS_MicroStrain7.cpp,304,if (healthy() && last_imu_pkt != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+421,libraries/AP_SmartRTL/AP_SmartRTL.cpp,398,if ((path_points_count >0) && (path_points_count >= _path_points_max - 9) && (now_ms - _last_low_space_notify_ms > 10000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+422,libraries/AP_VideoTX/AP_Tramp.cpp,357,} else if ((now - last_time_us) >= TRAMP_MIN_REQUEST_PERIOD_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+423,libraries/AP_Mount/AP_Mount_Topotek.cpp,84,if (_last_focus_stop) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+424,libraries/AP_RangeFinder/AP_RangeFinder_LightWareI2C.cpp,190,if (be16toh(timeout.be16_val) != LIGHTWARE_TIMEOUT_REG_DESIRED_VALUE) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+425,libraries/AP_BattMonitor/AP_BattMonitor_Generator.cpp,84,if (!generator->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+426,libraries/AP_RangeFinder/AP_RangeFinder_TOFSenseF_I2C.cpp,114,} else if (AP_HAL::millis() - state.last_reading_ms > 300) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+427,libraries/AP_HAL_ChibiOS/Storage.cpp,147,while(!AP::FS().retry_mount() && (AP_HAL::millis() - start_millis) < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+428,libraries/AP_Follow/AP_Follow.cpp,671,if (timeout_sec >= t_total_jerk) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+429,libraries/AP_HAL_ChibiOS/RCOutput.cpp,2408,if (spent_us > timeout_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+430,libraries/AC_Avoidance/AP_OADatabase.cpp,134,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+431,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,726,if (AP_HAL::micros() - _send_start_us < _send_delay_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+432,libraries/AP_RCProtocol/AP_RCProtocol_CRSF.cpp,321,if ((_last_frame_time_us > 0,7d4e836d3205736d32858c7b6ee367574a0ba11f
+433,Rover/radio.cpp,86,if (AP_HAL::millis() - failsafe.last_valid_rc_ms > rc().get_fs_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+434,libraries/AP_HAL_ChibiOS/CrashDump_SD.cpp,494,if (--timeout == 0U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+435,libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp,144,if (AP_HAL::millis() - last_sample_ms > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+436,libraries/AP_OpenDroneID/AP_OpenDroneID.cpp,270,if (now - _last_send_system_update_ms >= _mavlink_dynamic_period_ms &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+437,libraries/AP_HAL_ChibiOS/GPIO.cpp,277,if (AP_BoardConfig::io_enabled() && iomcu.valid_GPIO_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+438,libraries/AP_RangeFinder/AP_RangeFinder_LeddarOne.cpp,62,if (AP_HAL::millis() - last_sending_request_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+439,libraries/AP_AHRS/AP_AHRS_DCM.cpp,1056,if (!_ins.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+440,libraries/AP_RangeFinder/AP_RangeFinder_LeddarOne.cpp,83,else if (leddarone_status != LEDDARONE_STATE_READING_BUFFER || AP_HAL::millis() - last_available_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+441,ArduCopter/mode_auto.cpp,1489,if (AP::gripper().valid() && !AP::gripper().released()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+442,ArduPlane/mode_qrtl.cpp,281,const float alt_excess = approach_start.valid ? (approach_start.alt_delta_m - rtl_alt_delta) : 0;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+443,libraries/AP_SurfaceDistance/AP_SurfaceDistance.cpp,94,if (timed_out) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+444,libraries/AP_Proximity/AP_Proximity_TeraRangerTowerEvo.cpp,48,if ((_last_distance_received_ms == 0) || (AP_HAL::millis() - _last_distance_received_ms > PROXIMITY_TRTOWER_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+445,libraries/AP_DDS/AP_DDS_Client.cpp,1938,if (cur_time_ms - last_time_time_ms > DELAY_TIME_TOPIC_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+446,libraries/AP_InertialSensor/AP_InertialSensor_Invensensev2.cpp,706,if (_last_stat_user_ctrl & BIT_USER_CTRL_I2C_MST_EN) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+447,libraries/AP_GPS/AP_GPS.cpp,1865,if (AP_HAL::millis() - state[i].gps_yaw_time_ms > 15000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+448,libraries/AP_NavEKF3/AP_NavEKF3_Logging.cpp,458,if (AP::dal().millis() - lastTimingLogTime_ms <= 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+449,libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp,172,if (AP_HAL::millis() - _last_request_time > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+450,libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp,232,} else if (AP_HAL::millis() - _last_request_time > 250) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+451,ArduCopter/esc_calibration.cpp,123,while (millis() - tstart < 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+452,libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp,692,if (gpsGoodToAlign && !validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+453,libraries/AP_DroneCAN/AP_DroneCAN.cpp,972,if (_notify_state_hz == 0 || (now - _last_notify_state_ms) < uint32_t(1000 / _notify_state_hz)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+454,libraries/AP_MSP/AP_MSP_Telem_Backend.cpp,1358,if (_vtx_reported.valid,7d4e836d3205736d32858c7b6ee367574a0ba11f
+455,libraries/AP_RangeFinder/AP_RangeFinder_MaxsonarI2CXL.cpp,112,} else if (AP_HAL::millis() - state.last_reading_ms > 300) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+456,libraries/AP_AHRS/AP_AHRS_DCM.cpp,1329,if (!airspeed.healthy(idx) || !airspeed.use(idx)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+457,libraries/AP_Airspeed/AP_Airspeed_MS4525.cpp,250,if ((AP_HAL::millis() - _last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+458,libraries/AP_HAL_Linux/PollerThread.cpp,97,if (!p || !p->setup_timer(timeout_usec) ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+459,libraries/AP_Airspeed/AP_Airspeed_SDP3X.cpp,290,if (AP_HAL::millis() - _last_sample_time_ms > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+460,libraries/AP_Airspeed/AP_Airspeed_MS4525.cpp,269,if ((AP_HAL::millis() - _last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+461,libraries/AP_Baro/AP_Baro.cpp,340,} while (!healthy());,7d4e836d3205736d32858c7b6ee367574a0ba11f
+462,libraries/AP_HAL_ChibiOS/CANFDIface.cpp,526,if ((AP_HAL::millis() - while_start_ms) > REG_SET_TIMEOUT) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+463,libraries/AP_Radio/AP_Radio_cypress.cpp,1428,if (now - dsm.last_recv_us > 5000000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+464,libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp,255,if (AP_HAL::millis() - _last_request_time > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+465,libraries/AP_GPS/AP_GPS_NMEA.cpp,376,if (_last_KSXT_pos_ms == 0 && _last_AGRICA_ms == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+466,libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp,94,if (AP_HAL::millis() - _last_reset_ms > 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+467,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,390,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::FLAGS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+468,libraries/AP_LTM_Telem/AP_LTM_Telem.cpp,232,if (now - _last_frame_ms >= 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+469,libraries/AP_GPS/AP_GPS_NMEA.cpp,449,if (_last_AGRICA_ms != 0 || _expect_agrica) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+470,libraries/AP_BoardConfig/IMU_heater.cpp,62,if (now - heater.last_update_ms < 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+471,ArduSub/radio.cpp,93,if (elapsed_ms < rc().get_fs_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+472,libraries/AP_Mount/AP_Mount_Siyi.cpp,97,if (now_ms - _last_attitude_send_ms > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+473,libraries/AP_Soaring/AP_Soaring.cpp,243,} else if ((AP_HAL::micros64() - _thermal_start_time_us) > ((unsigned)min_thermal_s * 1e6)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+474,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,141,if (_telem_data[i].last_update_ms == 0 && !was_rpm_data_ever_reported(_rpm_data[i])) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+475,libraries/AP_TempCalibration/AP_TempCalibration.cpp,170,if (!baro.healthy(0) ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+476,ArduPlane/quadplane.cpp,1224,if (in_vtol_mode() && millis() - landing_detect.lower_limit_start_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+477,libraries/AP_Logger/AP_Logger_MAVLinkLogTransfer.cpp,307,if (AP_HAL::millis() - _log_sending_link->get_last_heartbeat_time() > 3000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+478,libraries/AP_Scripting/lua_bindings.cpp,993,"if (ud->last_recv_address(ip_addr, port)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+479,libraries/AP_BattMonitor/AP_BattMonitor_Generator.cpp,142,if (!generator->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+480,libraries/AP_Compass/AP_Compass.cpp,2309,return (i < COMPASS_MAX_INSTANCES) ? _get_state(Priority(i)).healthy : false;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+481,ArduSub/commands_logic.cpp,566,"if (AP_HAL::millis() - condition_start > (uint32_t)MAX(condition_value, 0)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+482,libraries/AP_Proximity/AP_Proximity_LightWareSF40C.cpp,73,if ((now_ms > 30000) && (now_ms - _last_reply_ms > 15000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+483,libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp,249,if (AP_HAL::millis() - _last_request_time > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+484,libraries/AP_DDS/AP_DDS_Serial.cpp,66,while (AP_HAL::millis() - tstart < uint32_t(timeout_ms) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+485,libraries/AP_InertialSensor/AP_InertialSensor_Invensense.cpp,1242,if (!(backend._last_stat_user_ctrl & BIT_USER_CTRL_I2C_MST_EN)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+486,libraries/AP_Filesystem/AP_Filesystem.cpp,305,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+487,libraries/AC_Avoidance/AP_OAPathPlanner.cpp,248,if (timed_out) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+488,libraries/AR_WPNav/AR_WPNav.cpp,634,if (now_ms - _last_speed_update_ms < AR_WPNAV_SPEED_UPDATE_MIN_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+489,libraries/AP_Airspeed/AP_Airspeed.cpp,959,if (enabled(i) && !healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+490,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,299,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::CURRENT)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+491,libraries/AP_Mount/AP_Mount_Siyi.cpp,1088,if (now_ms - _last_rangefinder_dist_ms > AP_MOUNT_SIYI_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+492,libraries/AP_Radio/AP_Radio_bk2425.cpp,247,if (stats.lost_packets != 0 || stats.timeouts != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+493,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,238,if (!face.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+494,libraries/AP_Proximity/AP_Proximity_MR72_CAN.cpp,54,if (now - last_update_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+495,libraries/AP_RPM/RPM_Generator.cpp,29,if (generator->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+496,libraries/AP_GPS/GPS_Backend.cpp,63,return (_pseudo_itow_delta_ms == 0)?(_last_itow_ms):((_pseudo_itow/1000ULL) + _pseudo_itow_delta_ms);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+497,libraries/AP_GPS/AP_GPS_UBLOX.cpp,1905,if (AP_HAL::millis() - _last_relposned_ms > 400) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+498,libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp,411,if (!healthy(instance)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+499,libraries/AC_Fence/AC_PolyFence_loader.cpp,285,} else if (valid_distance) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+500,libraries/AP_IOMCU/bootloader/bootloader.cpp,76,"if (!valid_app_vectors(sp, pc)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+501,libraries/AP_Mission/AP_Mission.cpp,174,if ((_last_change_time_ms == _rejoin.change_time_ms) && start_command(_rejoin.cmd)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+502,libraries/AP_HAL_ChibiOS/UARTDriver.cpp,1114,if (AP_HAL::micros() - _first_write_started_us > 500*1000UL) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+503,libraries/AP_AccelCal/AccelCalibrator.cpp,197,if (_status == ACCEL_CAL_COLLECTING_SAMPLE && AP_HAL::millis() - _last_samp_frag_collected_ms > timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+504,libraries/AP_IOMCU/iofirmware/iofirmware.cpp,717,} else if (last_ms - rc_last_input_ms > 200U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+505,libraries/AC_Avoidance/AP_OADatabase.cpp,162,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+506,libraries/AP_OSD/AP_OSD_Screen.cpp,2387,if (i == primary || !barometer.healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+507,ArduPlane/motor_test.cpp,23,if ((now - motor_test.start_ms) >= motor_test.timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+508,libraries/AP_HAL_Linux/PollerThread.cpp,62,if (!adjust_timer(timeout_usec)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+509,libraries/AP_Mount/AP_Mount_Siyi.cpp,1043,"timeout ? NaNf : _thermal.min_C,",7d4e836d3205736d32858c7b6ee367574a0ba11f
+510,libraries/AP_Soaring/AP_Soaring.cpp,310,if (_last_update_status >= ActiveStatus::MANUAL_MODE_CHANGE) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+511,libraries/AP_RCProtocol/spm_srxl.cpp,1049,if(timeoutDelta_ms > 0),7d4e836d3205736d32858c7b6ee367574a0ba11f
+512,libraries/AP_HAL_ChibiOS/CrashDump_SD.cpp,516,if (--timeout == 0U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+513,libraries/AP_Baro/AP_Baro.cpp,405,if (healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+514,libraries/SRV_Channel/SRV_Channel_aux.cpp,681,if (SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+515,libraries/AP_Arming/AP_Arming.cpp,1099,if (!iomcu.healthy() && AP_BoardConfig::io_enabled()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+516,ArduPlane/radio.cpp,353,if (millis() - failsafe.last_valid_rc_ms > rc().get_fs_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+517,Rover/mode_guided.cpp,438,if ((limit.timeout_ms > 0) && (millis() - limit.start_time_ms >= limit.timeout_ms)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+518,libraries/AP_Proximity/AP_Proximity_LightWareSF45B.cpp,53,if ((_last_distance_received_ms == 0) || ((AP_HAL::millis() - _last_distance_received_ms) > PROXIMITY_SF45B_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+519,libraries/AP_ADSB/AP_ADSB_Sagetech.cpp,214,if (validFlags & SAGETECH_VALIDFLAG_ALTITUDE) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+520,libraries/AP_Beacon/AP_Beacon.cpp,232,if ( beacon_instance >= num_beacons || !beacon_state[beacon_instance].healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+521,libraries/GCS_MAVLink/GCS_Common.cpp,6139,if (battery.healthy() && battery.current_amps(battery_current)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+522,libraries/AP_Notify/MMLPlayer.cpp,19,if (_playing && AP_HAL::micros()-_note_start_us > _note_duration_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+523,ArduPlane/quadplane.cpp,3192,if (AP_HAL::millis() - poscontrol.last_velocity_match_ms < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+524,libraries/AP_Mission/AP_Mission.cpp,360,if (_last_change_time_prev_ms != _last_change_time_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+525,ArduPlane/servos.cpp,362,if (wiggle.last_ms == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+526,libraries/AP_Airspeed/AP_Airspeed.cpp,612,if (state[i].healthy && state[i].cal.read_count > 5) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+527,libraries/AP_RCProtocol/AP_RCProtocol.cpp,310,if (_detected_protocol != AP_RCProtocol::NONE || _last_input_ms > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+528,libraries/AP_Networking/AP_Networking_tests.cpp,268,if (AP_HAL::millis() - last_report_ms >= 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+529,libraries/AP_Torqeedo/AP_Torqeedo.cpp,146,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+530,libraries/AP_GPS/AP_GPS_NMEA.cpp,259,if (_last_VTG_ms != 0 &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+531,libraries/GCS_MAVLink/GCS_Common.cpp,2028,if (AP_HAL::micros() - tstart_us > max_time_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+532,libraries/AP_AHRS/AP_AHRS_DCM.cpp,1483,} else if (AP::baro().healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+533,libraries/AP_BattMonitor/AP_BattMonitor_Sum.cpp,133,if (_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+534,libraries/AP_OpenDroneID/AP_OpenDroneID.cpp,263,if (now - _last_send_location_ms >= _mavlink_dynamic_period_ms &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+535,libraries/AP_NavEKF3/AP_NavEKF3_OptFlowFusion.cpp,335,if (frontend->option_is_enabled(NavEKF3::Option::AglKfForOptflow) && aglKf.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+536,libraries/AP_Mount/AP_Mount_Viewpro.cpp,93,if (now_ms - _last_current_angle_rad_ms > AP_MOUNT_VIEWPRO_HEALTH_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+537,libraries/AP_HAL_Linux/TCPServerDevice.cpp,76,if (AP_HAL::millis() - _last_bind_warning > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+538,libraries/AP_Compass/Compass_learn.cpp,123,if (!ahrs.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+539,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,101,if (!face.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+540,libraries/AP_NavEKF3/AP_NavEKF3.cpp,916,if (!newCore.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+541,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,329,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::CONSUMPTION)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+542,libraries/AP_Motors/AP_MotorsMatrix_6DoF_Scripting.cpp,219,if ((_thrust_rpyt_out[i] < deadzone) && is_negative(_last_thrust_out[i])) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+543,libraries/AP_HAL/utility/Socket.cpp,728,if (!pollin(timeout_ms)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+544,libraries/AP_CANManager/AP_SLCANIface.cpp,464,if (((AP_HAL::millis() - _slcan_start_req_time) < ((uint32_t)_slcan_start_delay*1000))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+545,libraries/AP_VideoTX/AP_SmartAudio.cpp,148,} else if (vtx.get_enabled() && (vtx.is_status_due() || vtx.is_change_refused()) && now - _last_request_sent_ms > SMARTAUDIO_REFUSED_POLL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+546,ArduCopter/mode_land.cpp,184,if (land_pause && millis()-land_start_time >= LAND_WITH_DELAY_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+547,ArduSub/failsafe.cpp,178,if (AP_HAL::millis() < failsafe.last_pilot_input_ms + g.failsafe_pilot_input_timeout * 1000.0f) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+548,libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp,522,if (dal.millis() - flowInnovTime_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+549,libraries/AP_Hott_Telem/AP_Hott_Telem.cpp,170,if (airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+550,libraries/AP_GPS/AP_GPS_UBLOX.cpp,1829,if (_buffer.timegps.valid & UBX_TIMEGPS_VALID_WEEK_MASK) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+551,libraries/AP_AHRS/AP_AHRS_DCM.cpp,631,if (AP_HAL::millis() - _last_consistent_heading > 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+552,libraries/AP_Mount/AP_Mount_Xacti.cpp,131,if (now_ms - _last_current_attitude_quat_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+553,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SensAItion.cpp,131,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+554,libraries/AP_HAL_ChibiOS/RCOutput.cpp,2339,if (!serial_sem.wait(timeout_us)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+555,libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp,1015,if (!validOrigin && (PV_AidingMode != AID_ABSOLUTE)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+556,libraries/AP_Scripting/lua/src/lmathlib.c,90,if (valid),7d4e836d3205736d32858c7b6ee367574a0ba11f
+557,libraries/AC_Avoidance/AP_OAScripting.cpp,407,if (oaDb == nullptr || !oaDb->healthy() || oaDb->database_count() == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+558,libraries/AP_GPS/AP_GPS_NMEA.cpp,474,if (_last_AGRICA_ms != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+559,libraries/AP_HAL_SITL/GPIO.cpp,32,if (!valid_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+560,libraries/AP_Scripting/lua_scripts.cpp,730,if ((print_error_count < error_prints) && (AP_HAL::millis() - last_print_ms > 10000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+561,libraries/AP_GPS/GPS_Backend.cpp,230,if (itow != _last_itow_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+562,libraries/AP_HAL_SITL/Semaphores.cpp,44,if (timeout_ms == HAL_SEMAPHORE_BLOCK_FOREVER) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+563,ArduCopter/fence.cpp,12,"if (!AP_HAL::timeout_expired(fence_breaches.last_check_ms, now, 40U)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+564,libraries/AP_Airspeed/AP_Airspeed_MS5525.cpp,271,if ((AP_HAL::millis() - last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+565,libraries/AP_Logger/AP_Logger_Flash_JEDEC.cpp,109,if (AP_HAL::millis() - t > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+566,libraries/AP_BattMonitor/AP_BattMonitor_SMBus_Generic.cpp,76,if (_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+567,libraries/AP_AHRS/AP_AHRS.cpp,1390,if (!configured_estimates->healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+568,ArduCopter/system.cpp,269,if (dead_reckoning.active && !dead_reckoning.timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+569,libraries/AP_Airspeed/AP_Airspeed_Scripting.cpp,22,if (last_temperature_ms == 0 || AP_HAL::millis() - last_temperature_ms > AP_AIRSPEED_SCRIPTING_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+570,libraries/AP_GPS/AP_GPS_NMEA.cpp,293,if (now - _last_KSXT_pos_ms > 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+571,libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp,470,if (svr.validity.geoVRate || svr.validity.baroVRate) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+572,libraries/AP_RangeFinder/AP_RangeFinder_VL53L0X.cpp,458,if (timeout_mclks > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+573,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,70,if (now_ms - _last_update_ms[face.layer][face.sector] < PROXIMITY_FACE_RESET_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+574,libraries/AP_AHRS/AP_AHRS_DCM.cpp,1152,if (now - _last_wind_estimate_ms < 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+575,libraries/AP_RCProtocol/spm_srxl.cpp,469,return (busIndex < SRXL_NUM_OF_BUSES) ? srxlBus[busIndex].timeoutCount_ms : 0;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+576,libraries/AP_Torqeedo/AP_Torqeedo.cpp,118,if (backend->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+577,ArduCopter/mode_flowhold.cpp,94,if (!enabled() || !copter.optflow.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+578,libraries/AP_Parachute/AP_Parachute.cpp,212,if ((_sink_time_ms > 0) && ((AP_HAL::millis() - _sink_time_ms) > 1000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+579,libraries/AP_GPS/AP_GPS_UBLOX_CFGv2.cpp,182,if (AP_HAL::millis() - _last_request_time > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+580,libraries/AP_BattMonitor/AP_BattMonitor_Scripting.cpp,34,if (last_update_us == 0 || AP_HAL::micros() - last_update_us > AP_BATT_MONITOR_SCRIPTING_TIMEOUT_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+581,libraries/AP_NavEKF2/AP_NavEKF2.cpp,790,if (!core[primary].healthy() || lastUnhealthyTime_us == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+582,libraries/AP_Logger/AP_Logger_File.cpp,746,while (AP_HAL::millis() - start_ms < open_limit_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+583,Rover/ekf_check.cpp,70,if ((AP_HAL::millis() - ekf_check_state.last_warn_time) > EKF_CHECK_WARNING_TIME) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+584,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,284,if (_motor_status.error_flags.timeout_rs485) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+585,libraries/AP_Arming/AP_Arming.cpp,638,if (!_compass.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+586,ArduCopter/events.cpp,356,if (dead_reckoning.active && !dead_reckoning.timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+587,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,225,if ((now_ms - _last_update_ms[layer][sector]) > PROXIMITY_FACE_RESET_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+588,libraries/AP_RangeFinder/AP_RangeFinder_LightWare_GRF.cpp,63,if (valid && config_step != ConfigStep::DONE) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+589,libraries/AP_Mount/AP_Mount_Siyi.cpp,1042,"timeout ? NaNf : _thermal.max_pos.y,",7d4e836d3205736d32858c7b6ee367574a0ba11f
+590,libraries/AP_Mount/AP_Mount_Viewpro.cpp,889,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+591,ArduCopter/mode_auto.cpp,2428,if (((millis() - loiter_time) / 1000) >= loiter_time_max) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+592,libraries/AP_SmartRTL/AP_SmartRTL.cpp,522,if (AP_HAL::micros() - start_time_us > SMARTRTL_SIMPLIFY_TIME_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+593,libraries/AP_RPM/AP_RPM.cpp,214,if (!hal.gpio->valid_pin(_params[i].pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+594,libraries/AP_RangeFinder/AP_RangeFinder_VL53L0X.cpp,722,if (AP_HAL::millis() - start_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+595,libraries/AP_HAL_QURT/Semaphores.cpp,46,} while ((AP_HAL::micros64() - start) < timeout_ms*1000);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+596,libraries/AP_RangeFinder/AP_RangeFinder_Benewake_TFMiniPlus.cpp,130,} else if (AP_HAL::millis() - state.last_reading_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+597,libraries/AP_Proximity/AP_Proximity_Scripting.cpp,30,if ((_last_update_ms == 0 || (AP_HAL::millis() - _last_update_ms > PROXIMITY_SCRIPTING_TIMEOUT_MS)) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+598,ArduPlane/VTOL_Assist.cpp,35,if ((last_ms == 0) || ((now_ms - last_ms) > clear_delay_ms)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+599,libraries/AP_NavEKF3/AP_NavEKF3_core.h,1291,if (!valid || idx != mag_idx) { return false; },7d4e836d3205736d32858c7b6ee367574a0ba11f
+600,libraries/AP_Mount/AP_Mount_SToRM32.cpp,47,if ((AP_HAL::millis() > AP_MOUNT_STORM32_SEARCH_MS) && hal.util->get_soft_armed()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+601,libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp,362,if (state.last_time_micros != 0 && dt_us < 2000000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+602,ArduCopter/surface_tracking.cpp,28,if (timeout ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+603,libraries/AP_HAL_ChibiOS/GPIO.cpp,291,if (AP_BoardConfig::io_enabled() && iomcu.valid_GPIO_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+604,libraries/AC_PrecLand/AC_PrecLand.cpp,362,if ((AP_HAL::millis() - _last_valid_target_ms) > LANDING_TARGET_LOST_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+605,libraries/AC_Avoidance/AC_Avoid.cpp,336,if (AP_HAL::millis() - _last_limit_time > AC_AVOID_ACCEL_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+606,libraries/AP_ExternalAHRS/AP_ExternalAHRS_InertialLabs.cpp,1066,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+607,libraries/AP_Airspeed/AP_Airspeed.cpp,584,if (AP_HAL::millis() - state[i].cal.start_ms >= 1000 &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+608,libraries/AC_PrecLand/AC_PrecLand.cpp,615,if (AP_HAL::millis()-_last_update_ms > EKF_INIT_SENSOR_MIN_UPDATE_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+609,libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c,168,if (svr->validity.surfSpeed),7d4e836d3205736d32858c7b6ee367574a0ba11f
+610,ArduPlane/quadplane.cpp,4464,if (AP_HAL::millis() - poscontrol.last_velocity_match_ms < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+611,libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp,967,if (beacon->beacon_healthy(index) && beacon->beacon_last_update_ms(index) != rngBcn.lastTime_ms[index]) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+612,libraries/AP_IRLock/AP_IRLock_SITL_Gazebo.cpp,82,if (s == sizeof(irlock_packet) && pkt.timestamp > _last_timestamp) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+613,libraries/AP_Proximity/AP_Proximity_TeraRangerTowerEvo.cpp,160,"if (valid && !ignore_reading(angle_deg, distance_mm * 0.001f, false)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+614,libraries/AP_Mount/AP_Mount_Siyi.cpp,80,if ((now_ms - _last_req_current_angle_rad_ms) >= 50) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+615,libraries/SRV_Channel/SRV_Channel_aux.cpp,814,if (!SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+616,libraries/AC_PrecLand/AC_PrecLand_SITL_Gazebo.cpp,30,if (irlock.num_targets() > 0 && irlock.last_update_ms() != _los_meas.time_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+617,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,765,if (AP_HAL::millis() - _reply_wait_start_ms > TORQEEDO_REPLY_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+618,libraries/AP_Landing/AP_Landing_Deepstall.cpp,629,if ((!landing.ahrs.get_location(current_loc) || !landing.ahrs.healthy()) && !hold_level) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+619,libraries/AP_RCTelemetry/AP_Spektrum_Telem.cpp,455,if (airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+620,libraries/AP_Filesystem/AP_Filesystem.cpp,461,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+621,libraries/AP_NavEKF2/AP_NavEKF2.cpp,741,if (!newCore.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+622,libraries/AP_ADSB/AP_ADSB_Sagetech.cpp,226,if (validFlags & SAGETECH_VALIDFLAG_HEADING) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+623,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,201,if (now_ms - _last_update_ms[face.layer][face.sector] < 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+624,libraries/AP_Airspeed/AP_Airspeed.cpp,779,if (healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+625,libraries/AP_Mount/AP_Mount_Viewpro.cpp,72,if (_last_tracking_status == TrackingStatus::SEARCHING || _last_tracking_status == TrackingStatus::TRACKING) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+626,libraries/GCS_MAVLink/GCS_MAVLink.cpp,153,if (!valid_channel(chan) || mavlink_comm_port[chan] == nullptr || chan_discard[chan]) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+627,ArduPlane/quadplane.cpp,3585,if ((now - landing_detect.land_start_ms) < timeout_ms ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+628,libraries/AP_PiccoloCAN/piccolo_protocol/ESCDefines.c,52,_pg_data[_pg_byteindex] |= (uint8_t)((_pg_user->timeout == true) ? 1 : 0) << 3;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+629,libraries/AP_AHRS/AP_AHRS_DCM.cpp,1207,if (now - _last_wind_time > 2000 &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+630,libraries/AP_InertialSensor/AP_InertialSensor_Logging.cpp,30,const uint64_t now = use_sample_timestamp?sample_us:AP_HAL::micros64();,7d4e836d3205736d32858c7b6ee367574a0ba11f
+631,libraries/AP_AHRS/AP_AHRS_DCM.cpp,669,if (compass.last_update_usec() != _compass_last_update) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+632,libraries/GCS_MAVLink/GCS_Signing.cpp,188,if (status && status->signing && status->signing->timestamp < signing_timestamp) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+633,libraries/AP_Proximity/AP_Proximity_Cygbot_D1.cpp,26,if (AP_HAL::millis() - _last_distance_received_ms < CYGBOT_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+634,libraries/AP_AHRS/AP_AHRS_DCM.cpp,1303,if (_airspeed.use(airspeed_index) && _airspeed.healthy(airspeed_index)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+635,libraries/AP_Mount/AP_Mount_Siyi.cpp,1157,if ((now_ms - _thermal.last_update_ms > AP_MOUNT_SIYI_THERM_TIMEOUT_MS) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+636,libraries/AP_HAL_ESP32/Storage.cpp,156,if (now - _last_re_init_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+637,libraries/AC_PrecLand/AC_PrecLand_StateMachine.cpp,124,if (AP_HAL::millis() - _precland->get_last_valid_target_ms() >=_precland->get_min_retry_time_sec() * 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+638,libraries/AP_MSP/AP_MSP_Telem_Backend.cpp,1655,if (!AP::rtc().get_utc_usec(time_usec)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+639,libraries/AP_HAL_ChibiOS/Semaphores.cpp,65,} while ((AP_HAL::micros64() - start) < timeout_ms*1000);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+640,libraries/AP_Networking/lwip_hal/arch/sys_arch.cpp,306,if (timeout_ms == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+641,libraries/AP_Proximity/AP_Proximity_LightWareSF40C.cpp,58,if ((now_ms - _last_request_ms) < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+642,libraries/AP_HAL_ESP32/Semaphores.cpp,40,if (timeout_ms == HAL_SEMAPHORE_BLOCK_FOREVER) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+643,ArduCopter/mode_flowhold.cpp,260,if (copter.optflow.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+644,libraries/AP_AHRS/AP_AHRS.cpp,1175,} else if (ekf3_estimates.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+645,libraries/AP_NMEA_Output/AP_NMEA_Output.cpp,101,if (!AP::rtc().get_utc_usec(time_usec)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+646,libraries/AP_Camera/AP_RunCam.cpp,243,if ((now - _last_osd_update_ms) > RUNCAM_OSD_UPDATE_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+647,libraries/AP_Proximity/AP_Proximity_LightWareSF40C.cpp,102,if ((_last_restart_ms != 0) && ((now_ms - _last_restart_ms) < 30000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+648,ArduPlane/mode_takeoff.cpp,92,if (plane.is_flying() && (millis() - plane.started_flying_ms > 10000U) && groundspeed > 3) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+649,libraries/AP_Compass/AP_Compass.cpp,1836,if ((AP_HAL::millis() - last_try) < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+650,libraries/AC_Fence/AC_PolyFence_loader.cpp,1551,if (validate_latlon) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+651,ArduPlane/control_modes.cpp,110,if (millis() - plane.failsafe.last_valid_rc_ms > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+652,ArduCopter/compassmot.cpp,142,while (command_ack_start == command_ack_counter && compass.healthy() && motors->armed()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+653,libraries/AP_GyroFFT/AP_GyroFFT.cpp,655,if (!_config.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+654,libraries/AP_Logger/AP_Logger.cpp,1574,if (_last_arming_failure_ms && now - _last_arming_failure_ms < persist_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+655,libraries/AP_HAL_SITL/SITL_State.cpp,140,while (AP_HAL::micros64() < wait_time_usec) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+656,libraries/AP_Logger/AP_Logger_MAVLinkLogTransfer.cpp,270,if (AP_HAL::millis() - _log_sending_link->get_last_heartbeat_time() > 3000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+657,Rover/cruise_learn.cpp,41,if (AP_HAL::millis() - cruise_learn.learn_start_ms >= 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+658,libraries/AC_PrecLand/AC_PrecLand_SITL.cpp,18,if (_state.healthy && _sitl->precland_sim.last_update_ms() != _los_meas.time_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+659,ArduCopter/mode_auto.cpp,2291,if (((millis() - loiter_time) / 1000) >= loiter_time_max) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+660,libraries/AP_Airspeed/AP_Airspeed_MS5525.cpp,216,if (AP_HAL::micros() - command_send_us < 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+661,libraries/AP_HAL_ChibiOS/CANFDIface.cpp,626,if ((AP_HAL::millis() - while_start_ms) > REG_SET_TIMEOUT) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+662,libraries/AP_RPM/RPM_DroneCAN.cpp,78,if ((AP_HAL::millis() - state.last_reading_ms) > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+663,libraries/AP_GPS/AP_GPS_UBLOX.cpp,369,if (AP_HAL::millis() - _f9_config_time < 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+664,libraries/AP_RangeFinder/AP_RangeFinder_LightWareI2C.cpp,465,while (AP_HAL::millis() - start_time_ms < max_wait_time_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+665,libraries/AC_Avoidance/AC_Avoid.cpp,309,if ((now - _last_log_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+666,libraries/AP_ExternalAHRS/AP_ExternalAHRS_MicroStrain5.cpp,233,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+667,libraries/AP_IOMCU/fw_uploader.cpp,177,} while (AP_HAL::millis() - start < timeout_ms);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+668,ArduPlane/tailsitter.cpp,606,if (AP_HAL::millis() - transition->vtol_transition_start_ms >  ((trans_angle-(transition->vtol_transition_initial_pitch*0.01f))/transition_rate_vtol)*1500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+669,libraries/GCS_MAVLink/GCS_Common.cpp,907,if (AP_HAL::millis() - last_radio_status.received_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+670,libraries/AP_GPS/AP_GPS_NMEA.cpp,270,if (_last_vvelocity_ms != 0 &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+671,libraries/AP_InertialSensor/AP_InertialSensor_Invensensev2.cpp,881,if (!(backend._last_stat_user_ctrl & BIT_USER_CTRL_I2C_MST_EN)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+672,libraries/AP_HAL_ChibiOS/CrashDump_SD.cpp,509,if (--timeout == 0U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+673,libraries/AC_Fence/AC_Fence.cpp,1055,if ((AP_HAL::millis() - _manual_recovery_start_ms) < AC_FENCE_MANUAL_RECOVERY_TIME_MIN) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+674,libraries/AP_Airspeed/AP_Airspeed_MS4525.cpp,238,if ((AP_HAL::millis() - _measurement_started_ms) > 10) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+675,libraries/AP_Mission/AP_Mission.cpp,2326,if (_jump_tag.age > 0 && _jump_tag.age < UINT16_MAX) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+676,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,314,if (!telemdata.valid(AP_ESC_Telem_Backend::TelemetryType::VOLTAGE)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+677,libraries/AC_Avoidance/AP_OADatabase.cpp,417,if ((_last_send_to_gcs_ms[chan] != 0) && (interval_ms > 0)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+678,ArduCopter/radio.cpp,117,if (elapsed_ms < rc().get_fs_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+679,libraries/AP_RCProtocol/AP_RCProtocol_FDM.cpp,28,if (AP_HAL::millis() - last_input_ms < 20) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+680,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,852,"if (AP_HAL::timeout_expired(last_update_us, now_us, timeout_us)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+681,libraries/AP_Logger/LoggerMessageWriter.cpp,95,if (AP_HAL::micros() - start_us > limit_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+682,libraries/AP_NavEKF2/AP_NavEKF2_Measurements.cpp,643,if (validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+683,libraries/SRV_Channel/SRV_Channel_aux.cpp,611,if (!SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+684,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,1006,if (!force_logging && (now_ms - _last_log_TRQD_ms < TORQEEDO_LOG_TRQD_INTERVAL_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+685,libraries/AP_InertialSensor/AP_InertialSensor_ZeroOne_FPGA_SCH16T.cpp,412,if (validate_sensor_status() && validate_register_configuration()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+686,libraries/AP_GPS/AP_GPS_NMEA.cpp,440,if (_last_vvelocity_ms == 0 ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+687,ArduPlane/altitude.cpp,941,if (now_ms - hagl.last_update_ms <= hagl.timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+688,Rover/mode_auto.cpp,490,if (!guided_target.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+689,libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp,460,if (svr.validity.surfHeading) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+690,libraries/AP_AdvancedFailsafe/AP_AdvancedFailsafe.cpp,399,if (AP_HAL::millis() - baro.get_last_update() > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+691,libraries/AP_BattMonitor/AP_BattMonitor_TIBQ76952.cpp,1084,if (now_ms - activity_timer_ms > timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+692,libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp,1307,} else if ((frontend->sources.getPosZSource(core_index) == AP_NavEKF_Source::SourceZ::BEACON) && validOrigin && rngBcn.goodToAlign) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+693,libraries/AP_Beacon/AP_Beacon_Nooploop.cpp,73,} else if (AP_HAL::millis() - _last_request_setting_ms > 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+694,libraries/AP_Winch/AP_Winch_Daiwa.cpp,266,if (timeout || !healthy() || latest.moving >= 1 || rate_near_zero || near_thread_start || latest.thread_end) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+695,ArduPlane/quadplane.cpp,3674,if (AP_HAL::millis() - poscontrol.last_velocity_match_ms < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+696,libraries/AP_HAL_ESP32/Semaphores.cpp,53,} while ((AP_HAL::micros64() - start) < timeout_ms*1000);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+697,libraries/AP_OSD/AP_OSD_Screen.cpp,2403,if (airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+698,libraries/APM_Control/AR_AttitudeControl.cpp,903,if ((_balance_last_ms == 0) || ((AP_HAL::millis() - _balance_last_ms) > AR_ATTCONTROL_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+699,libraries/AP_ADSB/AP_ADSB.cpp,390,if (now - in_state.vehicle_list[index].last_update_ms > VEHICLE_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+700,libraries/AP_BLHeli/AP_BLHeli.cpp,742,"if (hal.rcout->serial_read_bytes(&ack, 1, timeout_ms * 1000) == 1) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+701,libraries/AP_AHRS/AP_AHRS_DCM.cpp,1163,if (now - _last_wind_time > 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+702,libraries/AP_RangeFinder/AP_RangeFinder_Benewake_TFS20L.cpp,91,} else if (AP_HAL::millis() - state.last_reading_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+703,libraries/AP_Camera/AP_Camera_MAVLinkCamV2.cpp,334,if (AP_HAL::millis() - _last_capture_status_ms > AP_CAMERA_MAVLINKCAMV2_STATUS_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+704,libraries/AP_HAL_Linux/SPIUARTDriver.cpp,150,if (AP_HAL::micros() - _last_update_timestamp < 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+705,libraries/AP_OpticalFlow/AP_OpticalFlow_Pixart.cpp,283,if (AP_HAL::micros() - last_burst_us < 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+706,ArduPlane/is_flying.cpp,301,if (!airspeed.use() || !airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+707,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SensAItion.cpp,157,if (healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+708,libraries/AC_Fence/AC_PolyFence_loader.cpp,1607,"if (!validate_fence(new_items, count)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+709,Blimp/ekf_check.cpp,74,if ((AP_HAL::millis() - ekf_check_state.last_warn_time) > EKF_CHECK_WARNING_TIME) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+710,libraries/AP_AHRS/AP_AHRS_DCM.cpp,874,if (airspeed.use() && airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+711,libraries/AC_WPNav/AC_WPNav.cpp,737,"if (!is_equal(_wp_speed_down_ms.get(), _last_wp_speed_down_ms)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+712,libraries/AC_PrecLand/AC_PrecLand.cpp,409,if ((AP_HAL::millis()-_last_update_ms) > LANDING_TARGET_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+713,libraries/AP_RangeFinder/AP_RangeFinder_LightWareSerial.cpp,123,if (valid_count > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+714,libraries/AP_NavEKF3/AP_NavEKF3_Measurements.cpp,723,if (validOrigin && !waitingForGpsChecks) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+715,libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp,364,if ((_mppt.powered_state_remote_ms != 0) && (AP_HAL::millis() - _mppt.powered_state_remote_ms >= 1000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+716,libraries/AP_HAL_SITL/Semaphores.cpp,109,} while (AP_HAL::micros64() < end_us);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+717,libraries/AP_RangeFinder/AP_RangeFinder_Backend_CAN.cpp,63,} else if (AP_HAL::millis() - state.last_reading_ms >= read_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+718,libraries/AP_Camera/AP_RunCam.cpp,749,if (!request_pending(AP_HAL::millis())) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+719,libraries/AP_GPS/AP_GPS_NMEA.cpp,400,if (_last_KSXT_pos_ms == 0 && _last_AGRICA_ms == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+720,libraries/AP_Winch/AP_Winch_Daiwa.cpp,325,if (now_ms - user_update.last_ms < 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+721,libraries/AP_VideoTX/AP_SmartAudio.cpp,97,if (requests_queue.is_empty() && !hal.util->get_soft_armed() && now - _last_request_sent_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+722,libraries/AP_Mount/AP_Mount_Siyi.cpp,1044,"timeout ? NaNf : _thermal.min_pos.x,",7d4e836d3205736d32858c7b6ee367574a0ba11f
+723,libraries/AP_RangeFinder/AP_RangeFinder_LeddarVu8.cpp,192,if ((dist_cm > 0) && (!valid_reading || (dist_cm < reading_cm))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+724,libraries/AP_HAL_ChibiOS/CrashDump_SD.cpp,486,if (--timeout == 0U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+725,libraries/AP_Proximity/AP_Proximity_TeraRangerTowerEvo.cpp,67,if((AP_HAL::millis() - _last_request_sent_ms) < _mode_request_delay) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+726,libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp,274,if ((tnow - _interim_state.last_time_micros) > AP_BATTMONITOR_UAVCAN_TIMEOUT_MICROS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+727,libraries/AP_Math/SCurve.cpp,530,if (!valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+728,libraries/AP_GyroFFT/AP_GyroFFT.cpp,450,if (!_config.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+729,ArduCopter/mode_auto.cpp,1380,if (AP::gripper().valid() && AP::gripper().released()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+730,libraries/AP_DroneCAN/AP_DroneCAN.cpp,1232,if (now - _last_safety_state_ms < 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+731,libraries/AP_GPS/AP_GPS_NMEA.cpp,387,if (_last_AGRICA_ms != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+732,libraries/AP_Logger/AP_Logger_File.cpp,1005,} else if ((tnow - _last_write_ms)/1000U > unsigned(_front._params.file_timeout)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+733,libraries/AP_Filesystem/AP_Filesystem.cpp,328,if (!oldresolved.valid() || !newresolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+734,libraries/AP_Mount/AP_Mount_Siyi.cpp,1041,"timeout ? NaNf : _thermal.max_pos.x,",7d4e836d3205736d32858c7b6ee367574a0ba11f
+735,libraries/GCS_MAVLink/GCS_Common.cpp,894,if (AP_HAL::millis() - last_radio_status.received_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+736,libraries/GCS_MAVLink/GCS.cpp,644,if (visual_odom->healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+737,libraries/AP_Airspeed/AP_Airspeed_DroneCAN.cpp,148,if ((AP_HAL::millis() - _last_sample_time_ms) > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+738,libraries/AP_RangeFinder/AP_RangeFinder_Backend_Serial.cpp,64,} else if (AP_HAL::millis() - state.last_reading_ms > read_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+739,libraries/AP_Relay/AP_Relay.cpp,637,if (!valid_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+740,libraries/AP_TempCalibration/AP_TempCalibration.cpp,218,if (!baro.healthy(0)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+741,libraries/AP_InertialSensor/AP_InertialSensor.cpp,2732,while (AP_HAL::millis() - start_ms < 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+742,libraries/AP_HAL_ChibiOS/USB_Debug.cpp,834,"if (!valid_memory(address, size)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+743,libraries/AP_RangeFinder/AP_RangeFinder_TeraRangerI2C.cpp,155,} else if (AP_HAL::millis() - state.last_reading_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+744,libraries/AP_VideoTX/AP_SmartAudio.cpp,125,if (now - _last_request_sent_ms < 200 && _is_waiting_response) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+745,libraries/AP_Airspeed/AP_Airspeed_DroneCAN.cpp,132,if ((AP_HAL::millis() - _last_sample_time_ms) > 250) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+746,libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c,83,if (svr->validity.position),7d4e836d3205736d32858c7b6ee367574a0ba11f
+747,libraries/AP_Proximity/AP_Proximity_LightWareSF40C.cpp,46,if ((_last_distance_received_ms == 0) || ((AP_HAL::millis() - _last_distance_received_ms) > PROXIMITY_SF40C_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+748,libraries/SRV_Channel/SRV_Channel_aux.cpp,399,if (!SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+749,libraries/AP_RCProtocol/AP_RCProtocol_UDP.cpp,112,if (AP_HAL::millis() - last_input_ms < 20) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+750,libraries/AP_Radio/AP_Radio_cc2500.cpp,182,"Debug(timeouts!=0?2:3,""lost=%u timeouts=%u TS=%u\n"",",7d4e836d3205736d32858c7b6ee367574a0ba11f
+751,Rover/mode_guided.cpp,55,if (have_attitude_target && (millis() - _des_att_time_ms) > get_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+752,libraries/AP_Devo_Telem/AP_Devo_Telem.cpp,134,if (now - _last_frame_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+753,libraries/AP_Networking/AP_Networking_port.cpp,402,"if (sock->last_recv_address(last_addr, last_port)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+754,libraries/AP_HAL_ESP32/SoftSigReaderInt.cpp,95,if ( AP_HAL::micros() - last_transitioned_time > 1000000 ) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+755,libraries/AP_ExternalAHRS/AP_ExternalAHRS_SBG.cpp,762,if (baro.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+756,libraries/AP_HAL_Linux/Semaphores.cpp,26,if (timeout_ms == HAL_SEMAPHORE_BLOCK_FOREVER) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+757,ArduPlane/commands_logic.cpp,1247,if (cmd.content.nav_script_time.timeout_s > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+758,ArduCopter/compassmot.cpp,146,if (millis() - last_run_time_ms < 20) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+759,libraries/AP_Winch/AP_Winch_PWM.cpp,78,if (healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+760,libraries/AP_OpenDroneID/AP_OpenDroneID.cpp,749,if (timestamp > ODID_MAX_TIMESTAMP) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+761,Rover/motor_test.cpp,27,if ((AP_HAL::millis() - motor_test_start_ms) >= motor_test_timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+762,libraries/SRV_Channel/SRV_Channels.cpp,423,if (channels[i].valid_function()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+763,libraries/AP_NavEKF2/AP_NavEKF2_Logging.cpp,265,if (AP::dal().millis() - lastTimingLogTime_ms <= 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+764,libraries/AP_Gripper/AP_Gripper_Servo.cpp,116,if (!AP_Gripper_Backend::valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+765,ArduPlane/commands_logic.cpp,918,if (millis() - nav_delay.time_start_ms > nav_delay.time_max_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+766,libraries/AP_HAL_Linux/CameraSensor_Mt9v117.cpp,264,if (timeout == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+767,libraries/AP_AccelCal/AP_AccelCal.cpp,169,if (now - _last_position_request_ms > AP_ACCELCAL_POSITION_REQUEST_INTERVAL_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+768,libraries/AP_Proximity/AP_Proximity_Boundary_3D.cpp,271,if (_distance_valid[layer][valid_sector]) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+769,libraries/AP_MSP/AP_MSP_Telem_Backend.cpp,1443,if (!_vtx_pushed.valid,7d4e836d3205736d32858c7b6ee367574a0ba11f
+770,libraries/AP_NavEKF2/AP_NavEKF2_PosVelFusion.cpp,27,if (imuSampleTime_ms - lastTimeGpsReceived_ms < 250) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+771,libraries/AP_RangeFinder/AP_RangeFinder_VL53L1X.cpp,380,if (timeout_mclks > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+772,Rover/mode_auto.cpp,971,if (static_cast<uint32_t>(millis() - condition_start) > static_cast<uint32_t>(condition_value)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+773,ArduSub/mode_motordetect.cpp,93,if (AP_HAL::millis() > (settling_timer + 500)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+774,libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp,166,if (AP_HAL::millis() - last_sample_ms > 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+775,libraries/AC_Fence/AC_PolyFence_loader.cpp,279,if (valid_distance) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+776,libraries/AP_BattMonitor/AP_BattMonitor_AD7091R5.cpp,162,if (!_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+777,libraries/AP_Relay/AP_Relay.cpp,583,if (dronecan.valid_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+778,libraries/AP_Mount/AP_Mount_MAVLink.cpp,66,if (AP_HAL::millis() - _last_attitude_status_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+779,libraries/AP_HAL_ChibiOS/CrashDump_SD.cpp,313,if (!valid_trailer || trailer.dump_size == 0 || trailer.dump_size > max_size) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+780,libraries/AP_Baro/AP_Baro_SITL.cpp,57,if ((now - _last_sample_time) < 10) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+781,libraries/AP_RCProtocol/spm_srxl.cpp,1052,if(pBus->timeoutCount_ms >= 30000),7d4e836d3205736d32858c7b6ee367574a0ba11f
+782,libraries/AP_HAL_ChibiOS/CrashDump_SD.cpp,501,if (--timeout == 0U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+783,libraries/AP_Filesystem/AP_Filesystem.cpp,244,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+784,libraries/AC_Fence/AC_Fence.cpp,1123,if (now - _last_breach_notify_sent_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+785,libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp,223,if(validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+786,ArduSub/failsafe.cpp,126,if (AP_HAL::millis() < last_ekf_good_ms + 2000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+787,ArduCopter/mode_flowhold.cpp,403,if (copter.optflow.last_update() == last_flow_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+788,libraries/AP_GPS/AP_GPS_NMEA.cpp,250,if (_last_RMC_ms == 0 ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+789,ArduSub/fence.cpp,17,"if (!AP_HAL::timeout_expired(fence_breaches.last_check_ms, now, 333U)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+790,libraries/AP_Motors/AP_MotorsMatrix_6DoF_Scripting.cpp,213,if ((_thrust_rpyt_out[i] > -deadzone) && is_positive(_last_thrust_out[i])) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+791,libraries/AP_Baro/AP_Baro.cpp,458,if (_last_external_temperature_ms != 0 && AP_HAL::millis() - _last_external_temperature_ms < 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+792,libraries/SRV_Channel/SRV_Channel_aux.cpp,596,if (SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+793,libraries/AP_ExternalAHRS/AP_ExternalAHRS_Aeron_plx.cpp,768,if (msgs.stale_data && (now - last_stale_data_ms) >= WARN_THROTTLE_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+794,libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c,152,if (svr->validity.baroVRate || svr->validity.geoVRate),7d4e836d3205736d32858c7b6ee367574a0ba11f
+795,libraries/AP_Mount/AP_Mount_Viewpro.cpp,262,if (tracking_status != _last_tracking_status) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+796,libraries/AP_GPS/AP_GPS_NMEA.cpp,284,if (_last_VTG_ms != 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+797,libraries/AP_Common/Bitmask.h,70,if (!validate(bit)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+798,libraries/AP_SmartRTL/AP_SmartRTL.cpp,281,if (AP_HAL::millis() - _last_good_position_ms > SMARTRTL_TIMEOUT) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+799,libraries/AP_GPS/AP_GPS_UBLOX.cpp,1898,if (AP_HAL::millis() - _last_daheading_ms > 400) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+800,Rover/mode_guided.cpp,79,if (have_attitude_target && (millis() - _des_att_time_ms) > get_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+801,libraries/AP_RangeFinder/AP_RangeFinder.cpp,961,if (!hal.gpio->valid_pin(params[i].pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+802,libraries/AP_ExternalAHRS/AP_ExternalAHRS_Aeron_plx.cpp,1087,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+803,libraries/AP_GPS/AP_GPS_UBLOX.cpp,1660,if (((_buffer.relposned.flags & valid_mask) == valid_mask) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+804,libraries/AP_Generator/AP_Generator_IE_2400.cpp,460,if (now - _last_low_power_warning_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+805,libraries/AP_Baro/AP_Baro.cpp,358,if (healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+806,libraries/AP_BattMonitor/AP_BattMonitor_Backend.cpp,73,if (!has_current() || !_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+807,libraries/AP_Arming/AP_Arming.cpp,828,if ((last_input_ms == 0) || ((AP_HAL::millis() - last_input_ms) > 1000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+808,libraries/AP_NavEKF3/AP_NavEKF3_Logging.cpp,326,if (updateTime_ms > lastUpdateTime_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+809,libraries/GCS_MAVLink/GCS_Common.cpp,1295,if (AP_HAL::millis() - GCS_FTP::get_last_send_ms(chan) < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+810,libraries/AP_Beacon/AP_Beacon_Nooploop.cpp,203,if (_frame_len != NOOPLOOP_NODE_FRAME2_NODE_BLOCK + valid_nodes * NOOPLOOP_NODE_FRAME2_NODE_BLOCK_LEN + 1) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+811,libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp,78,} else if (!driver->_interim_state.healthy && driver->option_is_set(AP_BattMonitor_Params::Options::AllowDynamicNodeUpdate)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+812,libraries/AP_RangeFinder/AP_RangeFinder_VL53L1X.cpp,341,"if (!read_register16(RANGE_CONFIG__TIMEOUT_MACROP_A, timeout_macrop_a)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+813,libraries/AP_Compass/AP_Compass_Calibration.cpp,76,if (!healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+814,libraries/AP_AIS/AP_AIS.cpp,239,if (now < timeout) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+815,libraries/AC_WPNav/AC_Circle.cpp,462,"if (!is_equal(_last_radius_param_m, _radius_parm_m.get())) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+816,libraries/AP_VideoTX/AP_Tramp.cpp,341,} else if ((now - last_time_us) >= TRAMP_MIN_REQUEST_PERIOD_US) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+817,libraries/AP_Soaring/AP_Soaring.cpp,230,if (_last_update_status == ActiveStatus::SOARING_DISABLED) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+818,libraries/AP_OpticalFlow/AP_OpticalFlow_Onboard.cpp,42,if (now - _last_read_ms < 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+819,libraries/AP_ExternalAHRS/AP_ExternalAHRS_Aeron_plx.cpp,203,if (valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+820,libraries/AP_IRLock/AP_IRLock_I2C.cpp,169,if (_last_update_ms != _target_info.timestamp) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+821,libraries/AP_Torqeedo/AP_Torqeedo_TQBus.cpp,236,if (!flags_changed && ((now_ms - _last_error_report_ms) < TORQEEDO_ERROR_REPORT_INTERVAL_MAX_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+822,libraries/AP_InertialSensor/BatchSampler.cpp,193,if (AP_HAL::millis() - last_sent_ms < (uint16_t)push_interval_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+823,ArduSub/mode_auto.cpp,549,if (AP_HAL::millis() > sub.fs_terrain_recover_start_ms + FS_TERRAIN_RECOVER_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+824,libraries/AP_BattMonitor/AP_BattMonitor_DroneCAN.cpp,322,if (!has_current() || !_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+825,libraries/AP_AIS/AP_AIS.cpp,394,if (_list[i].last_update_ms == 0 && !found_empty) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+826,libraries/AP_Common/Bitmask.h,117,if (!validate(bit)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+827,ArduPlane/commands_logic.cpp,1262,if (nav_scripting.enabled && AP_HAL::millis() - nav_scripting.current_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+828,ArduCopter/mode_flip.cpp,119,if (abandon_requested || !motors->armed() || input_is_high_magnitude(*channel_roll) || input_is_high_magnitude(*channel_pitch) || ((millis() - start_time_ms) > flip_time_out_ms)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+829,libraries/AP_ExternalAHRS/AP_ExternalAHRS_GSOF.cpp,296,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+830,libraries/AP_Radio/AP_Radio_bk2425.cpp,660,if (!valid_connection && !already_bound) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+831,libraries/AP_IOMCU/AP_IOMCU.cpp,384,if (AP_HAL::millis() > 30000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+832,libraries/AP_TemperatureSensor/AP_TemperatureSensor.cpp,426,return healthy(instance) ? (AP_TemperatureSensor_Params::Source)_params[instance].source.get() : AP_TemperatureSensor_Params::Source::None;,7d4e836d3205736d32858c7b6ee367574a0ba11f
+833,libraries/AP_Mount/AP_Mount_MAVLink.cpp,161,if (now_ms - _last_devinfo_req_ms > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+834,libraries/AP_IRLock/AP_IRLock.h,44,size_t num_targets() const { return _flags.healthy?1:0; },7d4e836d3205736d32858c7b6ee367574a0ba11f
+835,libraries/AP_GPS/AP_GPS_ERB.cpp,233,if (_new_position && _new_speed && _last_vel_time == _last_pos_time) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+836,libraries/AP_Filesystem/AP_Filesystem_FlashMemory_LittleFS.cpp,1117,if (AP_HAL::millis() - last_write_msg_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+837,libraries/AP_Proximity/AP_Proximity_TeraRangerTowerEvo.cpp,35,if (_last_request_sent_ms == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+838,libraries/AP_ADSB/AP_ADSB_Sagetech.cpp,219,if (validFlags & SAGETECH_VALIDFLAG_VELOCITY) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+839,libraries/AP_OSD/AP_OSD_Screen.cpp,2439,if (airspeed.healthy(1)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+840,libraries/AP_HAL_ChibiOS/Util.cpp,760,"if (stm32_rand_generate_blocking(data, size, timeout_us)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+841,libraries/AP_ESC_Telem/AP_ESC_Telem.cpp,816,if (elapsed_us >= interval_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+842,ArduPlane/Log.cpp,43,if (AP_HAL::millis() - quadplane.last_att_control_ms < 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+843,libraries/AP_HAL_QURT/Semaphores.cpp,30,if (timeout_ms == HAL_SEMAPHORE_BLOCK_FOREVER) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+844,libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp,281,if (frontend->option_is_enabled(NavEKF3::Option::AglKfForOptflow) && aglKf.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+845,libraries/AP_IRLock/AP_IRLock_SITL.cpp,40,if (!_flags.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+846,libraries/AP_RCProtocol/AP_RCProtocol_CRSF.cpp,305,if (now - _last_uart_start_time_ms > 1000U && _last_frame_time_us == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+847,libraries/AP_BattMonitor/AP_BattMonitor_LTC2946.cpp,62,if (!_state.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+848,libraries/AP_Filesystem/AP_Filesystem.cpp,438,if (!resolved.valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+849,libraries/AP_Mount/AP_Mount_Backend.cpp,351,} else if (AP_HAL::millis() - mnt_target.poi_start_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+850,ArduSub/mode_auto.cpp,520,if (AP_HAL::millis() > rangefinder_recovery_ms + 1500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+851,libraries/AP_AHRS/AP_AHRS.cpp,1158,} else if (ekf2_estimates.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+852,ArduCopter/compassmot.cpp,51,if (!compass.healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+853,Rover/mode_guided.cpp,113,if (_have_strthr && (AP_HAL::millis() - _strthr_time_ms) > get_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+854,libraries/GCS_MAVLink/GCS_Common.cpp,148,if (!valid_channel(chan)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+855,libraries/AP_Radio/AP_Radio_bk2425.cpp,186,if (!valid_connection) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+856,libraries/AP_RPM/RPM_Backend.cpp,44,if (!ap_rpm.healthy(state.instance)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+857,libraries/AP_HAL_ChibiOS/RCOutput.cpp,282,if (AP_HAL::millis() > 5000 && output_masks) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+858,libraries/AP_Mount/AP_Mount_Siyi.cpp,55,if ((now_ms - _last_send_ms) >= 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+859,ArduCopter/mode_auto.cpp,1475,if (AP::gripper().valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+860,libraries/AC_Fence/AC_PolyFence_loader.cpp,268,} else if (valid_distance) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+861,libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp,91,if (AP_HAL::millis() - _last_distance_received_ms > COMM_ACTIVITY_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+862,libraries/AP_HAL_ChibiOS/Semaphores.cpp,108,while (timeout_us > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+863,libraries/AP_Mount/AP_Mount_Siyi.cpp,1040,"timeout ? NaNf : _thermal.max_C,",7d4e836d3205736d32858c7b6ee367574a0ba11f
+864,libraries/AP_RangeFinder/AP_RangeFinder_VL53L1X.cpp,578,} else if (AP_HAL::millis() - state.last_reading_ms > 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+865,libraries/AP_AHRS/AP_AHRS_Backend.cpp,193,if (now - _last_AOA_update_ms < 50) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+866,libraries/AP_NavEKF2/AP_NavEKF2.cpp,825,if (primary != 0 && core[0].healthy() && !AP::dal().get_armed()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+867,libraries/AP_RPM/AP_RPM.cpp,195,if (!healthy(instance)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+868,libraries/AP_GPS/AP_GPS_NMEA.cpp,288,if (now - _last_yaw_ms > 300) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+869,libraries/AP_Math/SCurve.cpp,432,if (!valid()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+870,libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp,441,if (svr.validity.position) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+871,libraries/AP_ExternalAHRS/AP_ExternalAHRS_Aeron_plx.cpp,1120,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+872,libraries/AP_HAL_ESP32/AnalogIn.cpp,368,if (AP_HAL::millis() > 5000 && count++ == 10) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+873,ArduPlane/GCS_MAVLink_Plane.cpp,265,if (plane.airspeed.enabled() && plane.airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+874,ArduPlane/motor_test.cpp,25,if (now - motor_test.start_ms < motor_test.timeout_ms*1.5) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+875,libraries/AP_Proximity/AP_Proximity_RPLidarA2.cpp,82,if ((_state == State::RESET) && (now_ms - _last_reset_ms > 3000)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+876,libraries/AP_NavEKF3/AP_NavEKF3_PosVelFusion.cpp,122,if ((imuSampleTime_ms - lastTimeGpsReceived_ms < 250) && (posResetSource == resetDataSource::DEFAULT || posResetSource == resetDataSource::GPS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+877,libraries/AP_HAL_Linux/Semaphores.cpp,38,} while ((AP_HAL::micros64() - start) < timeout_ms*1000);,7d4e836d3205736d32858c7b6ee367574a0ba11f
+878,libraries/AP_GPS/AP_GPS_NMEA.cpp,498,if (_last_AGRICA_ms != 0 || _expect_agrica) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+879,libraries/AP_AHRS/AP_AHRS.cpp,1321,if (external_estimates.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+880,ArduPlane/ekf_check.cpp,79,if ((AP_HAL::millis() - ekf_check_state.last_warn_time) > EKF_CHECK_WARNING_TIME) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+881,libraries/APM_Control/AR_AttitudeControl.cpp,689,if ((_steer_turn_last_ms == 0) || ((AP_HAL::millis() - _steer_turn_last_ms) > AR_ATTCONTROL_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+882,libraries/AP_RCProtocol/AP_RCProtocol_SRXL2.cpp,177,if (_last_run_ms > 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+883,libraries/AP_Notify/GPIO_LED_1.cpp,66,if (now_ms - last_timestep_ms < 100) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+884,libraries/AP_HAL_ChibiOS/RCOutput.cpp,2411,"if (!serial_read_byte(buf[i], timeout_us)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+885,libraries/AP_ADSB/AP_ADSB_Sagetech_MXS.cpp,451,if (svr.validity.baroAlt) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+886,libraries/AP_BattMonitor/AP_BattMonitor.cpp,1205,if (get_mavlink_fault_bitmask(instance) != 0 || !healthy(instance)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+887,libraries/AP_Compass/AP_Compass_MMC3416.cpp,182,if (AP_HAL::millis() - refill_start_ms > MIN_DELAY_SET_RESET &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+888,libraries/AP_DDS/AP_DDS_Client.cpp,841,} else if (timestamp - last_status_publish_time_ms > DELAY_STATUS_TOPIC_MS * 5) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+889,libraries/AP_Beacon/AP_Beacon_SITL.cpp,61,if (now - last_update_ms < 10) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+890,libraries/SRV_Channel/SRV_Channel_aux.cpp,770,if (!SRV_Channel::valid_function(function)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+891,libraries/AP_OpticalFlow/AP_OpticalFlow_Calibrator.cpp,84,if (now_ms - _last_report_ms > AP_OPTICALFLOW_CAL_STATUSINTERVAL_SEC * 1000UL) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+892,libraries/AP_BattMonitor/AP_BattMonitor.cpp,1270,if (!healthy(i)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+893,libraries/AC_WPNav/AC_WPNav.cpp,733,"if (!is_equal(_wp_speed_up_ms.get(), _last_wp_speed_up_ms)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+894,libraries/AP_HAL_ChibiOS/USB_Debug.cpp,1120,"if (!valid_memory(address, length, true)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+895,libraries/AP_Proximity/AP_Proximity.cpp,319,if (!valid_instance(instance)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+896,libraries/AP_VisualOdom/AP_VisualOdom.cpp,291,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+897,libraries/AP_HAL_Linux/TCPServerDevice.cpp,65,if (AP_HAL::millis() - _last_bind_warning > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+898,libraries/AP_HAL_ESP32/Scheduler.cpp,536,if (AP_HAL::millis64() - last_run > 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+899,libraries/AP_HAL_ChibiOS/GPIO.cpp,263,if (AP_BoardConfig::io_enabled() && iomcu.valid_GPIO_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+900,libraries/AP_Baro/AP_Baro.cpp,971,if (sensors[_primary].healthy != old_primary_healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+901,ArduPlane/mode_qrtl.cpp,255,if (!approach_start.valid) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+902,libraries/AP_GPS/AP_GPS_UBLOX.cpp,555,if (millis_now - _last_config_time >= _delay_time,7d4e836d3205736d32858c7b6ee367574a0ba11f
+903,ArduCopter/mode_guided.cpp,822,if (millis() - update_time_ms > get_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+904,Rover/mode_auto.cpp,862,if (millis() - nav_delay_time_start_ms > nav_delay_time_max_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+905,libraries/AP_AHRS/AP_AHRS_DCM.cpp,359,if (hal.util->was_watchdog_reset() && AP_HAL::millis() < 10000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+906,libraries/AP_HAL_ChibiOS/RCOutput.cpp,1733,"if (AP_HAL::timeout_remaining(cycle_start_us, rcout_micros(), timeout_period_us) < group.dshot_pulse_time_us) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+907,libraries/AP_Proximity/AP_Proximity_LD06.cpp,76,if (_last_distance_received_ms == 0 || (AP_HAL::millis() - _last_distance_received_ms > PROXIMITY_LD06_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+908,libraries/AP_FETtecOneWire/AP_FETtecOneWire.cpp,800,if (now - _last_transmit_us < 700U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+909,libraries/AP_CustomControl/AP_CustomControl.cpp,117,if (now_ms - _last_warning_ms < 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+910,ArduPlane/commands_logic.cpp,1249,if (now - nav_scripting.start_ms > cmd.content.nav_script_time.timeout_s*1000U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+911,libraries/AP_HAL_SITL/UARTDriver.cpp,1340,} else if (now_ms - last_progress_ms >= timeout_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+912,libraries/AP_VisualOdom/AP_VisualOdom_IntelT265.cpp,216,if (!healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+913,libraries/AP_Proximity/AP_Proximity_RangeFinder.cpp,82,if ((_last_update_ms == 0 || (now - _last_update_ms > PROXIMITY_RANGEFIDER_TIMEOUT_MS)) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+914,libraries/AP_Follow/AP_Follow.cpp,537,if ((_last_location_update_ms == 0) ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+915,ArduCopter/mode_auto.cpp,2323,"if (millis() - condition_start > (uint32_t)MAX(condition_value,0)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+916,libraries/APM_Control/AR_AttitudeControl.cpp,993,if ((_speed_last_ms == 0) || ((AP_HAL::millis() - _speed_last_ms) > AR_ATTCONTROL_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+917,libraries/AP_HAL_ESP32/Profile.cpp,60,if (AP_HAL::millis64() - last_run > 60000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+918,libraries/AP_Proximity/AP_Proximity_Scripting.cpp,52,if ((_last_upward_update_ms != 0) && (AP_HAL::millis() - _last_upward_update_ms <= PROXIMITY_SCRIPTING_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+919,ArduCopter/mode_autorotate.cpp,129,if (now_ms - _last_logged_ms > 40U) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+920,ArduPlane/Plane.cpp,767,if (millis() - auto_state.last_flying_ms >= landing.get_disarm_delay()*1000UL) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+921,libraries/AP_IRLock/AP_IRLock.cpp,19,if (!_flags.healthy) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+922,libraries/AP_NavEKF3/AP_NavEKF3.cpp,1201,if (!core[i].healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+923,libraries/AP_Logger/AP_Logger_W25NXX.cpp,294,if (AP_HAL::millis() - last_write_msg_ms > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+924,ArduCopter/GCS_MAVLink_Copter.cpp,219,if (copter.airspeed.enabled() && copter.airspeed.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+925,libraries/AP_NavEKF2/AP_NavEKF2_PosVelFusion.cpp,997,} else if ((frontend->_altSource == 2) && ((imuSampleTime_ms - lastTimeGpsReceived_ms) < 500) && validOrigin && gpsAccuracyGood) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+926,libraries/AP_HAL_ChibiOS/Scheduler.cpp,235,while (AP_HAL::micros() - start_us < delay_us) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+927,libraries/AP_GPS/AP_GPS_SITL.cpp,64,if (now - last_update_ms < 200) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+928,libraries/AP_NavEKF3/AP_NavEKF3_Outputs.cpp,384,if (validOrigin) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+929,libraries/AP_Relay/AP_Relay.cpp,512,if (!DroneCAN_pin && !hal.gpio->valid_pin(pin)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+930,libraries/AP_NavEKF2/AP_NavEKF2_Measurements.cpp,879,if (!validOrigin && PV_AidingMode != AID_ABSOLUTE) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+931,libraries/AP_HAL_ChibiOS/Semaphores.cpp,49,if (timeout_ms == HAL_SEMAPHORE_BLOCK_FOREVER) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+932,libraries/AP_Winch/AP_Winch_Daiwa.cpp,60,if (healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+933,libraries/AP_Mount/AP_Mount_Xacti.cpp,780,if (now_ms - _zoom_rate_control.last_update_ms < update_interval_ms) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+934,libraries/AP_RangeFinder/AP_RangeFinder_NRA24_CAN.cpp,17,} else if (AP_HAL::millis() - state.last_reading_ms > read_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+935,libraries/AP_RangeFinder/AP_RangeFinder_MSP.cpp,62,if (AP_HAL::millis() - state.last_reading_ms > AP_RANGEFINDER_MSP_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+936,libraries/AP_Logger/AP_Logger_W25NXX.cpp,113,if (AP_HAL::millis() - t > 5000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+937,libraries/AP_HAL_ChibiOS/USB_Debug.cpp,1564,"!(usb_debug.packet[1] == '0' && valid_memory(a, 2, true) ? ram_breakpoint(usb_debug.packet[0] == 'Z', a, n) :",7d4e836d3205736d32858c7b6ee367574a0ba11f
+938,libraries/AP_Baro/AP_Baro.cpp,356,} while (!healthy());,7d4e836d3205736d32858c7b6ee367574a0ba11f
+939,libraries/AP_GPS/AP_GPS_NMEA.cpp,393,if (_last_vvelocity_ms == 0 ||,7d4e836d3205736d32858c7b6ee367574a0ba11f
+940,libraries/GCS_MAVLink/GCS_Param.cpp,93,if (AP_HAL::micros() - tstart > 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+941,libraries/AP_ADSB/sagetech-sdk/sgDecodeSVR.c,138,if (svr->validity.baroAlt),7d4e836d3205736d32858c7b6ee367574a0ba11f
+942,libraries/AP_RangeFinder/AP_RangeFinder_NRA24_CAN.cpp,18,if (AP_HAL::millis() - last_heartbeat_ms > read_timeout_ms()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+943,libraries/AP_NavEKF3/AP_NavEKF3_Logging.cpp,352,if (AP::dal().millis() - lastEkfStateVarLogTime_ms > 490) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+944,libraries/AC_PrecLand/AC_PrecLand.cpp,631,"if ((los_meas_time_ms != _last_backend_los_meas_ms) && _backend->get_los_meas(target_vec_unit, frame)) {",7d4e836d3205736d32858c7b6ee367574a0ba11f
+945,libraries/AP_Mission/AP_Mission.cpp,2548,if (_jump_tag.age == 0) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+946,libraries/AP_RCProtocol/AP_RCProtocol_SRXL2.cpp,279,if (now - _handshake_start_ms > 250 && (_last_handshake_ms == 0 || (now - _last_run_ms > 50 && now - _last_handshake_ms > 50))) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+947,ArduCopter/AP_Arming_Copter.cpp,580,if (!_compass.healthy()) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+948,libraries/AP_WheelEncoder/AP_WheelRateControl.cpp,228,if (now - _last_update_ms > AP_WHEEL_RATE_CONTROL_TIMEOUT_MS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+949,libraries/AP_Stats/AP_Stats.cpp,186,if (now_ms - _last_distance_update_ms < 1000) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+950,ArduSub/motors.cpp,77,if (AP_HAL::millis() > last_do_motor_test_ms + 500) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+951,ArduPlane/mode_qrtl.cpp,282,if (approach_start.valid && (plane.g.alt_slope_min > 0) && (alt_excess >= plane.g.alt_slope_min) &&,7d4e836d3205736d32858c7b6ee367574a0ba11f
+952,libraries/AP_Proximity/AP_Proximity_MAV.cpp,89,if ((previous_msg_timestamp != _last_msg_update_timestamp_ms) || (time_diff > PROXIMITY_TIMESTAMP_MSG_TIMEOUT_MS)) {,7d4e836d3205736d32858c7b6ee367574a0ba11f
+953,libraries/AP_BattMonitor/AP_BattMonitor_SMBus_Solo.cpp,87,if ((tnow - _state.last_time_micros) > AP_BATTMONITOR_SMBUS_TIMEOUT_MICROS) {,7d4e836d3205736d32858c7b6ee367574a0ba11f

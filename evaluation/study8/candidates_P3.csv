@@ -1,0 +1,155 @@
+order,path,line,code,commit
+1,osal/src/os/vxworks/src/os-impl-queues.c,128,if (timeout == OS_PEND),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+2,cfe/modules/es/fsw/src/cfe_es_apps.c,257,if (ReturnCode == CFE_SUCCESS || Timeout <= 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+3,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,128,if (ValidatePtr == Colon + 1),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+4,cfe/modules/time/fsw/src/cfe_time_api.c,255,if (RefState->DelayDirection == CFE_TIME_AdjustDirection_ADD),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+5,cfe/modules/time/fsw/src/cfe_time_dispatch.c,157,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SetSTCFCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+6,osal/src/ut-stubs/utstub-helpers.c,135,if (checkidx >= (8 * sizeof(StatePtr->ValidBits))),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+7,osal/src/ut-stubs/utstub-helpers.c,97,if ((StatePtr->ValidBits[indx >> 3] & ObjMask) != 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+8,cfe/modules/time/fsw/src/cfe_time_tone.c,1070,if (CFE_TIME_Process1HzTone(ToneSignalLatch) == CFE_SUCCESS),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+9,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,310,"if (OS_SelectSingle(NetData->Socket, &StateFlags, Timeout) != OS_SUCCESS",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+10,osal/src/os/posix/src/os-impl-queues.c,253,else if (timeout == OS_PEND || errno != ETIMEDOUT),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+11,osal/src/os/rtems/src/os-impl-queues.c,169,else if (timeout == OS_CHECK),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+12,cfe/modules/time/fsw/src/cfe_time_api.c,277,if (CFE_TIME_Global.GetReferenceFail),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+13,cfe/modules/time/fsw/src/cfe_time_utils.c,620,"if (CFE_TIME_Compare(Reference->CurrentLatch, Reference->AtToneLatch) == CFE_TIME_A_LT_B)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+14,osal/src/os/vxworks/src/os-impl-queues.c,132,else if (timeout == OS_CHECK),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+15,cfe/modules/time/fsw/src/cfe_time_tone.c,236,if ((Reference.ClockSetState == CFE_TIME_SetState_WAS_SET),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+16,cfe/modules/time/fsw/src/cfe_time_tone.c,1237,if (Reference.ClockFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+17,cfe/modules/time/fsw/src/cfe_time_api.c,227,if (CFE_TIME_Global.ServerFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+18,cfe/modules/time/fsw/src/cfe_time_api.c,639,if (AppIndex >= (sizeof(CFE_TIME_Global.SynchCallback) / sizeof(CFE_TIME_Global.SynchCallback[0])),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+19,osal/src/os/rtems/src/os-impl-queues.c,164,if (timeout == OS_PEND),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+20,cfe/modules/time/fsw/src/cfe_time_task.c,791,if (CommandPtr->ToneSource == CFE_TIME_ToneSignalSelect_PRIMARY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+21,apps/sbn/modules/protocol/tcp/fsw/src/sbn_tcp_if.c,438,"if (OS_SelectMultiple(&FdSet, NULL, timeout) != OS_SUCCESS)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+22,cfe/modules/time/ut-coverage/time_UT.c,2831,if (CFE_TIME_Global.SynchCallback[i].Ptr != NULL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+23,osal/src/os/rtems/src/os-impl-queues.c,202,if ((timeout == OS_PEND) && (status != RTEMS_TIMEOUT)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+24,cfe/modules/time/fsw/src/cfe_time_task.c,654,if ((CommandPtr->ClockState == CFE_TIME_ClockState_INVALID) || (CommandPtr->ClockState == CFE_TIME_ClockState_VALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+25,cfe/modules/time/ut-coverage/time_UT.c,2814,if (CFE_TIME_Global.SynchCallback[i].Ptr != NULL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+26,cfe/modules/time/fsw/src/cfe_time_task.c,707,if ((CommandPtr->TimeSource == CFE_TIME_SourceSelect_INTERNAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+27,cfe/modules/time/fsw/src/cfe_time_tone.c,874,if (NextState->ClockFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+28,psp/fsw/generic-vxworks-rtp/src/cfe_psp_start.c,450,if (CFE_PSP_ReservedMemoryMap.BootPtr->ValidityFlag == CFE_PSP_BOOTRECORD_VALID,015aaa342a14c4737b507d67cc16f94dc2cf5f68
+29,cfe/modules/sb/fsw/src/cfe_sb_priv.c,559,if (Timeout > 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+30,cfe/modules/time/fsw/src/cfe_time_tone.c,1209,if (Reference.ClockFlyState == CFE_TIME_FlywheelState_NO_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+31,cfe/modules/time/fsw/src/cfe_time_api.c,678,if (AppIndex >= (sizeof(CFE_TIME_Global.SynchCallback) / sizeof(CFE_TIME_Global.SynchCallback[0])),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+32,cfe/modules/time/fsw/src/cfe_time_tone.c,515,if ((Reference.ClockSetState == CFE_TIME_SetState_WAS_SET),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+33,cfe/modules/time/fsw/src/cfe_time_api.c,199,if (RefState->ClockSetState == CFE_TIME_SetState_WAS_SET),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+34,apps/lc/fsw/src/lc_cmds.c,378,if (ValidState == true),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+35,cfe/modules/time/fsw/src/cfe_time_tone.c,710,if (result == CFE_TIME_A_GT_B),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+36,cfe/modules/time/fsw/src/cfe_time_utils.c,718,if (CFE_TIME_Global.ServerFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+37,cfe/modules/time/fsw/src/cfe_time_api.c,206,if (RefState->ClockFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+38,cfe/modules/time/fsw/src/cfe_time_tone.c,459,if (CFE_TIME_Global.ClockSource == CFE_TIME_SourceSelect_INTERNAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+39,cfe/modules/time/fsw/src/cfe_time_api.c,241,if (CFE_TIME_Global.OneTimeDirection == CFE_TIME_AdjustDirection_ADD),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+40,apps/sbn/modules/protocol/serial/fsw/src/sbn_serial_if.c,231,"if ((Result = select(FD_SETSIZE, &ReadFDs, NULL, NULL, &Timeout)) == 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+41,cfe/modules/time/fsw/src/cfe_time_tone.c,192,if (CFE_TIME_Global.ClockSource == CFE_TIME_SourceSelect_INTERNAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+42,osal/src/os/posix/src/os-impl-queues.c,223,if (timeout == OS_CHECK),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+43,apps/cf/fsw/src/cf_cmd.c,660,if (ctxt.ga.ValidCount == 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+44,psp/unit-test-coverage/modules/linux_sysmon/coveragetest-linux_sysmon.c,470,if (cpu_time_ms >= elapsed_ms),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+45,osal/src/os/rtems/src/os-impl-queues.c,179,"if (OS_Milli2Ticks(timeout, &tick_count) != OS_SUCCESS)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+46,cfe/modules/time/fsw/src/cfe_time_utils.c,1033,else if (AppIndex < (sizeof(CFE_TIME_Global.SynchCallback) / sizeof(CFE_TIME_Global.SynchCallback[0]))),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+47,apps/sbn/fsw/src/sbn_subs.c,55,if (Age > (SBN_PLATFORM_SUBSCRIPTION_UPDATE_QUEUE_DEPTH - 2)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+48,cfe/modules/time/fsw/src/cfe_time_task.c,721,if (CommandPtr->TimeSource == CFE_TIME_SourceSelect_INTERNAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+49,cfe/modules/time/fsw/src/cfe_time_dispatch.c,102,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SetStateCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+50,cfe/modules/tbl/fsw/src/cfe_tbl_api.c,654,if (ValidationFunc == NULL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+51,cfe/modules/time/fsw/src/cfe_time_api.c,234,if (CFE_TIME_Global.Forced2Fly),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+52,cfe/modules/core_api/ut-stubs/src/cfe_time_handlers.c,75,"if (UT_Stub_CopyToLocal(UT_KEY(CFE_TIME_GetTime), &Result, sizeof(Result)) < sizeof(Result))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+53,apps/sc/unit-test/sc_loads_tests.c,210,if (WordsUsed > LastUsableWord),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+54,cfe/modules/time/fsw/src/cfe_time_api.c,480,if ((TimeB.Seconds - TimeA.Seconds) > CFE_TIME_NEGATIVE),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+55,cfe/modules/time/fsw/src/cfe_time_task.c,666,else if (CommandPtr->ClockState == CFE_TIME_ClockState_VALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+56,apps/sbn/unit-test/coveragetest/sbn_coveragetest_common.c,317,"if (!strcmp(SymbolName, LastSeen))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+57,cfe/modules/time/fsw/src/cfe_time_dispatch.c,109,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SetSourceCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+58,cfe/modules/es/fsw/src/cfe_es_syslog.c,181,else if (WriteIdx < (CFE_PLATFORM_ES_SYSTEM_LOG_SIZE - CFE_TIME_PRINTED_STRING_SIZE)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+59,cfe/modules/time/fsw/src/cfe_time_utils.c,647,if (Reference->DelayDirection == CFE_TIME_AdjustDirection_ADD),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+60,osal/src/os/posix/src/os-impl-binsem.c,71,"if (pthread_mutex_timedlock(mut, &timeout) != 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+61,osal/src/os/posix/src/os-impl-queues.c,261,else if (timeout == OS_CHECK),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+62,psp/fsw/generic-qnx/src/cfe_psp_start.c,411,if (CFE_PSP_ReservedMemoryMap.BootPtr->ValidityFlag == CFE_PSP_BOOTRECORD_VALID,015aaa342a14c4737b507d67cc16f94dc2cf5f68
+63,cfe/modules/time/fsw/src/cfe_time_dispatch.c,126,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_AddDelayCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+64,cfe/modules/time/fsw/src/cfe_time_dispatch.c,185,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_AddOneHzAdjustmentCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+65,osal/src/os/vxworks/src/os-impl-queues.c,139,"if (OS_Milli2Ticks(timeout, &ticks) != OS_SUCCESS)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+66,cfe/modules/time/fsw/src/cfe_time_tone.c,963,if (Result == CFE_TIME_A_LT_B),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+67,cfe/modules/time/fsw/src/cfe_time_tone.c,729,if ((elapsed.Seconds != 0) || (elapsed.Subseconds < CFE_TIME_Global.MinElapsed),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+68,cfe/modules/time/fsw/src/cfe_time_api.c,220,if (CFE_TIME_Global.ClockSignal == CFE_TIME_ToneSignalSelect_PRIMARY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+69,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,258,"if (OS_SelectSingle(NetData->Socket, &StateFlags, Timeout) != OS_SUCCESS",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+70,cfe/modules/time/fsw/src/cfe_time_tone.c,1162,if (CFE_TIME_Global.AutoStartFly),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+71,psp/fsw/modules/linux_sysmon/linux_sysmon.c,227,if (elapsed_ms == 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+72,cfe/modules/time/fsw/src/cfe_time_utils.c,168,if (CFE_TIME_Global.DataStoreStatus != CFE_TIME_RESET_AREA_EXISTING),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+73,cfe/modules/time/fsw/src/cfe_time_utils.c,979,if (Direction == CFE_TIME_AdjustDirection_ADD),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+74,apps/sc/unit-test/sc_loads_tests.c,192,if (TargetEndingWord != 0 && TargetEndingWord < LastUsableWord),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+75,osal/src/os/vxworks/src/os-impl-timebase.c,590,"OS_DEBUG(""WARNING: timer %lu timer_gettime() failed - timer not configured properly?\n"",",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+76,psp/fsw/pc-linux/src/cfe_psp_start.c,398,if (CFE_PSP_ReservedMemoryMap.BootPtr->ValidityFlag == CFE_PSP_BOOTRECORD_VALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+77,osal/src/os/posix/src/os-impl-binsem.c,412,if (timeout == NULL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+78,psp/unit-test-coverage/modules/linux_sysmon/coveragetest-linux_sysmon.c,474,else if (elapsed_ms == 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+79,cfe/modules/time/fsw/src/cfe_time_dispatch.c,81,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_NoopCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+80,osal/src/os/posix/src/os-impl-queues.c,201,if (timeout == OS_PEND),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+81,cfe/modules/time/fsw/src/cfe_time_api.c,466,if ((TimeA.Seconds - TimeB.Seconds) > CFE_TIME_NEGATIVE),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+82,apps/sbn/modules/protocol/serial/fsw/src/sbn_serial_if.c,168,if (SBN_SERIAL_PEER_TIMEOUT > 0 && CurrentTime.seconds - Peer->LastRecv.seconds > SBN_SERIAL_PEER_TIMEOUT),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+83,apps/sc/unit-test/sc_loads_tests.c,215,if ((WordsUsed + BufEntryWords) > LastUsableWord && TargetEndingWord != 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+84,psp/unit-test-coverage/modules/timebase_posix_clock/coveragetest-timebase_posix_clock.c,336,"if (clock_gettime(CFE_PSP_TIMEBASE_REF_CLOCK, &now) != 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+85,cfe/modules/time/fsw/src/cfe_time_utils.c,142,if ((LocalResetVars.Signature == CFE_TIME_RESET_SIGNATURE),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+86,cfe/modules/time/fsw/src/cfe_time_utils.c,201,if (CFE_TIME_Global.DataStoreStatus != CFE_TIME_RESET_AREA_ERROR),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+87,cfe/modules/tbl/fsw/src/cfe_tbl_internal.c,1236,if (CFE_TBL_VALRESULTID_IS_VALID(ValId)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+88,apps/cf/fsw/src/cf_cmd.c,1647,if (write_context.ga.ValidCount == 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+89,cfe/modules/time/fsw/src/cfe_time_dispatch.c,171,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_AddAdjustCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+90,cfe/modules/time/fsw/src/cfe_time_dispatch.c,88,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_ResetCountersCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+91,osal/src/os/posix/src/os-impl-binsem.c,64,"if (clock_gettime(CLOCK_REALTIME, &timeout) != 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+92,cfe/modules/time/fsw/src/cfe_time_tone.c,1177,if ((CFE_TIME_Global.OneHzAdjust.Seconds != 0) || (CFE_TIME_Global.OneHzAdjust.Subseconds != 0)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+93,cfe/modules/time/fsw/src/cfe_time_dispatch.c,95,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SendDiagnosticCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+94,cfe/modules/es/fsw/src/cfe_es_backgroundtask.c,164,"if (JobPtr->RunFunc != NULL && JobPtr->RunFunc(ElapsedTime, JobPtr->JobArg))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+95,cfe/modules/time/fsw/src/cfe_time_utils.c,760,if (NewState == CFE_TIME_ClockState_FLYWHEEL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+96,cfe/modules/time/fsw/src/cfe_time_tone.c,69,if (Reference.ClockFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+97,psp/unit-test-coverage/modules/timebase_posix_clock/coveragetest-timebase_posix_clock.c,359,"if (clock_gettime(CFE_PSP_TIMEBASE_REF_CLOCK, &now) != 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+98,psp/fsw/pc-linux/src/cfe_psp_start.c,414,if (CFE_PSP_ReservedMemoryMap.BootPtr->ValidityFlag == CFE_PSP_BOOTRECORD_VALID,015aaa342a14c4737b507d67cc16f94dc2cf5f68
+99,cfe/modules/time/fsw/src/cfe_time_tone.c,744,if (!CFE_TIME_Global.Forced2Fly),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+100,cfe/modules/time/fsw/src/cfe_time_tone.c,1182,if (CFE_TIME_Global.OneHzDirection == CFE_TIME_AdjustDirection_ADD),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+101,cfe/modules/time/fsw/src/cfe_time_tone.c,321,if (CFE_TIME_Global.ClockSource == CFE_TIME_SourceSelect_INTERNAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+102,apps/lc/fsw/src/lc_cmds.c,90,if ((Payload->UpdateAge != 0) && (ValidSampleCmd)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+103,apps/sbn/modules/protocol/dtn/fsw/src/sbn_dtn_if.c,177,"if (bp_receive(NetData->SAP, &Delivery, TimeoutSecs) < 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+104,cfe/modules/time/fsw/src/cfe_time_task.c,777,if ((CommandPtr->ToneSource == CFE_TIME_ToneSignalSelect_PRIMARY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+105,cfe/modules/time/fsw/src/cfe_time_utils.c,704,if (Reference->ClockSetState == CFE_TIME_SetState_WAS_SET),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+106,cfe/modules/es/fsw/src/cfe_es_syslog.c,369,if (BufferSize > (CFE_TIME_PRINTED_STRING_SIZE + 2)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+107,apps/sc/fsw/src/sc_utils.c,161,if (Result == CFE_TIME_A_GT_B),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+108,apps/sc/unit-test/sc_loads_tests.c,197,if (LastUsableWord > BufEntryWords),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+109,cfe/modules/tbl/fsw/src/cfe_tbl_load.c,848,if (ValidationFunc == NULL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+110,osal/src/ut-stubs/utstub-helpers.c,82,if (StatePtr->LastIssueNumber < ((8 * sizeof(StatePtr->ValidBits)) - 1)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+111,cfe/modules/time/fsw/src/cfe_time_api.c,213,if (CFE_TIME_Global.ClockSource == CFE_TIME_SourceSelect_INTERNAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+112,cfe/modules/core_api/ut-stubs/src/cfe_time_handlers.c,101,"if (UT_Stub_CopyToLocal(UT_KEY(CFE_TIME_Add), (uint8 *)&Result, sizeof(Result)) < sizeof(Result))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+113,apps/cf/fsw/src/cf_cmd.c,516,if (count != 0 && ctxt.use_ts_eid && ctxt.ga.ValidCount == 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+114,cfe/modules/sb/fsw/src/cfe_sb_priv.c,570,else if (Timeout == CFE_SB_PEND_FOREVER),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+115,psp/fsw/generic-qnx/src/cfe_psp_start.c,395,if (CFE_PSP_ReservedMemoryMap.BootPtr->ValidityFlag == CFE_PSP_BOOTRECORD_VALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+116,cfe/modules/time/fsw/src/cfe_time_task.c,662,if (CommandPtr->ClockState == CFE_TIME_ClockState_INVALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+117,cfe/modules/es/fsw/src/cfe_es_task.c,1736,if (ValidHandle),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+118,cfe/modules/time/fsw/src/cfe_time_dispatch.c,133,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SubDelayCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+119,cfe/modules/time/fsw/src/cfe_time_tone.c,814,if (NextState->ClockFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+120,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,206,"if (OS_TimeGetTotalSeconds(OS_TimeSubtract(CurrentTime, Peer->LastRecv)) > SBN_UDP_PEER_TIMEOUT)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+121,cfe/modules/time/fsw/src/cfe_time_dispatch.c,116,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SetSignalCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+122,cfe/modules/time/fsw/src/cfe_time_tone.c,700,if (result == CFE_TIME_EQUAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+123,apps/ds/fsw/src/ds_file.c,811,if (Result == sizeof(CFE_TIME_SysTime_t)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+124,cfe/modules/time/fsw/src/cfe_time_dispatch.c,192,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SubOneHzAdjustmentCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+125,apps/sbn/modules/protocol/tcp/fsw/src/sbn_tcp_if.c,118,if (!ValidatePtr || ValidatePtr == Colon + 1),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+126,osal/src/os/posix/src/os-impl-queues.c,239,} while (timeout != OS_CHECK && sizeCopied < 0 && errno == EINTR);,015aaa342a14c4737b507d67cc16f94dc2cf5f68
+127,cfe/modules/tbl/fsw/src/cfe_tbl_internal.c,1247,"if (!CFE_TBL_ValidationResultIsMatch(ResultPtr, ValId))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+128,apps/lc/fsw/src/lc_watch.c,296,if ((Timestamp.Seconds == 0) && (Timestamp.Subseconds == 0)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+129,psp/fsw/pc-linux/src/cfe_psp_start.c,402,else if (CFE_PSP_ReservedMemoryMap.BootPtr->ValidityFlag == CFE_PSP_BOOTRECORD_INVALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+130,cfe/modules/time/fsw/src/cfe_time_tone.c,1359,if (CFE_TIME_Global.IsToneGood),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+131,cfe/modules/time/fsw/src/cfe_time_tone.c,808,if (CFE_TIME_Global.ClockSource == CFE_TIME_SourceSelect_INTERNAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+132,cfe/modules/time/fsw/src/cfe_time_dispatch.c,178,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SubAdjustCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+133,cfe/modules/time/fsw/src/cfe_time_tone.c,898,if (CFE_TIME_Global.PendingState == CFE_TIME_ClockState_INVALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+134,cfe/modules/time/fsw/src/cfe_time_dispatch.c,164,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SetLeapSecondsCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+135,cfe/modules/time/fsw/src/cfe_time_utils.c,706,if (Reference->ClockFlyState == CFE_TIME_FlywheelState_NO_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+136,psp/fsw/generic-qnx/src/cfe_psp_start.c,399,else if (CFE_PSP_ReservedMemoryMap.BootPtr->ValidityFlag == CFE_PSP_BOOTRECORD_INVALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+137,cfe/modules/sb/fsw/src/cfe_sb_priv.c,566,else if (Timeout == CFE_SB_POLL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+138,apps/ds/fsw/src/ds_dispatch.c,240,"if (DS_VerifyLength(BufPtr, sizeof(DS_SetDestAgeCmd_t), DS_AGE_CMD_ERR_EID, ""DEST AGE""))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+139,cfe/modules/time/fsw/src/cfe_time_dispatch.c,143,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SetTimeCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+140,cfe/modules/es/fsw/src/cfe_es_appctrl.c,450,if (AppPtr->ControlReq.AppTimerMsec > ElapsedTime),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+141,cfe/modules/time/fsw/src/cfe_time_api.c,269,if (CFE_TIME_Global.IsToneGood == true),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+142,cfe/modules/time/fsw/src/cfe_time_api.c,248,if (CFE_TIME_Global.OneHzDirection == CFE_TIME_AdjustDirection_ADD),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+143,cfe/modules/time/fsw/src/cfe_time_tone.c,377,if ((Reference.ClockSetState == CFE_TIME_SetState_WAS_SET),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+144,cfe/modules/es/fsw/src/cfe_es_generic_pool.c,657,if (ValidationErrorCountBuf != NULL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+145,cfe/modules/time/fsw/src/cfe_time_tone.c,925,if (NextState->ClockFlyState == CFE_TIME_FlywheelState_IS_FLY),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+146,osal/src/ut-stubs/utstub-helpers.c,146,if ((StatePtr->ValidBits[checkidx >> 3] & ObjMask) != 0),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+147,cfe/modules/time/fsw/src/cfe_time_tone.c,987,if (((Elapsed.Seconds == 1) && (Elapsed.Subseconds < CFE_TIME_Global.ToneOverLimit)),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+148,cfe/modules/time/fsw/src/cfe_time_tone.c,693,if (result == CFE_TIME_EQUAL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+149,cfe/modules/time/fsw/src/cfe_time_dispatch.c,150,"if (CFE_TIME_VerifyCmdLength(&SBBufPtr->Msg, sizeof(CFE_TIME_SetMETCmd_t)))",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+150,osal/src/os/posix/src/os-impl-binsem.c,417,"else if (pthread_cond_timedwait(&(sem->cv), &(sem->id), timeout) == ETIMEDOUT)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+151,psp/fsw/modules/timebase_posix_clock/cfe_psp_timebase_posix_clock.c,85,"if (clock_gettime(CFE_PSP_TIMEBASE_REF_CLOCK, &now) != 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+152,cfe/modules/time/fsw/src/cfe_time_tone.c,911,if (CFE_TIME_Global.PendingState == CFE_TIME_ClockState_FLYWHEEL),015aaa342a14c4737b507d67cc16f94dc2cf5f68
+153,psp/fsw/modules/timebase_posix_clock/cfe_psp_timebase_posix_clock.c,108,"if (clock_gettime(CFE_PSP_TIMEBASE_REF_CLOCK, &now) != 0)",015aaa342a14c4737b507d67cc16f94dc2cf5f68
+154,cfe/modules/time/fsw/src/cfe_time_utils.c,768,else if (NewState == CFE_TIME_ClockState_VALID),015aaa342a14c4737b507d67cc16f94dc2cf5f68

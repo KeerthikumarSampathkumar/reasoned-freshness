@@ -1,0 +1,1243 @@
+order,path,line,code,commit
+1,src/modules/land_detector/LandDetector.cpp,85,if (_parameter_update_sub.updated() || (_land_detected.timestamp == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+2,src/modules/sensors/data_validator/DataValidatorGroup.cpp,292,"((flags & DataValidator::ERROR_FLAG_STALE_DATA) ? "" STALE"" : """"),",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+3,platforms/nuttx/src/px4/nxp/s32k3xx/io_pins/io_timer.c,497,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+4,src/modules/ekf2/EKF2.cpp,1377,_estimator_event_flags_pub.get().timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+5,src/drivers/rc_input/RCInput.cpp,569,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+6,src/modules/ekf2/EKF2.cpp,2197,yaw_est_test_data.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+7,src/drivers/gnss/septentrio/septentrio.cpp,1622,if (time_started + timeout * 1000 < hrt_absolute_time()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+8,src/drivers/wind_sensor/ft_technologies/ft7_technologies.cpp,251,if (!valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+9,src/modules/ekf2/EKF2.cpp,1526,innovations.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+10,platforms/nuttx/src/canbootloader/arch/nxp/s32k14x/drivers/can/driver.c,300,if (timer_expired(timeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+11,src/modules/mavlink/streams/ESC_STATUS.hpp,134,if ((esc.timestamp != 0) && (esc.timestamp + ESC_TIMEOUT) > now) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+12,src/modules/commander/ModeManagement.cpp,330,if (_modes.valid(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+13,platforms/nuttx/src/px4/stm/stm32_common/dshot/dshot.c,432,if (timer->bidirectional && (hrt_absolute_time() > ESC_BOOT_DELAY_US)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+14,src/drivers/imu/murata/zeroone_sch16t/ZEROONE_SCH16T.cpp,472,while (timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+15,src/modules/commander/HealthAndArmingChecks/checks/gnssRedundancyCheck.cpp,60,if (status_valid && (status.device_ids[i] == gnss.device_id) && status.healthy[i]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+16,src/modules/navigator/navigator_main.cpp,1284,if (hrt_elapsed_time(&_last_geofence_check) > GEOFENCE_CHECK_INTERVAL_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+17,src/drivers/optical_flow/paa3905/PAA3905.cpp,216,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+18,src/drivers/uavcan/sensors/gnss.cpp,653,if (now < _rtcm_pending.msg.timestamp + 5_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+19,src/modules/vtol_att_control/vtol_type.cpp,121,if (_tecs_status->timestamp < _trans_finished_ts) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+20,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,945,"if (Time_CheckTimeoutMSec(&start, data->Timeout_ms)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+21,src/modules/vtol_att_control/standard.cpp,115,if ((now > _mc_virtual_att_sp->timestamp + 1_s) || (now > _fw_virtual_att_sp->timestamp + 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+22,src/modules/commander/ModeManagement.cpp,756,if (_modes.valid(nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+23,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,157,if (_airspeed_sp.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+24,src/modules/muorb/apps/uORBAppsProtobufChannel.cpp,216,while ((! test_flag) && (timeout--)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+25,src/modules/mavlink/mavlink_ulog.cpp,272,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+26,src/drivers/magnetometer/isentek/ist8308/IST8308.cpp,130,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+27,src/modules/mc_nn_control/RescaleActionTest.cpp,190,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+28,src/lib/perf/perf_counter.cpp,346,if (elapsed >= 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+29,src/lib/rc/dsm.cpp,884,if (now > channel_buffer[i].last_seen + 50 * 1000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+30,src/lib/collision_prevention/CollisionPrevention.cpp,218,if ((now > _obstacle_map_body_frame.timestamp + TIMEOUT_HOLD_US) &&,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+31,platforms/nuttx/src/px4/stm/stm32_common/bitbang_uart/bitbang_uart.cpp,230,if (uart.tx_busy.load() && hrt_absolute_time() >= uart.tx_deadline) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+32,src/modules/load_mon/LoadMon.cpp,266,if (system_load.tasks[_stack_task_index].valid && (system_load.tasks[_stack_task_index].tcb->pid > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+33,src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50_Calibration.cpp,97,if (hrt_elapsed_time(&wait_start) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+34,src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50.cpp,206,if (hrt_absolute_time() < 1_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+35,src/drivers/magnetometer/qmc5883p/QMC5883P.cpp,156,if (hrt_elapsed_time(&_reset_timestamp) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+36,src/drivers/optical_flow/paa3905/PAA3905.cpp,790,if (elapsed_last_write < TIME_TSWW_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+37,src/modules/navigator/mission_route_projection.cpp,1005,if (!request.vehicle_position.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+38,src/modules/mavlink/mavlink_main.cpp,1711,if (hrt_elapsed_time(&_rstatus.timestamp) > (_param_mav_radio_tout.get() * 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+39,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,577,if (_raw_accel_mean.valid() && _raw_gyro_mean.valid(),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+40,boards/corvon/743v1/src/led.c,107,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+41,src/modules/flight_mode_manager/tasks/AutoFollowTarget/FlightTaskAutoFollowTarget.cpp,357,if (!PX4_ISFINITE(_dist_to_bottom) && _sub_home_position.get().valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+42,src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp,575,if (!_estimator_sensor_bias_sub.copy(&bias) || (hrt_elapsed_time(&bias.timestamp) >= 30_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+43,src/modules/navigator/takeoff.cpp,301,if (rep->current.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+44,src/modules/mavlink/streams/MANUAL_INPUT_STATUS.hpp,69,if (manual_control_setpoint.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+45,src/lib/mixer_module/actuator_test.cpp,71,if (actuator_test.timeout_ms > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+46,src/modules/mavlink/mavlink_receiver.cpp,1438,if (home_position.valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+47,src/modules/navigator/DetectAndAvoid/detect_and_avoid.cpp,248,if (report.timestamp == 0 || report.timestamp > now) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+48,src/modules/navigator/mission_base.cpp,1022,if (pos_sp_triplet->current.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+49,src/drivers/camera_trigger/camera_trigger.cpp,819,if ((trig->_last_trigger_timestamp > 0) && (now < trig->_last_trigger_timestamp + static_cast<hrt_abstime>(trig->_min_interval * 1000))) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+50,src/drivers/rc/sbus_rc/SbusRc.cpp,264,if (!rc_updated && (hrt_elapsed_time(&_timestamp_last_signal) > 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+51,src/modules/navigator/mission_route_projection.cpp,959,if (!segment_bounds.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+52,src/modules/commander/Commander.cpp,2186,if ((now >= _vehicle_status.timestamp + 500_ms) || _status_changed || nav_state_or_failsafe_changed,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+53,src/lib/mixer_module/functions/FunctionManualRC.hpp,58,if (manual_control_setpoint.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+54,src/modules/sensors/vehicle_airspeed/VehicleAirspeed.cpp,138,if ((_sample_count > 0) && (hrt_elapsed_time(&_last_publish) >= kPublishInterval)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+55,src/modules/commander/failsafe/framework.cpp,314,if (!_actions[i].valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+56,src/modules/mavlink/mavlink_receiver.cpp,3578,if (hrt_elapsed_time(&_vte_en_invalid_warn_last) > 20_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+57,src/drivers/imu/invensense/icm20689/ICM20689.cpp,184,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+58,src/modules/ekf2/EKF/estimator_interface.cpp,463,if (_ranging_beacon_buffer == nullptr || !_ranging_beacon_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+59,src/drivers/imu/st/lsm6dsv/LSM6DSV.cpp,396,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+60,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,374,if (timestamp_sample > _last_publication_timestamp[instance] + interval_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+61,src/modules/navigator/loiter.cpp,162,if (reference_setpoint.valid && reference_setpoint.type == position_setpoint_s::SETPOINT_TYPE_LOITER,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+62,platforms/nuttx/src/px4/common/SerialImpl.cpp,356,while ((total_bytes_read < (int) character_count) && (hrt_elapsed_time(&start_time_us) < timeout_us)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+63,src/drivers/cyphal/Actuators/EscClient.hpp,262,if (_esc_status.esc[index].timestamp > 0 && now - _esc_status.esc[index].timestamp < 1200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+64,src/drivers/imu/invensense/mpu6500/MPU6500.cpp,296,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+65,src/drivers/gnss/septentrio/septentrio.cpp,1587,} while (timeout_time > hrt_absolute_time());,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+66,src/drivers/imu/invensense/icm40609d/ICM40609D.cpp,153,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+67,src/modules/navigator/mission_route_planner.cpp,721,if (!validRtlRequest(request)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+68,src/modules/ekf2/EKF2Selector.cpp,689,if (updated || !_instance[_selected_instance].healthy.get_state()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+69,src/drivers/imu/murata/sch16t/SCH16T.cpp,91,if (hrt_absolute_time() < POWER_ON_TIME) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+70,src/modules/ekf2/EKF2.cpp,1712,variances.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+71,src/modules/rc_update/rc_update.cpp,680,if (switches_changed || (hrt_elapsed_time(&_manual_switches_last_publish.timestamp) >= 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+72,src/drivers/rc/dsm_rc/DsmRc.cpp,308,if (!rc_updated && !_armed && (hrt_elapsed_time(&_timestamp_last_signal) > 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+73,platforms/nuttx/src/px4/stm/stm32_common/io_pins/io_timer.c,333,if (validate_timer_index(timer) < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+74,platforms/nuttx/src/px4/stm/stm32_common/bitbang_uart/bitbang_uart.cpp,521,if (hrt_absolute_time() >= deadline) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+75,src/drivers/hiwonder_emm/HiwonderEMM.cpp,245,const float dt = (_last_encoder_timestamp > 0) ? static_cast<float>(now - _last_encoder_timestamp) * 1e-6f : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+76,src/modules/vision_target_estimator/Position/VTEPosition.cpp,672,if (!_target_gps_vel.valid || !isMeasRecent(_target_gps_vel.timestamp)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+77,src/modules/replay/ReplayEkf2.cpp,214,if (_last_sensor_combined_timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+78,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,885,if (_gyro_learned_calibration[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+79,src/modules/mavlink/open_drone_id_translations.cpp,226,} else if (elapsed < 800_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+80,src/drivers/imu/nxp/fxos8701cq/FXOS8701CQ.cpp,342,if (hrt_elapsed_time(&_last_temperature_update) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+81,src/modules/commander/airspeed_calibration.cpp,229,if (hrt_elapsed_time(&sensor_started) > 90_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+82,platforms/posix/src/px4/common/SerialImpl.cpp,349,while ((total_bytes_read < (int) character_count) && (hrt_elapsed_time(&start_time_us) < timeout_us)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+83,src/drivers/gnss/septentrio/septentrio.cpp,1477,_sensor_gnss_relative.position[1] = valid ? -static_cast<float>(vector.delta_east) : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+84,src/modules/navigator/precland.cpp,159,if (_target_yaw_valid && ((hrt_elapsed_time(&_last_target_yaw_update) / 1e6f) > _param_pld_btout.get())) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+85,src/modules/mavlink/streams/GNSS_INTEGRITY.hpp,90,if ((hrt_elapsed_time(&sensor_gnss_status.timestamp) < 3_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+86,src/modules/logger/watchdog.cpp,150,if (system_load.tasks[watchdog_data.logger_main_task_index].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+87,src/drivers/gnss/septentrio/septentrio.cpp,1476,_sensor_gnss_relative.position[0] = valid ? -static_cast<float>(vector.delta_north) : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+88,src/modules/commander/ModeManagement.cpp,978,if (_modes.valid(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+89,src/modules/ekf2/EKF2Selector.cpp,319,if (_attitude_last.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+90,src/drivers/magnetometer/qmc5883p/QMC5883P.cpp,134,if (hrt_elapsed_time(&_reset_timestamp) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+91,src/drivers/telemetry/frsky_telemetry/frsky_data.cpp,214,if (gpos.timestamp != 0 && hrt_absolute_time() < gpos.timestamp + 20000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+92,src/modules/mc_raptor/mc_raptor.cpp,752,if (!timeout_message_sent) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+93,src/modules/navigator/DetectAndAvoid/detect_and_avoid.cpp,256,if (local_age > timeout_us || (source_age + local_age > timeout_us)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+94,src/modules/mavlink/open_drone_id_translations.cpp,214,} else if (elapsed < 400_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+95,src/modules/ekf2/EKF/estimator_interface.cpp,177,if (_gps_buffer == nullptr || !_gps_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+96,src/modules/vision_target_estimator/tasks/PrecLandTask.cpp,121,if (_pos_sp_triplet_buffer.current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+97,src/drivers/magnetometer/isentek/ist8308/IST8308.cpp,212,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+98,src/modules/commander/ModeManagement.cpp,924,if (got_setpoint || (landed && _last_setpoint_time != 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+99,src/modules/mavlink/streams/POSITION_TARGET_GLOBAL_INT.hpp,104,if (_lpos_sp_sub.copy(&lpos_sp) && (lpos_sp.timestamp > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+100,src/drivers/magnetometer/vtrantech/vcm1193l/VCM1193L.cpp,217,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+101,src/modules/navigator/mission_block.cpp,970,if (setpoint->valid && setpoint->type == position_setpoint_s::SETPOINT_TYPE_POSITION) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+102,src/drivers/uavcan/remoteid.cpp,257,if (_vehicle_air_data_sub.copy(&vehicle_air_data) && (hrt_elapsed_time(&vehicle_air_data.timestamp) < 10_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+103,src/modules/mavlink/open_drone_id_translations.cpp,229,} else if (elapsed < 900_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+104,platforms/nuttx/src/px4/common/print_load.cpp,190,if (!system_load.tasks[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+105,src/modules/ekf2/EKF2.cpp,2175,status_flags.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+106,src/lib/drivers/iim4265x/IIM4265X.cpp,698,"if (ProcessTemperature(buffer.f, valid_samples)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+107,src/modules/navigator/mission_block.cpp,302,if (curr_sp->valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+108,src/drivers/cyphal/NodeManager.cpp,181,if (hrt_elapsed_time(&_register_request_last) >= hrt_abstime(2 *,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+109,src/modules/spacecraft/SpacecraftPositionControl/SpacecraftPositionControl.cpp,247,if ((_setpoint.timestamp < _time_position_control_enabled),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+110,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,388,if (_notify_clipping && _accel_calibration.enabled() && (hrt_elapsed_time(&_last_accel_clipping_notify_time) > 3_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+111,platforms/nuttx/src/px4/stm/stm32_common/adc/adc.cpp,181,if ((hrt_absolute_time() - now) > 500) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+112,src/drivers/actuators/voxl_esc/voxl_esc.cpp,1566,if (_current_cmd.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+113,src/modules/ekf2/EKF2SelectorTest.cpp,179,while ((_now - start < timeout) && (primaryInstance() != instance)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+114,src/drivers/imu/bosch/bmi055/BMI055_Accelerometer.cpp,118,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+115,src/modules/navigator/navigator_main.cpp,1663,if (landing_status.timestamp > _pos_sp_triplet.timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+116,src/drivers/tone_alarm/ToneAlarm.cpp,111,if (tune_control.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+117,src/modules/commander/airspeed_calibration.cpp,115,if (hrt_elapsed_time(&calibration_started) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+118,src/modules/mavlink/streams/UTM_GLOBAL_POSITION.hpp,172,if (vehicle_status.timestamp > 0 && land_detected.timestamp > 0,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+119,src/drivers/uavcan/libdronecan/libuavcan/src/transport/uc_can_io.cpp,148,if (p->isExpired(timestamp)),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+120,src/drivers/uwb/uwb_sr150/uwb_sr150.cpp,178,if (hrt_absolute_time() > 5 * 1000 * 1000LL && _consecutive_fail_count < 5) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+121,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,610,} else if ((vehicle_gnss.timestamp > _calibration_t_first + 2 * kLpfWindow) && PX4_ISFINITE(_baro_gnss_offset_t1)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+122,src/modules/rc_update/rc_update.cpp,525,if (rc_updated || (hrt_elapsed_time(&_last_manual_control_input_publish) > 300_ms)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+123,src/modules/flight_mode_manager/tasks/AutoFollowTarget/follow_target_estimator/TargetEstimator.cpp,291,"if (measurement_can_be_fused(vel_measured, _vel_measurement_old, _last_velocity_fusion_timestamp,",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+124,src/lib/drivers/iim4265x/IIM4265X.cpp,211,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+125,src/modules/gyro_calibration/GyroCalibration.cpp,166,if ((_gyro_last_update[gyro] != 0) && (hrt_elapsed_time(&_gyro_last_update[gyro]) > 100_ms)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+126,src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp,382,if (_long_configuration.timestamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+127,src/modules/ekf2/EKF/aid_sources/fake_pos_control.cpp,89,} else if ((_control_status.flags.fake_pos || _control_status.flags.valid_fake_pos) && isHorizontalAidingActive()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+128,src/drivers/uavcan/uavcan_drivers/posix/include/uavcan_posix/basic_file_server_backend.hpp,299,if (pi && !pi->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+129,platforms/nuttx/src/canbootloader/include/timer.h,412,if (elapsed > reload) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+130,src/modules/navigator/loiter.cpp,78,if (_navigator->get_reposition_triplet()->current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+131,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,303,if (_accel_mean_interval_us.valid() && (_accel_mean_interval_us.count() % 10 == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+132,src/drivers/uavcan/libdronecan/libuavcan/src/transport/uc_transfer_receiver.cpp,234,if (!validate(frame)),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+133,src/modules/ekf2/EKF2.cpp,1940,bias.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+134,src/drivers/imu/bosch/bmi270/BMI270.cpp,294,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+135,src/drivers/transponder/sagetech_mxs/sg_sdk/sgDecodeSVR.c,180,if (svr->validity.airSpeed) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+136,src/modules/mavlink/mavlink_receiver.cpp,4358,if (t > last_send_update + timeout * 1000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+137,src/drivers/magnetometer/akm/ak09940a/AK09940A.cpp,154,if (hrt_elapsed_time(&_reset_timestamp) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+138,src/drivers/actuators/vertiq_io/vertiq_telemetry_manager.cpp,137,if (got_reply || timed_out) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+139,platforms/nuttx/src/px4/common/SerialImpl.cpp,233,if (!validatePort(_port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+140,src/modules/sensors/vehicle_gps_position/VehicleGPSPosition.cpp,257,if (pps_timestamp != gnss_output.receiver.timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+141,src/drivers/gps/gps.cpp,1891,if (Serial::validatePort(device_name)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+142,src/drivers/distance_sensor/ptgl100/PTGL100.cpp,314,if (_last_measurement_reply == 0 || hrt_elapsed_time(&_last_measurement_reply) >= RETRY_INTERVAL) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+143,src/modules/vision_target_estimator/Orientation/VTEOrientation.cpp,302,if (timestamp == 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+144,src/modules/camera_feedback/CameraFeedback.cpp,138,if (_gimbal_sub.copy(&gimbal) && (hrt_elapsed_time(&gimbal.timestamp) < 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+145,src/modules/commander/ModeManagement.cpp,674,if (_modes.valid(returned_nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+146,src/lib/gnss/correction_injector.cpp,251,if (chunk.device_id != _config.own_device_id && hrt_elapsed_time(&chunk.timestamp) < kSourceTimeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+147,platforms/nuttx/src/canbootloader/arch/stm/stm32f7/drivers/can/driver.c,154,} while (!(msr ^ last_msr) && !timer_ref_expired(ab_ref));,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+148,src/modules/commander/failsafe/framework.cpp,475,if (cur_action.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+149,src/modules/commander/ModeManagement.cpp,902,_last_setpoint_time = new_config ? now : 0;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+150,src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp,269,if (_sub_airdata.get().timestamp != _timeStampLastBaro) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+151,src/lib/motor_failure_detector/MotorFailureDetector.hpp,95,Failure failure(int i) const { return validIndex(i) ? _failure[i] : Failure::None; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+152,src/modules/ekf2/EKF2Selector.cpp,373,if (_local_position_last.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+153,src/drivers/imu/invensense/mpu6000/MPU6000.cpp,153,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+154,src/modules/ekf2/EKF/ekf_helper.cpp,932,"if (_control_status.flags.valid_fake_pos && isRecent(_aid_src_fake_pos.time_last_fuse, _params.no_aid_timeout_max)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+155,src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50_Calibration.cpp,155,if (hrt_elapsed_time(&cal_start) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+156,src/drivers/imu/invensense/icm20602/ICM20602.cpp,566,"if (ProcessAccel(timestamp_sample, buffer.f, valid_samples)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+157,src/drivers/imu/bosch/bmi088/BMI088_Gyroscope.cpp,139,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+158,src/modules/commander/failure_detector/FailureDetector.cpp,233,"? math::min((lpos.timestamp - _alt_loss_timestamp_prev) * 1e-6f, 1.f) : 0.f;",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+159,platforms/nuttx/src/px4/common/SerialImpl.cpp,497,if (validatePort(port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+160,src/drivers/uavcannode/UavcanNode.cpp,789,if (_bootloader_update_time != 0 && hrt_absolute_time() >= _bootloader_update_time) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+161,src/drivers/magnetometer/qmc5883p/QMC5883P.cpp,228,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+162,src/modules/land_detector/MulticopterLandDetector.cpp,109,if (hte.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+163,src/drivers/uavcan/uavcan_drivers/socketcan/driver/src/thread.cpp,58,"if (clock_gettime(CLOCK_REALTIME, &abstime) == 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+164,src/modules/sensors/voted_sensors_update.cpp,250,if (ekfSelectsImu() && ((_selection.timestamp != 0) || (_sensor_selection_sub.updated()))) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+165,src/drivers/imu/invensense/icm40609d/ICM40609D.cpp,274,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+166,src/drivers/imu/bosch/bmi055/BMI055_Accelerometer.cpp,151,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+167,src/modules/commander/failure_detector/FailureDetector.cpp,170,if (attitude.timestamp < attitude_setpoint.timestamp + 500_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+168,src/drivers/cyphal/Actuators/EscClient.hpp,95,if (hrt_absolute_time() > _previous_pub_time + READINESS_PUBLISH_PERIOD) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+169,src/drivers/uavcan/remoteid.cpp,190,if (hrt_elapsed_time(&_vehicle_status.get().timestamp) < 10_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+170,src/modules/navigator/mission_base.cpp,544,if (!triplet->previous.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+171,src/drivers/dshot/DShotTelemetry.cpp,291,if (elapsed < 800) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+172,src/lib/parameters/flashparams/flashfs32.c,587,while (pmagic < pe && !valid_magic(pmagic)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+173,src/modules/vision_target_estimator/VisionTargetEst.cpp,474,if (attitude.timestamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+174,src/drivers/magnetometer/akm/ak09916/AK09916.cpp,168,if (hrt_elapsed_time(&_reset_timestamp) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+175,src/modules/mavlink/streams/STATUSTEXT.hpp,80,if (hrt_elapsed_time(&mavlink_log.timestamp) < 5_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+176,src/modules/mavlink/streams/AVAILABLE_MODES.hpp,171,if ((1u << nav_state) & vehicle_status.valid_nav_states_mask) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+177,src/modules/control_allocator/VehicleActuatorEffectiveness/RpmControl.cpp,79,if (_rpm_invalid || timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+178,platforms/nuttx/src/bootloader/common/lib/uart.c,124,if (timeout-- == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+179,src/drivers/barometer/invensense/icp101xx/ICP101XX.cpp,127,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+180,src/modules/mc_raptor/mc_raptor.cpp,650,if (!timeout_message_sent) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+181,src/drivers/ins/vectornav/VectorNav.cpp,754,if ((time_configured_us != 0) && (hrt_elapsed_time(&time_last_valid_imu_us) > 5_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+182,platforms/nuttx/src/px4/nxp/imx9/io_pins/io_timer.c,265,if (validate_timer_index(timer) < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+183,src/drivers/uavcan/beep.cpp,74,if (_tune.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+184,boards/modalai/voxl2/src/drivers/qurt/mavlink_rc_in/mavlink_rc_in.cpp,142,if ((timestamp - last_heartbeat_timestamp) > 1000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+185,src/drivers/uavcan/sensors/safety_button.cpp,74,if (hrt_elapsed_time(&_start_timestamp) > 2_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+186,src/modules/commander/HealthAndArmingChecks/escChecksTest.cpp,106,esc_status.esc[i].timestamp = (i == stale_index) ? esc_status.timestamp - age : esc_status.timestamp;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+187,src/drivers/imu/bosch/bmi088/BMI088_Accelerometer.cpp,141,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+188,src/modules/mc_autotune_attitude_control/mc_autotune_attitude_control.cpp,180,if (hrt_elapsed_time(&_last_publish) > _publishing_dt_hrt || _last_publish == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+189,src/modules/replay/ReplayEkf2.cpp,329,while (sub.next_timestamp <= timestamp && sub.orb_meta) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+190,src/lib/dataman_client/DatamanClient.cpp,131,"if (0 == memcmp(&(request.timestamp), &(response.data), sizeof(hrt_abstime))) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+191,src/drivers/magnetometer/isentek/ist8308/IST8308.cpp,151,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+192,platforms/common/uORB/uORB.cpp,401,if (topic_timestamp != 0 && timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+193,src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp,632,if (svr.validity.airSpeed) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+194,src/modules/ekf2/EKF2.cpp,2083,msg.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+195,src/modules/ekf2/EKF2.cpp,1329,bias.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+196,src/modules/navigator/mission_route_projection.cpp,630,if (!projection_segment.valid() || projection_segment.isLoop()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+197,src/drivers/gnss/septentrio/septentrio.cpp,466,if (!valid_chosen_baud_rate) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+198,src/drivers/voxl2_io/voxl2_io.cpp,452,if (valid_chans == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+199,src/drivers/rc/dsm_rc/DsmRc.cpp,277,if (valid_chans == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+200,src/lib/cdev/posix/cdev_platform.cpp,420,} else if (timeout < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+201,src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp,285,if ((gyro.device_id == 0) || (time_now_us > gyro.timestamp + 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+202,src/modules/commander/ModeManagement.cpp,175,if (new_mode_idx != -1 && !_modes[new_mode_idx].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+203,platforms/nuttx/src/px4/nxp/s32k1xx/io_pins/io_timer.c,278,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+204,platforms/nuttx/src/canbootloader/uavcan/main.c,956,if (common->crc.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+205,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,445,"((flags & DataValidator::ERROR_FLAG_TIMEOUT) ? "" TIMEOUT"" : """"),",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+206,src/modules/sensors/voted_sensors_update.cpp,323,if (!ekfSelectsImu() || (_selection.timestamp == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+207,src/lib/collision_prevention/CollisionPrevention.cpp,140,if (getElapsedTime(&obstacle_distance.timestamp) < RANGE_STREAM_TIMEOUT_US && obstacle_distance.increment > 0.f) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+208,src/modules/commander/esc_calibration.cpp,118,if (now > (timeout_start + 1_s) && (battery_status_sub.get().current_a > current_before_calibration + 1.f)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+209,src/drivers/imu/invensense/iam20680hp/IAM20680HP.cpp,184,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+210,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,444,"((flags & DataValidator::ERROR_FLAG_STALE_DATA) ? "" STALE"" : """"),",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+211,platforms/nuttx/src/canbootloader/arch/stm/stm32f4/drivers/can/driver.c,464,if (timeout < 1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+212,platforms/nuttx/src/px4/common/cpuload.cpp,204,if (task.valid && task.tcb && task.tcb->pid == tcb->pid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+213,src/drivers/magnetometer/akm/ak09940a/AK09940A.cpp,257,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+214,src/drivers/imu/invensense/icm20948/ICM20948_I2C_Passthrough.cpp,136,if (hrt_elapsed_time(&_reset_timestamp) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+215,src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp,376,if (_lateral_configuration.timestamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+216,src/lib/gnss/rtcm.cpp,76,if (_active_sequence.active && (_active_sequence.timestamp != 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+217,src/drivers/imu/bosch/bmi270/BMI270.cpp,363,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+218,src/modules/rc_update/rc_update.cpp,292,if (getChannelIndex(Function(Function::Param1 + i)) < 0 || !_rc_parameter_map.valid[i]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+219,platforms/common/uORB/uORB_tests/uORBTest_UnitTest.cpp,529,if (last_time[orb_data_next] >= msg.timestamp && last_time[orb_data_next] != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+220,src/modules/attitude_estimator_q/attitude_estimator_q_main.cpp,350,if (_vel_prev_timestamp != 0 && lpos.timestamp != _vel_prev_timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+221,src/modules/ekf2/EKF2.cpp,1874,odom.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+222,src/drivers/transponder/sagetech_mxs/sg_sdk/sgDecodeSVR.c,155,if (svr->validity.position) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+223,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,833,if (_accel_learned_calibration[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+224,src/modules/vision_target_estimator/Position/VTEPosition.cpp,488,"if (!getOffsetUavVel(_uav_gps_vel.timestamp, initial_uav_velocity)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+225,src/drivers/cyphal/CanardHandle.cpp,166,if ((0U == ti->tx_deadline_usec) || (ti->tx_deadline_usec > hrt_absolute_time())) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+226,src/drivers/uavcan/uavcan_drivers/socketcan/driver/src/socketcan.cpp,606,"if (poll(pfds, UAVCAN_SOCKETCAN_NUM_IFACES, timeout_usec / 1000) > 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+227,src/modules/ekf2/EKF2Selector.cpp,88,} else if (_instance[old_instance].timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+228,src/modules/mavlink/streams/ALTITUDE.hpp,81,if (air_data.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+229,src/drivers/imu/bosch/bmi055/BMI055_Accelerometer.cpp,235,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+230,src/drivers/imu/invensense/icm42688p/ICM42688P.cpp,679,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+231,src/modules/rc_update/rc_update.cpp,509,if ((input_rc.timestamp_last_signal > _last_timestamp_signal),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+232,src/drivers/uavcannode/UavcanNode.cpp,861,if (up_time && hrt_elapsed_time(&up_time) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+233,src/modules/navigator/mission_route_land_approaches.cpp,99,return result ? (valid_approach_counter > 0) : false;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+234,src/modules/load_mon/LoadMon.cpp,159,if ((now == _last_idle_time_sample) || (total_runtime == _last_idle_time)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+235,src/drivers/imu/invensense/iam20680hp/IAM20680HP.cpp,309,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+236,src/drivers/imu/st/lsm6dsv/LSM6DSV.cpp,409,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+237,platforms/nuttx/src/canbootloader/arch/stm/stm32f7/drivers/can/driver.c,487,if (timeout < 1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+238,src/modules/commander/HealthAndArmingChecks/checks/opticalFlowCheck.cpp,57,if (!valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+239,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,592,if (timestamp_sample >= _last_publication_timestamp[instance] + interval_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+240,src/drivers/magnetometer/isentek/ist8310/IST8310.cpp,95,while (hrt_elapsed_time(&start_time) < 50_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+241,src/modules/px4iofirmware/controls.cpp,429,if (hrt_elapsed_time(&ppm_last_valid_decode) < 200000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+242,src/drivers/rc_input/RCInput.cpp,527,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+243,src/modules/commander/ModeManagement.cpp,954,if (_modes.valid(override_request.source_id)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+244,src/drivers/imu/invensense/icm42605/ICM42605.cpp,187,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+245,src/modules/vision_target_estimator/Position/VTEPosition.cpp,1107,} else if (_local_velocity.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+246,src/drivers/gnss/septentrio/septentrio.cpp,801,} while (timeout_time > hrt_absolute_time());,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+247,src/drivers/hiwonder_emm/HiwonderEMM.cpp,156,if (hrt_elapsed_time(&_last_encoder_poll) >= ENCODER_READ_INTERVAL) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+248,src/modules/mc_nn_control/actions_rescale.hpp,115,"if (!valid_motor_limits(thrust_coeff_raw, min_rpm, max_rpm) || !isfinite(action)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+249,src/modules/navigator/rtl_route.cpp,84,if (follower.plan().valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+250,platforms/nuttx/src/px4/nxp/s32k1xx/io_pins/io_timer.c,530,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+251,platforms/nuttx/src/px4/stm/stm32_common/io_pins/io_timer.c,732,if (validate_timer_index(timer) != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+252,src/drivers/uavcan/sensors/gnss.cpp,434,if (valid_pos_cov) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+253,src/drivers/imu/bosch/bmi088/BMI088_Accelerometer.cpp,280,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+254,platforms/zephyr/src/px4/common/px4_sem.cpp,69,const k_timeout_t timeout = (deadline > now) ? K_USEC(deadline - now) : K_NO_WAIT;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+255,src/drivers/imu/st/lsm303d/LSM303D.cpp,416,if (hrt_elapsed_time(&_mag_last_measure) >= _call_mag_interval) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+256,src/modules/ekf2/EKF2.cpp,1160,status_out.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+257,msg/translation_node/translations/translation_home_position_v2.h,57,msg_older.yaw = msg_newer.valid_attitude ? msg_newer.yaw : NAN;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+258,src/lib/gnss/correction_injector.cpp,243,if (_selected_instance.load() >= 0 && hrt_elapsed_time(&_last_chunk_time) < kSourceTimeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+259,src/drivers/magnetometer/qmc5883l/QMC5883L.cpp,134,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+260,boards/accton-godwit/gfh7/src/led.c,95,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+261,src/drivers/barometer/maiertek/mpc2520/MPC2520.cpp,271,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+262,platforms/nuttx/src/px4/nxp/s32k1xx/adc/adc.cpp,168,if ((hrt_absolute_time() - now) > 10) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+263,src/modules/vtol_att_control/tailsitter.cpp,125,if (now > _mc_virtual_att_sp->timestamp + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+264,src/drivers/imu/invensense/icm20649/ICM20649.cpp,295,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+265,src/drivers/barometer/maiertek/mpc2520/MPC2520.cpp,200,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+266,src/modules/mc_nn_control/RescaleActionTest.cpp,183,valid ? valid_sets++ : rejected_sets++;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+267,src/drivers/imu/invensense/icm45686/ICM45686.cpp,162,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+268,src/drivers/magnetometer/st/iis2mdc/iis2mdc.cpp,61,if (hrt_absolute_time() < 20_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+269,src/modules/sensors/vehicle_gps_position/VehicleGPSPosition.cpp,558,if ((_latest_sample[i].timestamp != 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+270,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,182,if (_climb_rate.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+271,src/modules/commander/ModeManagement.cpp,864,if (_modes.valid(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+272,src/lib/rover_control/RoverControl.cpp,288,if (position_setpoint_triplet.previous.valid && PX4_ISFINITE(position_setpoint_triplet.previous.lat),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+273,src/modules/sensors/vehicle_optical_flow/VehicleOpticalFlow.cpp,439,if ((hrt_elapsed_time(&distance_sensor.timestamp) < 100_ms),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+274,src/lib/motor_failure_detector/MotorFailureDetector.hpp,98,float residualFiltered(int i) const { return validIndex(i) ? _residual_lpf[i].getState() : 0.f; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+275,platforms/nuttx/src/px4/nxp/rt117x/adc/adc.cpp,182,if ((hrt_absolute_time() - now) > 100) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+276,src/drivers/imu/invensense/icm20689/ICM20689.cpp,217,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+277,src/modules/ekf2/EKF2.cpp,1619,test_ratios.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+278,platforms/nuttx/src/px4/nxp/nxp_common/flexio_uart/flexio_uart.c,519,if (timeout_us > 0 && now >= deadline) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+279,src/modules/rover_ackermann/AckermannDriveModes/AckermannAutoMode/AckermannAutoMode.cpp,164,if (!current.valid || !PX4_ISFINITE(current.course)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+280,platforms/common/module_base.cpp,196,} while (!desc.object.load() && ++i < timeout_ms / 2);,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+281,src/modules/commander/accelerometer_calibration.cpp,523,if (attitude_sub.advertised() && attitude_sub.get().timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+282,src/modules/ekf2/EKF2.cpp,1956,states.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+283,src/lib/dataman_client/DatamanClient.cpp,621,if (!success && (timeout > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+284,src/modules/mavlink/streams/GPS2_RAW.hpp,157,} else if (_last_send_ts != 0 && (now = hrt_absolute_time()) > _last_send_ts + kNoGpsSendInterval) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+285,boards/corvon/743v1/src/led.c,95,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+286,src/drivers/imu/analog_devices/adis16607/ADIS16607.cpp,470,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+287,platforms/posix/src/px4/common/lockstep_scheduler/src/lockstep_scheduler.cpp,167,if (result == 0 && timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+288,src/drivers/optical_flow/thoneflow/thoneflow.cpp,261,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+289,src/drivers/magnetometer/isentek/ist8310/IST8310.cpp,145,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+290,src/modules/commander/Commander.cpp,3139,if ((hrt_elapsed_time(&_datalink_last_heartbeat_parachute_system) > 3_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+291,src/modules/mavlink/open_drone_id_translations.cpp,247,} else if (elapsed < 1500_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+292,src/modules/mavlink/streams/EXTENDED_SYS_STATE.hpp,111,if (control_mode.flag_control_auto_enabled && pos_sp_triplet.current.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+293,src/modules/sensors/vehicle_optical_flow/RingBuffer.hpp,83,if (timestamp >= _buffer[index].time_us && timestamp < _buffer[index].time_us + (uint64_t)100'000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+294,src/drivers/tone_alarm/ToneAlarm.cpp,208,if ((_next_note_time != 0) && (hrt_absolute_time() < _next_note_time)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+295,src/drivers/imu/analog_devices/adis16448/ADIS16448.cpp,236,if (hrt_elapsed_time(&_reset_timestamp) < 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+296,src/lib/collision_prevention/CollisionPrevention.cpp,119,if ((getElapsedTime(&distance_sensor.timestamp) < RANGE_STREAM_TIMEOUT_US) &&,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+297,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,333,if (timestamp_sample >= _last_publication_timestamp[instance] + interval_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+298,src/drivers/magnetometer/qmc5883l/QMC5883L.cpp,155,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+299,src/drivers/uavcan/sensors/gnss.cpp,531,if (pvt_hrt > 0 && pvt_hrt < static_cast<int64_t>(sensor_gnss.timestamp)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+300,src/modules/mc_nn_control/mc_nn_control.cpp,340,if (!_motor_limits_valid && (hrt_elapsed_time(&_last_invalid_limits_report) > 10_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+301,src/modules/commander/HealthAndArmingChecks/checks/flightTimeCheck.cpp,74,if (floored_remaining_flight_time_sec <= 60 && _last_flight_time_warning_sec == -1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+302,src/modules/navigator/rtl_mission_safe_point_follow.cpp,151,if (!_plan.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+303,src/modules/mavlink/streams/UTM_GLOBAL_POSITION.hpp,157,if (position_setpoint_triplet.current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+304,src/drivers/imu/invensense/icm20649/ICM20649.cpp,278,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+305,src/drivers/telemetry/hott/hott_telemetry/hott_telemetry.cpp,295,"if (strcmp(argv[i], ""-t"") == 0 || strcmp(argv[i], ""--timeout"") == 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+306,src/modules/ekf2/EKF2.cpp,2844,if (cal.last_us != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+307,src/modules/navigator/mission_route_projection.cpp,835,if (!projection.valid || projection.xtrack_m > xtrack_limit_m) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+308,src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp,75,if (home.valid_hpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+309,src/modules/mc_att_control/mc_att_control_main.cpp,241,if (hover_thrust_estimate.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+310,src/drivers/rc/crsf_rc/CrsfParser.cpp,505,if (valid_packet) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+311,src/drivers/imu/analog_devices/adis16448/ADIS16448.cpp,163,if (hrt_absolute_time() < 205_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+312,src/modules/mavlink/open_drone_id_translations.cpp,238,} else if (elapsed < 1200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+313,src/modules/uxrce_dds_client/uxrce_dds_client.cpp,786,if (_synchronize_timestamps && hrt_elapsed_time(&last_sync_session) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+314,src/modules/mavlink/streams/SCALED_IMU2.hpp,113,if (msg.time_boot_ms == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+315,src/drivers/imu/invensense/mpu9250/MPU9250_I2C.cpp,264,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+316,src/modules/vision_target_estimator/Position/VTEPosition.cpp,1306,if (_local_position.valid && _target_pose.rel_pos_valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+317,platforms/common/module_base.cpp,198,if (i >= timeout_ms / 2) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+318,src/modules/navigator/mission_block.cpp,506,if (_mission_item.loiter_exit_xtrack && next_sp.valid && PX4_ISFINITE(range) &&,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+319,src/lib/parameters/flashparams/flashfs32.c,492,if (!valid_magic(pmagic)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+320,src/modules/ekf2/EKF/estimator_interface.cpp,384,if (_ext_vision_buffer == nullptr || !_ext_vision_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+321,src/modules/mavlink/mavlink_parameters.cpp,160,if (last_seen == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+322,src/modules/mc_raptor/mc_raptor.cpp,134,if (!healthy) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+323,src/modules/mavlink/streams/ALTITUDE.hpp,106,if (home.valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+324,src/drivers/uavcannode/Publishers/GnssFix2.hpp,86,if (_pps_capture_sub.update(&pps) && pps.timestamp != 0 && pps.rtc_timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+325,platforms/nuttx/src/px4/stm/stm32_common/io_pins/io_timer.c,297,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+326,src/drivers/hygrometer/sht3x/sht3x.cpp,229,if ((hrt_absolute_time() - measurement_time) > 200000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+327,platforms/qurt/src/px4/SerialImpl.cpp,332,if (! validateBaudrate(baudrate)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+328,src/modules/vision_target_estimator/VisionTargetEst.cpp,660,? vehicle_local_position.timestamp_sample : vehicle_local_position.timestamp;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+329,src/modules/navigator/mission_route_cache.cpp,196,if (valid_land_index && !valid_dataman_id) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+330,src/modules/mavlink/mavlink_receiver.cpp,3766,if (t <= TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+331,src/modules/rc_update/rc_update.cpp,334,if (getChannelIndex(function) < 0 || !_rc_parameter_map.valid[i]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+332,src/lib/rc/rc_tests/RCTest.cpp,470,if (((f - last_time) * 1000 * 1000) > 3000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+333,src/modules/mc_pos_control/MulticopterPositionControl.cpp,427,if (hte.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+334,src/drivers/imu/invensense/icm20649/ICM20649.cpp,560,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+335,src/modules/uxrce_dds_client/uxrce_dds_client.cpp,517,if (now > _last_status_update + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+336,src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp,172,if (stale) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+337,src/modules/vision_target_estimator/Position/VTEPosition.cpp,1412,if (_mission_land_position.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+338,src/modules/temperature_compensation/temperature_calibration/accel.cpp,111,if (hrt_absolute_time() > 10E6) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+339,src/drivers/camera_capture/camera_capture.cpp,351,if (_last_trig_time != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+340,platforms/nuttx/src/px4/common/print_load.cpp,275,if (total_runtime[i] > print_state->last_times[i]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+341,src/modules/commander/Commander.cpp,2353,if (hrt_elapsed_time(&system_power.timestamp) < 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+342,src/modules/mavlink/streams/SCALED_PRESSURE2.hpp,82,if (msg.time_boot_ms == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+343,src/drivers/voxl2_io/voxl2_io.cpp,728,while (hrt_elapsed_time(&start) < 5000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+344,src/drivers/voxl2_io/voxl2_io.cpp,704,while (hrt_elapsed_time(&start) < 5000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+345,src/drivers/distance_sensor/lightware_laser_serial/lightware_laser_serial.cpp,240,"PX4_DEBUG(""val (float): %8.4f, raw: %s, valid: %s"", (double)distance_m, _linebuf, ((valid) ? ""OK"" : ""NO""));",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+346,src/drivers/imu/invensense/icm42688p/ICM42688P.cpp,819,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+347,platforms/ros2/include/uORB/Subscription.hpp,99,if (valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+348,src/modules/fw_mode_manager/FixedWingModeManager.cpp,2364,if (_pos_sp_triplet.current.valid && _altitude_resolver.followsTerrain(_pos_sp_triplet.current)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+349,src/drivers/uavcan/sensors/tunnel.cpp,83,if (stalest->node_id != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+350,src/modules/vtol_att_control/vtol_att_control_main.cpp,367,if (_home_position_sub.copy(&home_position) && home_position.valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+351,src/drivers/imu/st/lsm9ds1/LSM9DS1.cpp,222,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+352,src/drivers/imu/invensense/icm40609d/ICM40609D.cpp,539,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+353,src/drivers/imu/invensense/icm20602/ICM20602.cpp,193,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+354,src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp,738,if ((_last_gnss_check_fail_time_us[i] != 0) && (now <= _last_gnss_check_fail_time_us[i] + kGnssRecentlyFusedTimeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+355,platforms/nuttx/src/px4/nxp/s32k1xx/io_pins/io_timer.c,314,if (validate_timer_index(timer) < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+356,src/drivers/magnetometer/isentek/ist8310/IST8310.cpp,167,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+357,src/modules/navigator/mission_feasibility_checker.cpp,132,if (!geofence.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+358,src/drivers/wind_sensor/ft_technologies/ft7_technologies.cpp,337,if (hrt_elapsed_time(&_last_measure) > (_interval * 15) / 10) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+359,src/modules/vision_target_estimator/VisionTargetEst.cpp,461,if (_orientation_estimator_running && _vte_orientation.timedOut()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+360,src/lib/terrain_estimation/terrain_estimator.cpp,109,if (distance->timestamp > _time_last_distance) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+361,src/modules/vtol_att_control/vtol_att_control_main.cpp,464,if (vtol_vehicle_status_changed || hrt_elapsed_time(&_prev_published_vtol_vehicle_status.timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+362,src/modules/px4iofirmware/px4io.cpp,253,if (reboot_time != 0 && hrt_absolute_time() > reboot_time) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+363,src/drivers/imu/analog_devices/adis16607/ADIS16607.cpp,143,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+364,src/lib/dataman_client/DatamanClient.cpp,439,if (((_active_request.request_type != DM_CLEAR) && (hrt_elapsed_time(&_active_request.timestamp) > 100_ms)) ||,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+365,src/modules/mavlink/streams/HOME_POSITION.hpp,67,if (home.valid_hpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+366,src/drivers/imu/st/lsm9ds1/LSM9DS1.cpp,159,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+367,src/modules/task_watchdog/TaskWatchdog.cpp,114,if (system_load.tasks[i].valid && system_load.tasks[i].tcb->pid == my_pid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+368,src/modules/flight_mode_manager/tasks/FlightTask/FlightTask.cpp,128,if (_time_stamp_current < _sub_vehicle_local_position.get().timestamp + _timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+369,src/drivers/imu/bosch/bmi055/BMI055_Gyroscope.cpp,233,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+370,src/modules/mavlink/open_drone_id_translations.cpp,244,} else if (elapsed < 1400_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+371,platforms/qurt/src/px4/SerialImpl.cpp,101,if (! validateBaudrate(_baudrate)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+372,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,607,} else if ((vehicle_gnss.timestamp > _calibration_t_first + kLpfWindow) && !PX4_ISFINITE(_baro_gnss_offset_t1)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+373,src/modules/navigator/precland.cpp,417,if (hrt_absolute_time() > _state_start_time + static_cast<hrt_abstime>(_param_pld_srch_tout.get()*SEC2USEC)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+374,src/modules/commander/ModeManagement.cpp,805,if (_modes.valid(setpoint_config.source_id)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+375,src/modules/landing_target_estimator/LandingTargetEstimator.cpp,77,if (hrt_absolute_time() - _last_update > landing_target_estimator_TIMEOUT_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+376,src/modules/ekf2/EKF/estimator_interface.cpp,290,if (_airspeed_buffer == nullptr || !_airspeed_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+377,src/drivers/telemetry/hott/messages.cpp,302,if (home.valid_hpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+378,src/drivers/uavcan/remoteid.cpp,331,if (home_position.valid_alt && home_position.valid_hpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+379,src/modules/commander/HealthAndArmingChecks/Common.cpp,262,if (!current_results.arming_checks.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+380,src/modules/vision_target_estimator/Position/VTEPosition.cpp,296,if (_vte_aid_mask.flags.use_target_gps_pos && _uav_gps_position.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+381,src/drivers/uavcan/sensors/tunnel.cpp,72,if (source.last_receive < stalest->last_receive) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+382,src/modules/mavlink/open_drone_id_translations.cpp,205,if (elapsed < 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+383,src/drivers/imu/invensense/icm20602/ICM20602.cpp,318,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+384,src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp,83,"if (!SensorSelectionUpdate(hrt_absolute_time(), true)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+385,src/drivers/distance_sensor/ptgl100/PTGL100.cpp,160,if (_tx_offset < ptgl100::FRAME_SIZE && hrt_elapsed_time(&_last_start_command) >= TX_TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+386,platforms/nuttx/src/px4/nxp/imxrt/io_pins/io_timer.c,249,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+387,src/drivers/gnss/septentrio/septentrio.cpp,1478,_sensor_gnss_relative.position[2] = valid ? static_cast<float>(vector.delta_up) : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+388,src/modules/commander/accelerometer_calibration.cpp,475,if (sensor_correction.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+389,src/drivers/imu/invensense/icm20948/ICM20948.cpp,188,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+390,src/modules/logger/log_writer_mavlink.cpp,170,} while (!got_ack && hrt_elapsed_time(&started) / 1000 < timeout_ms);,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+391,src/drivers/barometer/bmp388/bmp388.cpp,214,if (hrt_elapsed_time(&_measure_timestamp) < _conversion_time_max_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+392,src/drivers/distance_sensor/ll40ls/LidarLiteI2C.cpp,523,if (hrt_elapsed_time(&_acquire_time_usec) > (LL40LS_CONVERSION_TIMEOUT * 2)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+393,src/modules/commander/ModeManagement.cpp,45,if (!_mode_executors[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+394,src/drivers/optical_flow/paa3905/PAA3905.cpp,497,if (publish || (hrt_elapsed_time(&_last_publish) >= kBackupScheduleIntervalUs)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+395,src/drivers/distance_sensor/lightware_laser_serial/lightware_laser_serial.cpp,330,if (hrt_absolute_time() > 5 * 1000 * 1000LL && _consecutive_fail_count < 5) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+396,src/modules/commander/ModeManagement.cpp,56,if (!_mode_executors[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+397,src/drivers/imu/st/lsm9ds1/LSM9DS1.cpp,137,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+398,src/modules/sensors/vehicle_gps_position/GnssSelector.cpp,123,} else if ((timestamp > 0) && (hrt_now_us >= timestamp + GNSS_TIMEOUT_US)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+399,src/modules/navigator/takeoff.cpp,256,if (rep->current.valid && setpoint_altitude_is_amsl(rep->current)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+400,src/modules/control_allocator/VehicleActuatorEffectiveness/RotorWakeEffectivenessScale.cpp,89,if (_esc_status_sub.copy(&esc_status) && (now < esc_status.timestamp + kEscTimeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+401,boards/modalai/voxl2/src/modules/sih_vio_bridge/sih_vio_bridge.cpp,126,"if (clock_gettime(CLOCK_MONOTONIC, &ts)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+402,src/drivers/uavcan/uavcan_drivers/posix/include/uavcan_posix/basic_file_server_backend.hpp,112,if (valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+403,src/modules/navigator/rtl_mission_safe_point_follow.cpp,102,if (home_position.valid_hpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+404,src/modules/navigator/mission_route_planner.cpp,447,const mission_item_s *start_item = home.valid() ? provider.missionItem(projection_context.route_start_index) : nullptr;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+405,platforms/qurt/src/px4/SerialImpl.cpp,224,if (elapsed_us >= timeout_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+406,src/modules/vtol_att_control/standard.cpp,123,if (now > _fw_virtual_att_sp->timestamp + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+407,src/drivers/uavcan/actuators/esc.cpp,104,if ((timestamp - _prev_cmd_pub).toUSec() < (1000000 / _max_rate_hz)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+408,src/modules/failure_injection_manager/FailureInjectionManager.cpp,106,if (!manual_control_setpoint.valid || manual_control_setpoint.data_source != manual_control_setpoint_s::SOURCE_RC) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+409,src/drivers/imu/st/lsm6dsv/LSM6DSV.cpp,269,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+410,src/modules/ekf2/EKF2Selector.cpp,861,"inst.healthy.get_state() ? ""healthy"" : ""unhealthy"",",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+411,src/modules/commander/mag_calibration.cpp,504,if ((mag_data.device_id != 0) && (mag_data.timestamp > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+412,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,517,if (_notify_clipping && _gyro_calibration.enabled() && (hrt_elapsed_time(&_last_gyro_clipping_notify_time) > 3_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+413,src/modules/sensors/vehicle_gps_position/VehicleGPSPosition.cpp,318,if (pps_timestamp != gnss_rel.timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+414,src/modules/mc_raptor/mc_raptor.cpp,667,if (!timeout_message_sent) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+415,src/drivers/gnss/septentrio/septentrio.cpp,472,if (Serial::validatePort(arguments.device_path_main)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+416,src/drivers/imu/invensense/icm42688p/ICM42688P.cpp,670,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+417,src/systemcmds/hardfault_log/hardfault_log.c,323,"n +=  snprintf(&buffer[n], max - n, ""  sp:     0x%08"" PRIx32 "" %s\n"", si->sp, (inValid ? ""Invalid"" : ""Valid""));",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+418,src/modules/mavlink/streams/OPEN_DRONE_ID_LOCATION.hpp,202,if (home_position.valid_alt && vehicle_local_position.z_valid && vehicle_local_position.z_global) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+419,src/modules/navigator/rtl_route.cpp,124,const uint8_t rtl_type = plan.valid() ? rtl_status_s::RTL_STATUS_TYPE_FOLLOW_MISSION_SAFE_POINT,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+420,src/modules/navigator/rtl.cpp,377,if (fallback.valid && fallback.safe_time_estimate < time_to_home.safe_time_estimate) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+421,src/modules/mc_pos_control/MulticopterPositionControl.cpp,451,if ((_setpoint.timestamp < _time_position_control_enabled),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+422,src/modules/rover_differential/DifferentialDriveModes/DifferentialAutoMode/DifferentialAutoMode.cpp,122,if (!current.valid || !PX4_ISFINITE(current.course)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+423,src/drivers/distance_sensor/lightware_laser_serial/lightware_laser_serial.cpp,236,if (!valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+424,src/drivers/voxl2_io/voxl2_io.cpp,210,while ((!got_response) && (hrt_elapsed_time(&t_request) < t_timeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+425,src/drivers/imu/invensense/icm20608g/ICM20608G.cpp,217,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+426,boards/spracing/h7extreme/src/rcc.c,216,if (timeout > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+427,src/modules/fw_mode_manager/FixedWingModeManager.cpp,2738,if (_last_time_terrain_alt_was_valid == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+428,platforms/nuttx/src/px4/common/SerialImpl.cpp,427,if (hrt_elapsed_time(&start_time_us) > timeout_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+429,src/modules/vtol_att_control/tiltrotor.cpp,105,if ((now > _mc_virtual_att_sp->timestamp + 1_s) || (now > _fw_virtual_att_sp->timestamp + 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+430,src/drivers/magnetometer/bosch/bmm150/BMM150.cpp,428,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+431,src/modules/attitude_estimator_q/attitude_estimator_q_main.cpp,298,if (sensors.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+432,src/modules/navigator/loiter.cpp,116,if (!pos_sp_triplet->current.valid || pos_sp_triplet->current.type == position_setpoint_s::SETPOINT_TYPE_IDLE) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+433,src/modules/ekf2/EKF2.cpp,2228,wind.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+434,src/modules/task_watchdog/TaskWatchdog.cpp,414,"if (clock_gettime(CLOCK_REALTIME, &ts) != 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+435,src/drivers/imu/bosch/bmi055/BMI055_Gyroscope.cpp,149,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+436,src/modules/mavlink/mavlink_command_sender.cpp,114,if (item->timestamp_us == command.timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+437,src/drivers/telemetry/iridiumsbd/IridiumSBD.cpp,548,if ((hrt_absolute_time() - _test_timer) > 60000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+438,src/drivers/magnetometer/bosch/bmm350/BMM350.cpp,405,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+439,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,687,if (flags & DataValidator::ERROR_FLAG_TIMEOUT) { failover_reason = failover_reason | events::px4::enums::sensor_failover_reason_t::timeout; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+440,src/modules/commander/HealthAndArmingChecks/checks/distanceSensorChecks.cpp,72,} else if (!valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+441,src/drivers/optical_flow/paa3905/PAA3905.cpp,765,if (elapsed_last_write < TIME_TSWR_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+442,src/modules/navigator/loiter.cpp,204,_reposition_yaw_timestamp = PX4_ISFINITE(rep->current.yaw) ? rep->current.timestamp : 0;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+443,src/modules/manual_control/ManualControl.cpp,122,if (_selector.setpoint().valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+444,src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp,613,if (_esc_status_sub.copy(&esc_status) && (time_now_us < esc_status.timestamp + DYNAMIC_NOTCH_FITLER_TIMEOUT)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+445,src/lib/motor_failure_detector/MotorFailureDetector.cpp,68,if (now_us == _last_us[i]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+446,src/modules/gyro_calibration/GyroCalibration.cpp,206,if (!_gyro_mean[gyro].valid() || _gyro_mean[gyro].variance().longerThan(0.001f)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+447,src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp,620,if (svr.validity.surfSpeed) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+448,src/modules/land_detector/LandDetector.cpp,187,if ((hrt_elapsed_time(&_land_detected.timestamp) >= 1_s) ||,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+449,src/drivers/uavcan/libdronecan/libuavcan/src/transport/uc_can_io.cpp,464,if (!timed_out),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+450,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,2054,"if (Time_CheckTimeoutMSec(&start, timeout_ms)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+451,src/lib/hysteresis/hysteresis.cpp,87,if (now_us >= _last_time_to_change_state + _time_from_false_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+452,src/drivers/magnetometer/akm/ak8963/AK8963.cpp,228,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+453,src/drivers/imu/invensense/mpu9250/MPU9250_I2C.cpp,153,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+454,src/modules/ekf2/EKF2Selector.cpp,500,if (_odometry_last.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+455,src/modules/mc_pos_control/MulticopterPositionControl.cpp,726,if ((setpoint_to_adjust.timestamp != 0) && (setpoint_to_adjust.timestamp < vehicle_local_position.timestamp)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+456,platforms/nuttx/src/canbootloader/arch/stm/stm32f4/drivers/can/driver.c,355,if (timer_expired(timeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+457,src/modules/ekf2/EKF/estimator_interface.cpp,424,if (_auxvel_buffer == nullptr || !_auxvel_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+458,src/modules/logger/logger.cpp,2033,if (sub.valid() && sub.enabled) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+459,src/modules/replay/ReplayEkf2.cpp,303,if (stream_ended || _last_sensor_combined.timestamp == 0 || timestamp <= _last_sensor_combined.timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+460,platforms/nuttx/src/px4/nxp/imx9/io_pins/io_timer.c,502,if (validate_timer_index(timer) != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+461,src/modules/mc_rate_control/RotorAngularMomentum.cpp,77,if (!esc_connected || (now > esc_report.timestamp + kEscTimeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+462,src/modules/vision_target_estimator/Position/VTEPosition.cpp,397,if (_uav_gps_vel.valid && !_uav_gps_vel.xyz.isAllFinite()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+463,src/modules/navigator/mission_route_cache.cpp,185,const int32_t land_index = (valid_dataman_id && valid_land_index) ? mission.land_index : -1;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+464,src/modules/commander/HomePositionTest.cpp,172,gnss.receiver.fix_type = valid ? 3 : 0;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+465,platforms/nuttx/src/px4/nxp/kinetis/io_pins/io_timer.c,282,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+466,src/drivers/ins/microstrain/MicroStrain.cpp,1734,"if (instance == 0) {ref->updateGeoidHeight(_geoid_height, gnss.timestamp);}",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+467,src/modules/navigator/takeoff.cpp,206,if (rep->current.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+468,src/modules/navigator/mission_route_planner.cpp,703,if (!candidate.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+469,src/modules/navigator/mission_route_projection.cpp,659,if (!segment.valid() || mission_count <= 0,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+470,src/lib/drivers/iim4265x/IIM4265X.cpp,688,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+471,src/modules/camera_feedback/CameraFeedback.cpp,101,if (trig.timestamp == 0 ||,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+472,src/lib/battery/battery.cpp,225,if (_last_timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+473,src/modules/temperature_compensation/temperature_calibration/mag.cpp,111,if (hrt_absolute_time() > 10E6) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+474,src/drivers/roboclaw/Roboclaw.cpp,398,if (argc != 2 || !device::Serial::validatePort(argv[1])) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+475,src/lib/drivers/iim4265x/IIM4265X.cpp,190,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+476,src/drivers/uavcan/sensors/gnss.cpp,447,if (valid_vel_cov) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+477,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,158,if ((_last_publication_timestamp[uorb_index] == 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+478,src/modules/sensors/voted_sensors_update.cpp,375,if (flags & DataValidator::ERROR_FLAG_TIMEOUT) { failover_reason = failover_reason | events::px4::enums::sensor_failover_reason_t::timeout; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+479,src/modules/commander/level_calibration.cpp,94,while (hrt_elapsed_time(&start) < calibration_duration) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+480,src/drivers/imu/invensense/icm42670p/ICM42670P.cpp,561,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+481,src/lib/mixer_module/mixer_module.cpp,598,} else if (hrt_elapsed_time(&_output_time_armed) >= RAMP_TIME_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+482,boards/accton-godwit/gfh7/src/led.c,107,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+483,src/modules/commander/ModeManagement.cpp,99,if (!_modes[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+484,src/drivers/osd/msp_osd/uorb_to_msp.cpp,107,if (now > vehicle_attitude.timestamp + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+485,src/modules/vtol_att_control/tiltrotor.cpp,114,if (now > _fw_virtual_att_sp->timestamp + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+486,src/lib/rover_control/RoverControl.cpp,280,if (position_setpoint_triplet.current.valid && PX4_ISFINITE(position_setpoint_triplet.current.lat),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+487,src/modules/vision_target_estimator/VisionTargetEst.cpp,481,const hrt_abstime sample_time = attitude.timestamp_sample != 0 ? attitude.timestamp_sample : attitude.timestamp;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+488,src/modules/commander/Commander.cpp,198,while (hrt_absolute_time() < start + 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+489,src/modules/ekf2/EKF2Selector.cpp,644,if (Update(hrt_absolute_time())) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+490,src/modules/logger/logger.cpp,868,if (loop_time > _last_sync_time + 500_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+491,src/drivers/imu/invensense/icm20608g/ICM20608G.cpp,184,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+492,src/modules/navigator/mission_route_projection.cpp,309,if (!anchor.valid() || anchor.jump_item_index >= provider.missionCount()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+493,src/drivers/telemetry/iridiumsbd/IridiumSBD.cpp,987,if (_status.last_at_ok_timestamp != _last_at_ok_timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+494,platforms/nuttx/src/canbootloader/arch/stm/stm32f4/drivers/can/driver.c,150,} while (!(msr ^ last_msr) && !timer_ref_expired(ab_ref));,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+495,src/modules/rover_mecanum/MecanumDriveModes/MecanumAutoMode/MecanumAutoMode.cpp,123,if (!current.valid || !PX4_ISFINITE(current.course)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+496,src/drivers/rc/sbus_rc/SbusRc.cpp,232,if (valid_chans == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+497,src/drivers/imu/invensense/icm20608g/ICM20608G.cpp,295,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+498,src/drivers/imu/invensense/icm20602/ICM20602.cpp,563,"if (ProcessTemperature(buffer.f, valid_samples)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+499,src/modules/navigator/mission_route_types.cpp,78,if (!MissionResumePlan::valid() || !goal_position.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+500,src/drivers/optical_flow/paw3902/PAW3902.cpp,972,if (elapsed_last_read < TIME_TSRW_TSRR_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+501,src/systemcmds/sd_stress/sd_stress.cpp,221,"printf(""iteration %u took %06"" PRIu64 "" us: %s\n"", i, hrt_absolute_time() - start_time, result ? ""OK"" : ""FAIL"");",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+502,src/drivers/imu/invensense/mpu9250/MPU9250_I2C.cpp,278,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+503,src/modules/navigator/mission_route_geofence.cpp,210,if (!vehicle.valid() || !end.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+504,src/modules/navigator/rtl_direct_mission_land.cpp,161,if (_setpoint_on_activation.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+505,src/drivers/uavcan/sensors/tunnel.cpp,79,if ((stalest->node_id != 0) && (now - stalest->last_receive < kTransferIdTimeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+506,src/modules/sensors/vehicle_gps_position/PpsTimeSync.cpp,46,if (pps.timestamp == 0 || pps.rtc_timestamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+507,src/modules/mavlink/mavlink_mission.cpp,2162,if (_count[MAV_MISSION_TYPE_MISSION] == 0 || !mission_result.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+508,src/drivers/uavcan/remoteid.cpp,274,if (home_position.valid_alt && vehicle_local_position.z_valid && vehicle_local_position.z_global) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+509,src/modules/mavlink/mavlink_ftp.cpp,1230,if (_session_open() && (hrt_elapsed_time(&_last_work_buffer_access) > 30_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+510,src/drivers/ins/microstrain/MicroStrain.cpp,1766,if (_last_geoid_height_update_us == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+511,src/drivers/imu/invensense/icm45686/ICM45686.cpp,251,} else if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+512,src/modules/navigator/precland.cpp,276,if (hrt_absolute_time() > _point_reached_time + 2000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+513,src/drivers/imu/bosch/bmi055/BMI055_Gyroscope.cpp,116,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+514,src/modules/commander/mag_calibration.cpp,1046,if (hrt_elapsed_time(&attitude.timestamp) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+515,src/drivers/gnss/septentrio/septentrio.cpp,474,valid_chosen_baud_rate ? arguments.baud_rate_main : k_default_baud_rate);,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+516,src/modules/vision_target_estimator/Position/VTEPosition.cpp,630,if (!_velocity_offset_ned.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+517,src/modules/ekf2/EKF/aid_sources/optical_flow/optical_flow_control.cpp,190,if (_buffer == nullptr || !_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+518,src/drivers/gps/gps.cpp,1914,if (Serial::validatePort(device_name_secondary)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+519,src/lib/adsb/AdsbConflict.cpp,54,"if (!valid_wgs84_coordinates(daa_input.uav_lat_lon(0), daa_input.uav_lat_lon(1))",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+520,src/drivers/magnetometer/akm/ak09916/AK09916.cpp,232,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+521,src/drivers/actuators/voxl_esc/voxl_esc.cpp,1390,if (hrt_elapsed_time(&_last_uart_passthru) > 50_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+522,src/modules/logger/watchdog.cpp,139,if (system_load.tasks[watchdog_data.logger_main_task_index].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+523,src/modules/navigator/mission_base.cpp,725,if (pos_sp_triplet->current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+524,boards/modalai/voxl2/src/drivers/qurt/ghst_rc/ghst_rc.cpp,164,if (valid_chans == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+525,src/modules/commander/HealthAndArmingChecks/checks/cpuResourceCheck.cpp,59,if (!_cpuload_sub.copy(&cpuload) || hrt_elapsed_time(&cpuload.timestamp) > 2_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+526,src/modules/navigator/geofence.cpp,516,if (validity != LoadResult::Loaded) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+527,src/modules/mavlink/streams/HOME_POSITION.hpp,78,if (home.valid_attitude) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+528,src/drivers/tap_esc/TAP_ESC.cpp,373,if (tune.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+529,src/drivers/imu/invensense/icm40609d/ICM40609D.cpp,186,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+530,src/modules/flight_mode_manager/tasks/Auto/FlightTaskAuto.cpp,461,if (position_setpoint_triplet.previous.valid && setpoint_position_is_finite(position_setpoint_triplet.previous),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+531,src/drivers/rc_input/RCInput.cpp,710,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+532,src/drivers/heater/heater.cpp,484,if (_battery_status_last_update_time == 0 || hrt_elapsed_time(&_battery_status_last_update_time) > 500_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+533,src/modules/navigator/mission_route_planner.cpp,747,if (!candidate.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+534,src/modules/navigator/rtl_mission_safe_point_follow.cpp,473,if (_plan.valid() && !(isActive() && (_mission_type == MissionType::MISSION_TYPE_NONE))) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+535,src/lib/parameters/flashparams/flashfs.c,581,while (pmagic < pe && !valid_magic(pmagic)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+536,src/drivers/imu/invensense/icm20948/ICM20948.cpp,607,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+537,src/drivers/imu/invensense/iim20670/IIM20670.cpp,140,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+538,src/modules/task_watchdog/TaskWatchdog.cpp,280,if (!task.valid || !task.tcb || task.tcb->pid == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+539,src/drivers/imu/bosch/bmi270/BMI270.cpp,449,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+540,platforms/qurt/src/px4/SerialImpl.cpp,221,if (timeout_us > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+541,src/drivers/uavcannode/Publishers/HygrometerMeasurement.hpp,74,if ((hrt_elapsed_time(&_last_hygrometer_publish) > 1_s) && uORB::SubscriptionCallbackWorkItem::update(&hygro)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+542,src/drivers/rc/ghst_rc/GhstRc.cpp,216,if (valid_chans == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+543,src/drivers/dshot/DShotTelemetry.cpp,299,if (elapsed > TELEMETRY_RESPONSE_TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+544,src/drivers/imu/analog_devices/adis16607/ADIS16607.cpp,191,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+545,src/lib/mixer_module/actuator_test.cpp,53,if (actuator_test.timestamp == 0 ||,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+546,src/modules/mavlink/mavlink_mission.cpp,1754,"if (bad < 0) { PX4_DEBUG(""MAV_CMD %u not in param validation table; add entry to mavlink_command_params.hpp"", (unsigned)mavlink_mission_item->command); }",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+547,src/modules/mavlink/mavlink_ulog.cpp,90,if (hrt_elapsed_time(&_last_sent_time) > 3e5) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+548,src/modules/ekf2/EKF2.cpp,2588,} else if (gnss_sample.time_us > _last_geoid_height_update_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+549,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,206,if (_windspeed.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+550,src/modules/ekf2/EKF2.cpp,2865,if (!valid && (cal.total_time_us != 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+551,src/modules/mavlink/mavlink_receiver.cpp,739,if (!home_position.valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+552,src/drivers/test_ppm/test_ppm.cpp,229,"if (value > 2500 || value < 1) { warnx(""value is not valid."");}",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+553,src/modules/sensors/vehicle_gps_position/GnssSelector.cpp,109,if ((_time_prev_us[i] > 0) && (timestamp < _time_prev_us[i] + GNSS_TIMEOUT_US)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+554,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,1372,"if (Time_CheckTimeoutMSec(&start, timeout_ms)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+555,src/modules/commander/mag_calibration.cpp,1021,if ((gnss.timestamp != 0) && (gnss.receiver.eph < 1000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+556,msg/translation_node/translations/translation_home_position_v2.h,55,msg_older.roll = msg_newer.valid_attitude ? msg_newer.roll : NAN;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+557,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,491,if ((_last_publication_timestamp[uorb_index] == 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+558,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,685,if (flags & DataValidator::ERROR_FLAG_STALE_DATA) { failover_reason = failover_reason | events::px4::enums::sensor_failover_reason_t::stale_data; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+559,src/lib/collision_prevention/CollisionPrevention.cpp,217,if (getElapsedTime(&_last_timeout_warning) > 1_s && getElapsedTime(&_time_activated) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+560,src/modules/mavlink/mavlink_mission.cpp,657,} else if (_slow_rate_limiter.check(hrt_absolute_time())) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+561,src/drivers/imu/bosch/bmi088_i2c/BMI088_Accelerometer.cpp,147,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+562,src/modules/commander/ModeManagement.cpp,945,if (_mode_executors.valid(override_request.source_id)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+563,src/drivers/roboclaw/Roboclaw.cpp,191,if (hrt_elapsed_time(&_last_encoder_read) >= 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+564,src/drivers/actuators/voxl_esc/voxl_esc.cpp,953,if (mode.timestamp != _led_rsc.mode.timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+565,src/modules/load_mon/LoadMon.cpp,145,if (_last_idle_time == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+566,src/modules/battery_status/analog_battery.cpp,84,if (_last_timestamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+567,src/drivers/cyphal/Cyphal.cpp,367,if (hrt_elapsed_time(&_uavcan_node_heartbeat_last) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+568,src/modules/commander/mag_calibration.cpp,182,if (hrt_elapsed_time(&gnss.timestamp) < 100_s && (gnss.receiver.fix_type >= 2) && (gnss.receiver.eph < 1000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+569,src/modules/navigator/navigator_main.cpp,1563,if (PX4_ISFINITE(fw_guidance_status.switch_distance) && fw_guidance_status.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+570,src/modules/vision_target_estimator/Position/VTEPosition.cpp,286,if (_vte_aid_mask.flags.use_uav_gps_vel && _uav_gps_vel.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+571,src/drivers/imu/nxp/fxos8701cq/FXOS8701CQ.cpp,359,if (hrt_elapsed_time(&_mag_last_measure) >= 10_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+572,src/drivers/gnss/septentrio/septentrio.cpp,1449,_sensor_gnss_relative.position[0] = valid ? static_cast<float>(aux.delta_north) : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+573,src/drivers/gnss/septentrio/septentrio.cpp,1513,if ((_time_last_qualityind_received != 0) && (hrt_elapsed_time(&_time_last_qualityind_received) > 5_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+574,src/drivers/magnetometer/akm/ak09916/AK09916.cpp,147,if (hrt_elapsed_time(&_reset_timestamp) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+575,src/drivers/distance_sensor/lightware_grf_serial/lightware_grf_serial.cpp,279,if (hrt_absolute_time() - _last_received_time >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+576,src/drivers/imu/invensense/icm45686/ICM45686.cpp,551,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+577,src/drivers/imu/invensense/icm42605/ICM42605.cpp,272,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+578,src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp,625,if (svr.validity.surfHeading) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+579,src/drivers/gnss/septentrio/septentrio.cpp,1603,"ret = read(buf, sizeof(buf), handled ? k_receiver_read_timeout : timeout);",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+580,src/modules/attitude_estimator_q/attitude_estimator_q_main.cpp,190,if (vehicle_attitude_sub.advertised() && (hrt_elapsed_time(&vehicle_attitude_sub.get().timestamp) < 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+581,src/drivers/distance_sensor/lightware_sf45_serial/lightware_sf45_serial.cpp,275,if (hrt_absolute_time() - _last_received_time >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+582,platforms/common/work_queue/hrt_thread.c,165,if (elapsed >= work->delay) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+583,src/modules/mc_att_control/mc_att_control_main.cpp,334,? (vehicle_attitude_setpoint.timestamp - _last_attitude_setpoint) * 1e-6f,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+584,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,515,if (t > _last_update_time) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+585,boards/corvon/743v2/src/led.c,95,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+586,src/modules/commander/Commander.cpp,2867,if (hrt_elapsed_time(&_last_print_mode_reject_time) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+587,src/modules/commander/ModeManagement.cpp,594,if (_modes.valid(user_intended_nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+588,src/modules/commander/ModeManagement.cpp,728,if (_modes.valid(_last_served_nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+589,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,453,if (flags & DataValidator::ERROR_FLAG_STALE_DATA) { failover_reason = failover_reason | events::px4::enums::sensor_failover_reason_t::stale_data; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+590,src/modules/spacecraft/SpacecraftAttitudeControl/SpacecraftAttitudeControl.cpp,176,if (v_att.timestamp > _last_attitude_setpoint) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+591,src/modules/mavlink/mavlink_receiver.cpp,4550,if (_received_msg_stats[stat_slot].last_time_received_ms <= oldest_slot_time_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+592,src/modules/navigator/loiter.cpp,121,if (_reposition_yaw_timestamp > _navigator->get_vroi().timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+593,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,683,if (_accel_mean_interval_us.valid() && _gyro_mean_interval_us.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+594,src/drivers/magnetometer/lsm9ds1_mag/LSM9DS1_MAG.cpp,200,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+595,src/modules/vtol_att_control/test_vtol_quadchute.cpp,189,while (!attc.is_fixed_wing_system_failure() && hrt_elapsed_time(&start) < timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+596,src/lib/rc/rc_tests/RCTest.cpp,531,if (((f - last_time) * 1000 * 1000) > 3000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+597,src/drivers/differential_pressure/ms4525do/MS4525DO.cpp,199,if (hrt_elapsed_time(&_timestamp_sample) < 20_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+598,src/lib/rtl/rtl_time_estimator.cpp,207,if (hrt_absolute_time() < _wind_sub.get().timestamp + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+599,src/modules/temperature_compensation/temperature_calibration/baro.cpp,110,if (hrt_absolute_time() > 10E6) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+600,src/modules/control_allocator/VehicleActuatorEffectiveness/RotorWakeEffectivenessScale.cpp,102,if (esc_connected && (rotor == _rotor_index) && (now < esc_report.timestamp + kEscTimeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+601,platforms/ros2/include/uORB/SubscriptionBasic.hpp,89,if (valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+602,src/drivers/osd/msp_osd/uorb_to_msp.cpp,428,if (home_position.valid_hpos,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+603,src/modules/flight_mode_manager/tasks/AutoFollowTarget/FlightTaskAutoFollowTarget.cpp,90,if (_sub_home_position.get().valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+604,src/modules/mavlink/streams/ESC_INFO.hpp,148,if ((esc.timestamp != 0) && (esc.timestamp + ESC_TIMEOUT) > now) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+605,src/modules/task_watchdog/TaskWatchdog.cpp,143,if (!watchdog_task.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+606,src/modules/fw_autotune_attitude_control/fw_autotune_attitude_control.cpp,576,} else if (timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+607,src/modules/vision_target_estimator/tasks/PrecLandTask.cpp,132,if (_cached_mission_setpoint.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+608,src/modules/ekf2/EKF2Selector.cpp,804,if (_selector_status_publish || (now > _last_status_publish + 1_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+609,src/modules/sensors/sensors.cpp,511,if ((!_armed && hrt_elapsed_time(&_last_config_update) > 500_ms) || (_last_config_update == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+610,src/drivers/uavcan/remoteid.cpp,326,if (!_vehicle_gnss_sub.copy(&vehicle_gnss) || hrt_elapsed_time(&vehicle_gnss.timestamp) >= 10_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+611,src/modules/commander/HomePosition.cpp,371,if (_last_baro_timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+612,src/modules/mavlink/streams/AVAILABLE_MODES.hpp,185,if ((1u << nav_state) & vehicle_status.valid_nav_states_mask) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+613,src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50.cpp,611,"_px4_rangefinder.update(hrt_absolute_time(), no_object ? (_max_distance + 1.0f) : _min_distance, 0);",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+614,src/lib/terrain_estimation/terrain_estimator.cpp,149,if (gnss->timestamp > _time_last_gnss && gnss->fix_type >= 3) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+615,src/modules/task_watchdog/TaskWatchdog.cpp,317,if (!d.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+616,src/modules/mavlink/streams/SCALED_PRESSURE.hpp,82,if (msg.time_boot_ms == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+617,src/modules/land_detector/FixedwingLandDetector.cpp,119,if (hrt_elapsed_time(&_vehicle_local_position.timestamp) < 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+618,src/drivers/uavcannode/Publishers/RawAirData.hpp,100,} else if (hrt_elapsed_time(&_heater_sensor_temp_last_update_time) < 500_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+619,src/drivers/gnss/septentrio/septentrio.cpp,1505,if ((_time_last_resilience_received != 0) && (hrt_elapsed_time(&_time_last_resilience_received) > 5_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+620,src/systemcmds/io_bypass_control/io_controller.cpp,105,if (actuator_outputs.timestamp == 0 ||,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+621,src/lib/drivers/iim4265x/IIM4265X.cpp,697,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+622,platforms/common/i2c_spi_buses.cpp,109,if (!validateConfiguration()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+623,src/drivers/rc/sbus_rc/SbusRc.cpp,250,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+624,src/modules/sensors/data_validator/DataValidator.cpp,109,} else if (timestamp > _time_last + _timeout_interval) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+625,src/modules/navigator/mission_base.cpp,1782,if (_navigator->get_position_setpoint_triplet()->next.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+626,src/modules/vtol_att_control/tailsitter.cpp,144,if (now < _fw_virtual_att_sp->timestamp + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+627,src/drivers/optical_flow/paa3905/PAA3905.cpp,247,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+628,src/modules/ekf2/EKF2.cpp,1834,lpos.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+629,src/lib/ringbuffer/TimestampedRingBuffer.hpp,181,if (valid() && (size == _size)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+630,src/modules/navigator/mission_route_planner.cpp,686,if (!validJoinRequest(request)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+631,src/lib/field_sensor_bias_estimator/FieldSensorBiasConvergenceTest.cpp,58,if (_convergence.valid() && !_first_valid_seen) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+632,src/modules/ekf2/EKF2Selector.cpp,546,if (_global_position_last.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+633,src/lib/altitude_reference/AltitudeReference.hpp,193,if (!current.valid || !setpoint_altitude_is_terrain(current)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+634,platforms/common/uORB/SubscriptionBlocking.hpp,99,if (timeout_us == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+635,src/drivers/telemetry/hott/hott_telemetry/hott_telemetry.cpp,107,"if (poll(&fds, 1, timeout_ms) > 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+636,src/drivers/telemetry/frsky_telemetry/frsky_telemetry.cpp,377,if (scanning_timeout_ms > 0 && (hrt_absolute_time() - start_time) / 1000 > scanning_timeout_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+637,src/drivers/magnetometer/isentek/ist8310/IST8310.cpp,234,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+638,src/modules/flight_mode_manager/tasks/AutoFollowTarget/follow_target_estimator/TargetEstimator.cpp,115,if (_last_iteration_timestamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+639,src/drivers/distance_sensor/sony/sony_asdt1.cpp,165,static_cast<unsigned long long>(_last_read == 0 ? 0 : hrt_elapsed_time(&_last_read)));,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+640,platforms/common/work_queue/work_thread.c,132,if (elapsed >= work->delay) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+641,platforms/ros2/include/uORB/SubscriptionBasic.hpp,96,if (valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+642,src/drivers/rc/ghst_rc/GhstRc.cpp,230,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+643,src/lib/dataman_client/DatamanClient.cpp,97,while (!response_received && (time_elapsed < timeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+644,src/drivers/ins/microstrain/MicroStrain.cpp,1770,} else if (t > _last_geoid_height_update_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+645,src/modules/commander/failsafe/framework.cpp,168,if (cur_action.valid() && !cur_action.state_failure && cur_action.clear_condition == condition) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+646,src/drivers/imu/invensense/icm56686/ICM56686.cpp,277,if (hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+647,src/modules/sensors/voted_sensors_update.cpp,364,"((flags & DataValidator::ERROR_FLAG_STALE_DATA) ? "" STALE"" : """"),",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+648,src/modules/navigator/mission_route_geofence.cpp,191,if (shared_paths.valid_masks[i] & (1U << j)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+649,src/modules/commander/ModeManagement.cpp,126,if (!_modes[i].valid && current_hash == 0 && first_unused_idx == -1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+650,src/drivers/imu/invensense/icm20948/ICM20948_I2C_Passthrough.cpp,156,if (hrt_elapsed_time(&_reset_timestamp) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+651,src/drivers/uavcan/sensors/gnss.cpp,560,if (hrt_elapsed_time(&_last_gnss_auxiliary_timestamp) < 2_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+652,src/modules/commander/HomePosition.cpp,401,if (_param_com_home_en.get() && _gps_position_for_home_valid && _last_gps_timestamp != 0 && _last_baro_timestamp != 0,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+653,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,451,if (gyro.timestamp < gyro.timestamp_sample) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+654,src/drivers/imu/invensense/icm42670p/ICM42670P.cpp,179,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+655,src/modules/mavlink/streams/HOME_POSITION.hpp,76,msg.z = home.valid_lpos ? home.z : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+656,src/drivers/imu/murata/zeroone_sch16t/ZEROONE_SCH16T.cpp,172,if (validate_sensor_status() && validate_register_configuration()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+657,src/drivers/optical_flow/paa3905/PAA3905.cpp,772,if (elapsed_last_read < TIME_TSRW_TSRR_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+658,src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp,603,if (svr.validity.geoAlt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+659,src/modules/navigator/vtol_takeoff.cpp,120,if (pos_sp_triplet->current.valid && pos_sp_triplet->current.type == position_setpoint_s::SETPOINT_TYPE_LOITER) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+660,src/drivers/gnss/septentrio/septentrio.cpp,489,if (Serial::validatePort(arguments.device_path_secondary)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+661,src/drivers/esc_4way/esc_4way.cpp,707,while (!(ok = init()) && hrt_elapsed_time(&start) < timeout_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+662,src/modules/mc_att_control/mc_att_control_main.cpp,358,if (v_att.timestamp > _last_attitude_setpoint) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+663,src/drivers/imu/invensense/icm56686/ICM56686.cpp,219,} else if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+664,src/lib/motor_failure_detector/MotorFailureDetector.cpp,63,if (!validIndex(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+665,src/drivers/imu/invensense/icm42688p/ICM42688P.cpp,178,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+666,src/modules/commander/mag_calibration.cpp,273,while (hrt_absolute_time() < calibration_deadline &&,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+667,platforms/nuttx/src/px4/nxp/s32k1xx/adc/adc.cpp,137,if ((hrt_absolute_time() - now) > 500) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+668,src/modules/commander/HealthAndArmingChecks/checks/rcAndDataLinkCheck.cpp,48,if (!manual_control_setpoint.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+669,src/drivers/imu/bosch/bmi085/BMI085_Gyroscope.cpp,236,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+670,src/modules/flight_mode_manager/tasks/AutoFollowTarget/FlightTaskAutoFollowTarget.cpp,363,if (_follow_target_estimator.timestamp > 0 && _follow_target_estimator.valid && !frame_moved) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+671,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,433,if (_gyro_mean_interval_us.valid() && (_gyro_mean_interval_us.count() % 10 == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+672,src/modules/sensors/vehicle_optical_flow/VehicleOpticalFlow.cpp,479,if (hrt_elapsed_time(&_last_range_sensor_update) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+673,src/modules/navigator/mission_route_projection.cpp,352,if (active_jump.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+674,src/modules/sensors/vehicle_gps_position/VehicleGPSPosition.cpp,604,if ((_latest_sample[i].timestamp != 0) && (_latest_sample[i].device_id == device_id)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+675,src/modules/mc_nn_control/mc_nn_control.cpp,103,"if (!nn_control::valid_motor_limits(thrust_coeff, min_rpm, max_rpm)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+676,platforms/nuttx/src/px4/stm/stm32h7/adc/adc.cpp,434,if ((hrt_absolute_time() - now) > 50) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+677,src/modules/gyro_calibration/GyroCalibration.cpp,200,if (hrt_elapsed_time(&_last_calibration_update) > 5_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+678,src/drivers/magnetometer/bosch/bmm350/BMM350.cpp,244,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+679,src/modules/commander/ModeManagement.cpp,669,if (_mode_executors.valid(_mode_executor_in_charge)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+680,platforms/nuttx/src/px4/nxp/imxrt/io_pins/io_timer.c,558,if (validate_timer_index(timer) != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+681,platforms/nuttx/src/px4/stm/stm32h7/adc/adc.cpp,380,if ((hrt_absolute_time() - now) > 50) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+682,src/modules/payload_deliverer/payload_deliverer.cpp,309,"PX4_INFO(""Gripper valid: %s"", _gripper.is_valid() ? ""True"" : ""False"");",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+683,src/drivers/imu/bosch/bmi088_i2c/BMI088_Gyroscope.cpp,159,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+684,src/modules/commander/ModeManagement.cpp,766,if (_mode_executors.valid(executor_in_charge)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+685,src/drivers/imu/invensense/icm42605/ICM42605.cpp,582,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+686,src/modules/commander/failsafe/framework.cpp,758,if (timeout_s == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+687,src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp,145,if (vehicle_local_position_sub.advertised() && (hrt_elapsed_time(&vehicle_local_position_sub.get().timestamp) < 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+688,src/modules/fw_att_control/FixedwingAttitudeControl.cpp,197,if (_att_sub.updated() || (hrt_elapsed_time(&_last_run) > 20_ms)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+689,platforms/nuttx/src/px4/nxp/imxrt/adc/adc.cpp,199,if ((hrt_absolute_time() - now) > 30) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+690,src/drivers/ins/vectornav/libvnc/src/vn/sensors/searcher.c,228,if(validated),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+691,src/drivers/actuators/voxl_esc/voxl_esc.cpp,595,if ((current_time - _last_battery_report_time) >= _battery_report_interval) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+692,src/drivers/voxl2_io/voxl2_io.cpp,801,"PX4_INFO(""RC Connected   : %s"",  hrt_absolute_time() - _rc_last_valid_time > 500000 ? ""no"" : ""yes"");",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+693,src/drivers/telemetry/iridiumsbd/IridiumSBD.cpp,359,if (_tx_buf_write_pending && ((hrt_absolute_time() - _last_write_time) > (uint64_t)_param_stacking_time_ms * 1000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+694,platforms/zephyr/src/px4/common/px4_sem.cpp,71,"if (k_sem_take(s, timeout) != 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+695,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,1212,if (hrt_elapsed_time(&start) > (duration * 1000000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+696,src/modules/muorb/slpi/uORBProtobufChannel.cpp,311,if (hrt_elapsed_time(&last) > timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+697,src/drivers/magnetometer/bosch/bmm150/BMM150.cpp,276,if (hrt_elapsed_time(&_reset_timestamp) < 3_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+698,src/drivers/optical_flow/paw3902/PAW3902.cpp,965,if (elapsed_last_write < TIME_TSWR_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+699,src/drivers/imu/bosch/bmi088/BMI088_Gyroscope.cpp,118,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+700,src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50.cpp,643,_wake_delay = (elapsed > next_trigger) ? 0 : (next_trigger - elapsed);,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+701,src/drivers/ins/vectornav/VectorNav.cpp,741,if ((time_last_valid_imu_us != 0) && (hrt_elapsed_time(&time_last_valid_imu_us) < 3_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+702,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,194,if (_groundspeed.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+703,src/modules/sensors/vehicle_gps_position/GnssSelector.cpp,107,if (timestamp > _time_prev_us[i]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+704,src/lib/cdev/posix/cdev_platform.cpp,392,if (timeout > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+705,src/lib/ringbuffer/TimestampedRingBuffer.hpp,116,if (timestamp >= _buffer[index].time_us && timestamp < _buffer[index].time_us + (uint64_t)1e5) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+706,src/drivers/imu/analog_devices/adis16470/ADIS16470.cpp,347,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+707,src/modules/logger/logger.cpp,932,if (!_subscriptions[next_subscribe_topic_index].valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+708,src/drivers/imu/invensense/icm42670p/ICM42670P.cpp,552,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+709,src/modules/fw_rate_control/FixedwingRateControl.cpp,225,if (_vehicle_angular_velocity_sub.updated() || (hrt_elapsed_time(&_last_run) > 20_ms)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+710,src/lib/terrain_estimation/terrain_estimator.cpp,105,if (time_ref > distance->timestamp + DISTANCE_TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+711,platforms/nuttx/src/px4/common/SerialImpl.cpp,364,if (elapsed_time_us > timeout_us) { break; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+712,src/drivers/uavcan/uavcan_main.cpp,1264,if ((bus.last_update != 0) && (now > bus.last_update) && (_bitrate > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+713,src/modules/local_position_estimator/BlockLocalPositionEstimator.cpp,218,if (s->get().timestamp == 0) { continue; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+714,src/modules/ekf2/EKF2.cpp,2839,if (valid && learning_valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+715,src/modules/sensors/voted_sensors_update.cpp,552,return validator_error ? sensors_status_imu_s::HEALTH_FAULTY : sensors_status_imu_s::HEALTH_OK;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+716,src/modules/commander/ModeManagement.cpp,713,if (_mode_executors.valid(executor_in_charge)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+717,src/modules/navigator/precland.cpp,664,if (!_last_slewrate_time) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+718,src/modules/flight_mode_manager/tasks/Auto/FlightTaskAuto.cpp,562,if (_sub_home_position.get().valid_lpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+719,src/drivers/uavcan/sensors/gnss.cpp,650,if (!_rtcm_pending.valid && (now > _last_rtcm_injection_time + 5_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+720,src/modules/mavlink/open_drone_id_translations.cpp,220,} else if (elapsed < 600_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+721,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,323,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+722,platforms/nuttx/src/px4/stm/stm32_common/dshot/dshot.c,770,if (last_timestamp == 0 || timestamp <= last_timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+723,src/modules/mavlink/mavlink_ulog.cpp,99,if (_last_sent_time) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+724,src/systemcmds/sd_bench/sd_bench.cpp,378,double speed_kbs = (elapsed > 0.) ? ((double)block_size * num_blocks / elapsed / 1024.) : 0.;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+725,src/modules/mavlink/streams/AVAILABLE_MODES.hpp,243,if (vehicle_status.valid_nav_states_mask != _last_valid_nav_states_mask) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+726,src/drivers/telemetry/iridiumsbd/IridiumSBD.cpp,857,"if (::poll(&fds[0], 1, timeout) > 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+727,src/modules/navigator/rtl.cpp,308,return _home_pos_sub.get().valid_alt ? _home_pos_sub.get().alt : NAN;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+728,src/modules/mavlink/mavlink_command_sender.cpp,184,if (hrt_elapsed_time(&item->last_time_sent_us) <= TIMEOUT_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+729,src/drivers/imu/invensense/icm20948/ICM20948.cpp,610,"if (ProcessAccel(timestamp_sample, buffer.f, valid_samples)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+730,src/modules/commander/ModeManagement.cpp,77,if (_mode_executors[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+731,src/drivers/qshell/posix/qshell.cpp,121,while (hrt_elapsed_time(&time_started_us) < QSHELL_RESPONSE_WAIT_TIME_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+732,src/modules/ekf2/EKF/estimator_interface.cpp,501,if (_system_flag_buffer == nullptr || !_system_flag_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+733,src/drivers/camera_trigger/camera_trigger.cpp,534,if (now < _last_trigger_timestamp + static_cast<hrt_abstime>(_min_interval * 1000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+734,src/modules/navigator/mission_route_types.cpp,219,if (!position.valid() || !PX4_ISFINITE(mission_item.loiter_radius)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+735,src/modules/zenoh/zenoh.cpp,678,if (hrt_elapsed_time(&last_poll_warn) >= POLL_ERROR_WARN_INTERVAL) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+736,src/modules/navigator/navigator_main.cpp,1655,if (_pos_sp_triplet.current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+737,src/modules/mavlink/streams/ATTITUDE_TARGET.hpp,73,} else if (hrt_elapsed_time(&_last_att_sp_update) > 500_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+738,platforms/qurt/src/px4/SerialImpl.cpp,58,if (validatePort(port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+739,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,306,if (_actuator_outputs.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+740,src/modules/ekf2/EKF2.cpp,2272,} else if ((ekf2_timestamps.timestamp > _airspeed_validated_timestamp_last + 3_s) && _airspeed_sub.updated()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+741,src/modules/sensors/voted_sensors_update.cpp,373,if (flags & DataValidator::ERROR_FLAG_STALE_DATA) { failover_reason = failover_reason | events::px4::enums::sensor_failover_reason_t::stale_data; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+742,platforms/nuttx/src/px4/nxp/imxrt/io_pins/io_timer.c,267,if (validate_timer_index(timer) < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+743,src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp,608,} else if (svr.validity.baroAlt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+744,src/modules/vision_target_estimator/tasks/PrecTakeoffTask.cpp,119,if (!_home_position_sub.copy(&home) || !home.valid_hpos || !home.valid_alt,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+745,platforms/posix/src/px4/common/SerialImpl.cpp,232,if (!validatePort(_port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+746,src/drivers/imu/invensense/icm20689/ICM20689.cpp,309,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+747,src/drivers/optical_flow/paw3902/PAW3902.cpp,221,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+748,src/drivers/imu/invensense/icm20689/ICM20689.cpp,295,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+749,src/modules/commander/ModeManagement.cpp,1005,if (_modes.valid(nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+750,src/drivers/imu/st/lsm9ds1/LSM9DS1.cpp,236,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+751,src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp,922,if (!_estimator_status_flags_sub.copy(&estimator_status_flags) || (now >= estimator_status_flags.timestamp + 5_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+752,src/modules/navigator/mission_base.cpp,1007,if (!result.valid && _mission.count > 0U) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+753,src/modules/commander/Commander.cpp,3160,if ((hrt_elapsed_time(&_datalink_last_heartbeat_traffic_avoidance_system) > 3_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+754,src/drivers/gps/gps.cpp,1456,if (_sensor_gnss.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+755,src/modules/mavlink/open_drone_id_translations.cpp,232,} else if (elapsed < 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+756,src/modules/vision_target_estimator/Position/VTEPosition.cpp,663,"} else if (!getOffsetUavVel(_uav_gps_vel.timestamp, uav_velocity_ned)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+757,src/modules/muorb/apps/uORBAppsProtobufChannel.cpp,256,if (elapsed_time > 1000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+758,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,330,"if (_debug) { PX4_INFO(""Successful write of actuator back to the simulator: %d at %llu"", writeRetval, hrt_absolute_time()); }",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+759,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,866,if (hrt_elapsed_time(&start) > (duration * 1000000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+760,src/drivers/imu/analog_devices/adis16448/ADIS16448.cpp,212,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+761,src/modules/manual_control/ManualControl.cpp,204,if (_selector.setpoint().valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+762,src/modules/navigator/navigator_main.cpp,1581,if (!sp.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+763,src/modules/navigator/precland.cpp,314,if (hrt_absolute_time() > _point_reached_time + 2000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+764,platforms/nuttx/src/px4/stm/stm32_common/dshot/dshot.c,532,if (!timer->bidirectional || (hrt_absolute_time() <= ESC_BOOT_DELAY_US)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+765,src/drivers/rc_input/RCInput.cpp,273,if (valid_chans == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+766,src/modules/commander/failsafe/framework.cpp,434,if (cur_action.valid() && !cur_action.activated) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+767,src/modules/navigator/DetectAndAvoid/detect_and_avoid.cpp,216,"if (!AdsbConflict::valid_wgs84_coordinates(report.lat, report.lon)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+768,src/modules/flight_mode_manager/tasks/FlightTask/FlightTask.cpp,198,} else if (_sub_home_position.get().valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+769,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,478,if (elapsed_time < 5000) { usleep(5000 - elapsed_time); },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+770,src/drivers/imu/bosch/bmi088/BMI088_Accelerometer.cpp,162,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+771,src/modules/gimbal/output_rc.cpp,149,if (_device_information.timestamp != 0,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+772,src/drivers/barometer/maiertek/mpc2520/MPC2520.cpp,131,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+773,src/lib/parameters/flashparams/flashfs32.c,597,if (valid_entry(pf) && pf->file_token.t == token.t) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+774,src/drivers/optical_flow/paa3905/PAA3905.cpp,356,if (hrt_elapsed_time(&_last_challenging_surface_warning) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+775,src/drivers/differential_pressure/asp5033/ASP5033.cpp,108,if (hrt_elapsed_time(&last_sample_time) > 200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+776,src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp,904,if (!condition_angular_velocity_time_valid && angular_velocity.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+777,src/modules/ekf2/EKF2.cpp,1432,global_pos.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+778,src/modules/mavlink/mavlink_mission.cpp,557,"if (!transfer_timed_out(_state, _time_last_recv, timeout)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+779,src/modules/ekf2/EKF2Selector.cpp,760,if (!_instance[_selected_instance].healthy.get_state()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+780,src/drivers/transponder/sagetech_mxs/sg_sdk/sgDecodeSVR.c,200,if (svr->validity.baroAlt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+781,src/drivers/imu/analog_devices/adis16448/ADIS16448.cpp,485,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+782,src/drivers/distance_sensor/ll40ls/LidarLiteI2C.cpp,458,if (hrt_elapsed_time(&_acquire_time_usec) > LL40LS_CONVERSION_TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+783,platforms/qurt/src/px4/SerialImpl.cpp,316,if (validatePort(port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+784,src/drivers/distance_sensor/leddar_one/LeddarOne.cpp,164,while (time_now < timeout_usec) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+785,src/lib/rover_control/RoverControl.cpp,298,if (position_setpoint_triplet.next.valid && PX4_ISFINITE(position_setpoint_triplet.next.lat),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+786,src/modules/navigator/mission_route_planner.cpp,366,if (path.valid() && path.total_cost_m < goal_path.total_cost_m) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+787,src/drivers/transponder/sagetech_mxs/sg_sdk/sgDecodeSVR.c,234,if (svr->validity.surfHeading) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+788,src/drivers/uavcan/actuators/esc.cpp,204,if (_esc_status.esc[index].timestamp > 0 && now - _esc_status.esc[index].timestamp < 1200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+789,platforms/nuttx/src/px4/nxp/s32k1xx/io_pins/io_timer.c,296,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+790,src/drivers/imu/invensense/icm42605/ICM42605.cpp,287,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+791,src/modules/commander/Commander.cpp,1868,if (timeout_ms <= 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+792,src/drivers/barometer/invensense/icp201xx/ICP201XX.cpp,258,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+793,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,337,if ((timestamp - last_heartbeat_timestamp) > 1000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+794,src/modules/flight_mode_manager/tasks/AutoFollowTarget/follow_target_estimator/TargetEstimator.cpp,242,if (_last_follow_target_timestamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+795,src/lib/failure_injection/FailureInjection.hpp,155,if (stuck.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+796,src/modules/navigator/takeoff.cpp,221,if (pos_sp_triplet->current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+797,src/modules/mavlink/open_drone_id_translations.cpp,235,} else if (elapsed < 1100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+798,src/drivers/imu/bosch/bmi085/BMI085_Accelerometer.cpp,134,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+799,platforms/nuttx/src/px4/nxp/s32k3xx/io_pins/io_timer.c,519,if (validate_timer_index(timer) != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+800,src/modules/flight_mode_manager/FlightModeManager.cpp,324,if (isAnyTaskActive() && _current_command.command != 0 && hrt_absolute_time() < _current_command.timestamp + 200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+801,src/drivers/uavcannode/UavcanNode.cpp,1058,if (valid == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+802,src/modules/mavlink/mavlink_main.cpp,3072,if ((hrt_elapsed_time(&_tstatus.timestamp) >= 1_s) || _tstatus_updated.load()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+803,src/modules/commander/ModeManagement.cpp,248,if (nav_mode_id != -1 && _modes.valid(nav_mode_id)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+804,platforms/nuttx/src/px4/stm/stm32h7/adc/adc.cpp,343,if ((hrt_absolute_time() - now) > 500) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+805,src/lib/adsb/ConflictTracker.cpp,169,if (latest_update == 0 || latest_update > now || (now > latest_update + timeout_us)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+806,src/modules/muorb/slpi/uORBProtobufChannel.cpp,145,if (elapsed_time > 1000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+807,src/modules/ekf2/EKF2.cpp,1368,event_flags.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+808,src/drivers/esc_4way/esc_4way.cpp,662,"return bitbang_uart_read(channel, &a, 1, timeout_us) == 1 ? a : -1;",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+809,src/drivers/imu/invensense/mpu6500/MPU6500.cpp,310,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+810,src/modules/sensors/vehicle_acceleration/VehicleAcceleration.cpp,168,if (sensor_accel_sub.advertised() && (sensor_accel_sub.get().timestamp != 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+811,src/modules/commander/Commander.cpp,1876,if (actuator_test.timeout_ms == 0 || actuator_test.timeout_ms > 3000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+812,src/modules/navigator/navigator_main.cpp,1493,} else if (!force_vtol() && next_sp.type == position_setpoint_s::SETPOINT_TYPE_LAND && next_sp.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+813,src/modules/mavlink/streams/SCALED_IMU.hpp,113,if (msg.time_boot_ms == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+814,platforms/nuttx/src/px4/nxp/imx9/io_pins/io_timer.c,247,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+815,src/lib/hysteresis/hysteresis.cpp,81,if (now_us >= _last_time_to_change_state + _time_from_true_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+816,platforms/nuttx/src/canbootloader/protocol/uavcan.c,553,} while (!(timeout = timer_expired(timer)));,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+817,src/drivers/camera_capture/camera_capture.cpp,179,} else if (_trigger.edge_state == 1 && _last_trig_begin_time > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+818,src/modules/logger/watchdog.cpp,70,if (system_load.tasks[watchdog_data.logger_main_task_index].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+819,src/lib/drivers/iim4265x/IIM4265X.cpp,314,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+820,src/systemcmds/actuator_test/actuator_test.cpp,151,if (timeout_ms == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+821,platforms/nuttx/src/px4/nxp/rt117x/adc/adc.cpp,235,if ((hrt_absolute_time() - now) > 30) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+822,src/drivers/telemetry/frsky_telemetry/frsky_data.cpp,229,if (gnss.timestamp != 0 && hrt_absolute_time() < gnss.timestamp + 20000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+823,src/drivers/uavcan/libdronecan/libuavcan/src/transport/uc_can_io.cpp,132,if (timestamp >= tx_deadline),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+824,src/modules/commander/HealthAndArmingChecks/checks/missionCheck.cpp,42,if (_mission_result_sub.copy(&mission_result) && mission_result.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+825,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,535,"if (_debug) { PX4_INFO(""Successful write of ACK back over UART: %d at %llu"", writeRetval, hrt_absolute_time()); }",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+826,platforms/nuttx/src/px4/stm/stm32h7/adc/adc.cpp,320,if ((hrt_absolute_time() - now) > 500) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+827,src/modules/px4iofirmware/adc.cpp,164,if (hrt_elapsed_time(&now) > 100) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+828,src/drivers/imu/invensense/iam20680hp/IAM20680HP.cpp,217,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+829,src/modules/vtol_att_control/tailsitter.cpp,270,if (hrt_elapsed_time(&_trans_finished_ts) < 50_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+830,src/modules/ekf2/EKF2.cpp,1309,bias.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+831,src/drivers/ins/vectornav/libvnc/src/vn/xplat/event.c,139,"if (clock_gettime(CLOCK_REALTIME, &now))",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+832,src/modules/mavlink/streams/FLIGHT_INFORMATION.hpp,68,if (_vehicle_status_sub.copy(&vehicle_status) && vehicle_status.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+833,platforms/nuttx/src/px4/nxp/imx9/io_pins/io_timer.c,229,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+834,src/modules/mavlink/mavlink_ulog.cpp,113,if (hrt_elapsed_time(&_last_sent_time) > ulog_stream_ack_s::ACK_TIMEOUT * 1000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+835,platforms/nuttx/src/px4/common/cpuload.cpp,176,if (task.valid && (task.curr_start_time > 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+836,src/drivers/uavcan/sensors/battery.cpp,236,if (_battery_status[instance].timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+837,src/modules/fw_lateral_longitudinal_control/FwLateralLongitudinalControl.cpp,515,} else if (fuel_tank_status.timestamp > _time_last_fuel_fraction_update) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+838,msg/translation_node/translations/translation_home_position_v2.h,56,msg_older.pitch = msg_newer.valid_attitude ? msg_newer.pitch : NAN;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+839,src/drivers/imu/analog_devices/adis16448/ADIS16448.cpp,321,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+840,src/modules/navigator/DetectAndAvoid/detect_and_avoid.cpp,465,if (global_position.timestamp == 0 || hrt_elapsed_time(&global_position.timestamp) > kOwnshipPositionTimeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+841,src/drivers/imu/invensense/icm42688p/ICM42688P.cpp,302,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+842,src/modules/commander/HealthAndArmingChecks/HealthAndArmingChecksTest.cpp,342,daa_status.timestamp = now > 2_s ? now - 2_s : 0;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+843,src/modules/sensors/vehicle_optical_flow/RingBuffer.hpp,105,if (timestamp >= _buffer[index].time_us && timestamp < _buffer[index].time_us + (uint64_t)100'000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+844,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,1627,"if (Time_CheckTimeoutUSec(&start, timeout_us)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+845,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,202,if (_throttle.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+846,src/drivers/rc_input/RCInput.cpp,1006,if (hrt_elapsed_time(&_input_rc.timestamp) < 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+847,platforms/nuttx/src/px4/nxp/nxp_common/flexio_uart/flexio_uart.c,477,while (!s->tx_done && hrt_absolute_time() < deadline) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+848,platforms/nuttx/src/px4/nxp/s32k3xx/io_pins/io_timer.c,276,if (validate_timer_index(timer) < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+849,src/modules/airspeed_selector/AirspeedValidator.cpp,330,if (_checks_clear_delay > 0.f && (timestamp > _time_checks_failed + static_cast<hrt_abstime>(_checks_clear_delay * 1_s))) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+850,src/modules/commander/ModeManagement.cpp,520,if (_modes.valid(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+851,src/modules/px4iofirmware/px4io.cpp,137,if (msg_counter != last_msg_counter) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+852,src/drivers/imu/invensense/icm20608g/ICM20608G.cpp,309,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+853,src/drivers/imu/invensense/mpu9250/MPU9250_AK8963.cpp,126,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+854,src/modules/flight_mode_manager/tasks/AutoFollowTarget/follow_target_estimator/TargetEstimator.cpp,265,"if (measurement_can_be_fused(pos_measured, _pos_measurement_old, _last_position_fusion_timestamp,",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+855,src/drivers/magnetometer/akm/ak8963/AK8963.cpp,181,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+856,src/modules/ekf2/EKF2.cpp,2683,if ((distance_sensor.timestamp != 0) && (distance_sensor.timestamp > timestamp_stale),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+857,src/drivers/optical_flow/paw3902/PAW3902.cpp,496,if (publish || (hrt_elapsed_time(&_last_publish) >= kBackupScheduleIntervalUs)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+858,src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp,731,if (!context.isArmed() || (now > _last_gnss_fusion_time_us + kGnssRecentlyFusedTimeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+859,platforms/nuttx/src/px4/rpi/rpi_common/adc/adc.cpp,115,if ((hrt_absolute_time() - now) > 500) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+860,src/modules/logger/logger.cpp,468,if (sub.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+861,src/modules/mavlink/streams/OPEN_DRONE_ID_LOCATION.hpp,117,if (_vehicle_status_sub.copy(&vehicle_status) && hrt_elapsed_time(&vehicle_status.timestamp) < 10_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+862,src/modules/navigator/navigator_main.cpp,1152,if (_wait_for_vehicle_status_timestamp != 0 && _vstatus.timestamp > _wait_for_vehicle_status_timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+863,src/drivers/transponder/sagetech_mxs/sg_sdk/sgDecodeSVR.c,223,if (svr->validity.surfSpeed) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+864,platforms/nuttx/src/px4/nxp/s32k1xx/io_pins/io_timer.c,552,if (validate_timer_index(timer) != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+865,src/modules/navigator/mission_base.cpp,443,if (_navigator->get_mission_result()->valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+866,src/modules/navigator/MissionFeasibility/FeasibilityChecker.cpp,82,if (home.valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+867,src/drivers/px4io/px4io.cpp,949,if ((hrt_elapsed_time(&_last_status_publish) >= 1_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+868,src/drivers/hygrometer/sht3x/sht3x.cpp,233,if ((hrt_absolute_time() - measurement_time) > 3000000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+869,src/modules/vision_target_estimator/Position/VTEPosition.cpp,623,"if (!_uav_gps_vel.valid || !isTimeDifferenceWithin(_uav_gps_vel.timestamp, sample_time, _meas_updated_timeout_us)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+870,src/drivers/imu/analog_devices/adis16470/ADIS16470.cpp,105,if (hrt_absolute_time() < 205_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+871,src/modules/ekf2/EKF2Selector.cpp,720,if (_instance[i].healthy.get_state() && (i != _selected_instance)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+872,src/modules/ekf2/EKF/estimator_interface.cpp,213,if (_gnss_yaw_buffer == nullptr || !_gnss_yaw_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+873,src/modules/mavlink/open_drone_id_translations.cpp,223,} else if (elapsed < 700_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+874,src/modules/flight_mode_manager/tasks/Auto/FlightTaskAuto.cpp,555,if (_sub_home_position.get().valid_lpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+875,src/modules/fw_autotune_attitude_control/fw_autotune_attitude_control.cpp,184,if (hrt_elapsed_time(&_last_publish) > _publishing_dt_hrt || _last_publish == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+876,src/drivers/distance_sensor/ll40ls/LidarLiteI2C.cpp,354,if (hrt_absolute_time() - _acquire_time_usec > LL40LS_CONVERSION_TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+877,src/drivers/imu/invensense/mpu6500/MPU6500.cpp,218,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+878,src/modules/commander/esc_calibration.cpp,129,if (now > (timeout_start + 6_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+879,src/modules/logger/watchdog.cpp,60,if (log_writer_task.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+880,src/modules/mavlink/mavlink_receiver.cpp,4561,if ((_received_msg_stats[msg_stats_slot].last_time_received_ms != 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+881,src/modules/commander/ModeManagement.cpp,145,if (_modes[matching_idx].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+882,src/modules/commander/ModeManagement.cpp,653,if (_modes.valid(nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+883,src/modules/ekf2/EKF2SelectorTest.cpp,156,if (status.timestamp > start) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+884,src/modules/sensors/data_validator/DataValidatorGroup.cpp,93,if (!validator) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+885,src/modules/ekf2/EKF2Selector.cpp,266,if (prev_healthy != _instance[i].healthy.get_state()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+886,src/modules/vision_target_estimator/Position/VTEPosition.cpp,489,if (!_local_velocity.valid || !isMeasRecent(_local_velocity.timestamp)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+887,src/lib/parameters/flashparams/flashfs.c,537,"if (valid_magic(pmagic) && crc_header_ok(pf, pe)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+888,platforms/qurt/src/px4/SerialImpl.cpp,115,if (!validatePort(_port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+889,platforms/nuttx/src/px4/nxp/kinetis/io_pins/io_timer.c,534,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+890,src/drivers/px4io/px4io.cpp,524,if (hrt_elapsed_time(&_poll_last) >= 20_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+891,src/drivers/imu/invensense/mpu9250/MPU9250.cpp,331,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+892,src/modules/mavlink/mavlink_ulog.cpp,150,if (ulog_data.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+893,platforms/ros2/include/uORB/Subscription.hpp,92,if (valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+894,src/modules/commander/failsafe/framework.cpp,761,} else if (timeout_s < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+895,src/drivers/imu/invensense/icm40609d/ICM40609D.cpp,548,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+896,src/modules/rover_mecanum/MecanumAttControl/MecanumAttControl.cpp,85,if (hrt_elapsed_time(&_last_yaw_setpoint_timestamp) > YAW_SETPOINT_TIMEOUT_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+897,src/modules/mavlink/streams/HOME_POSITION.hpp,74,msg.x = home.valid_lpos ? home.x : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+898,src/modules/navigator/mission_base.cpp,994,if (forced || _mission_check_state == MissionCheckState::Deferred || inputs_changed || (!fence_ready && result.valid)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+899,platforms/nuttx/src/px4/stm/stm32_common/io_pins/io_timer.c,709,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+900,src/drivers/uavcan/uavcan_main.cpp,1288,if (now - _last_node_status_pub >= status_pub_interval) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+901,src/modules/navigator/vtol_takeoff.cpp,57,if (hrt_elapsed_time(&_navigator->get_global_position()->timestamp) < 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+902,src/modules/navigator/mission_base.cpp,620,if (pos_sp_triplet->current.valid &&,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+903,src/modules/navigator/geofence.cpp,273,if (_initiate_fence_updated || (_fence_retry_time != 0 && hrt_absolute_time() >= _fence_retry_time)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+904,src/modules/commander/accelerometer_calibration.cpp,472,if ((arp.timestamp > 0) && (arp.device_id != 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+905,src/modules/rc_update/rc_update.cpp,532,if (hrt_elapsed_time(&_last_rc_to_param_map_time) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+906,src/modules/replay/ReplayEkf2.cpp,330,if (timestamp >= sub.next_timestamp + ekf2_relative_timestamp::kResolutionUs) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+907,src/modules/mavlink/streams/OPEN_DRONE_ID_SYSTEM.hpp,76,if (!_vehicle_gnss_sub.copy(&vehicle_gnss) || hrt_elapsed_time(&vehicle_gnss.timestamp) >= 10_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+908,src/drivers/imu/bosch/bmi085/BMI085_Gyroscope.cpp,152,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+909,src/modules/mavlink/streams/GLOBAL_POSITION_INT.hpp,76,if ((home.timestamp > 0) && home.valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+910,src/modules/ekf2/EKF/estimator_interface.cpp,537,if (_drag_buffer == nullptr || !_drag_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+911,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,677,"((flags & DataValidator::ERROR_FLAG_TIMEOUT) ? "" TIMEOUT"" : """"),",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+912,src/modules/commander/baro_calibration.cpp,113,if ((hrt_elapsed_time(&sensor_gnss.timestamp) < 1_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+913,platforms/nuttx/src/px4/rpi/rpi_common/adc/adc.cpp,147,if ((hrt_absolute_time() - now) > 50) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+914,src/drivers/power_monitor/ina228/ina228.cpp,264,if (hrt_elapsed_time(&_trigger_time) + _trigger_write_min_us < CONVERSION_TIME_MAX_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+915,src/modules/commander/commander_helper.cpp,317,} else if (hrt_absolute_time() > blink_msg_end) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+916,src/drivers/dshot/DShotTelemetry.cpp,161,if (hrt_absolute_time() < _settings_retry_after) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+917,src/drivers/uavcan/sensors/gnss.cpp,606,if (!pending.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+918,src/modules/commander/HealthAndArmingChecks/HealthAndArmingChecks.cpp,109,if ((now > _failsafe_flags.timestamp + 500_ms) || results_changed) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+919,src/modules/vision_target_estimator/Position/VTEPosition.cpp,308,if (_vte_aid_mask.flags.use_target_gps_vel && _target_gps_vel.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+920,src/drivers/magnetometer/bosch/bmm150/BMM150.cpp,229,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+921,src/drivers/imu/bosch/bmi088/BMI088_Accelerometer.cpp,266,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+922,src/modules/vision_target_estimator/Position/VTEPosition.cpp,282,if (_vte_aid_mask.flags.use_mission_pos && _mission_land_position.valid && _uav_gps_position.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+923,src/modules/commander/ModeManagement.cpp,738,if (_modes.valid(nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+924,src/drivers/imu/bosch/bmi088_i2c/BMI088_Accelerometer.cpp,180,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+925,boards/modalai/voxl2/src/drivers/qurt/spektrum_rc/spektrum_rc.cpp,263,if (valid_chans == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+926,platforms/nuttx/src/canbootloader/arch/stm/stm32f7/drivers/can/driver.c,359,if (timer_expired(timeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+927,src/drivers/telemetry/iridiumsbd/IridiumSBD.cpp,385,if (((hrt_absolute_time() - _last_signal_check) > SATCOM_SIGNAL_REFRESH_DELAY),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+928,src/lib/parameters/flashparams/flashfs32.c,543,"if (valid_magic(pmagic) && crc_header_ok(pf, pe)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+929,src/modules/airspeed_selector/AirspeedValidator.cpp,123,if (hrt_elapsed_time(&_begin_current_scale_check) > _scale_check_window) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+930,src/drivers/imu/invensense/mpu9250/MPU9250_I2C.cpp,186,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+931,platforms/nuttx/src/px4/nxp/kinetis/adc/adc.cpp,134,if ((hrt_absolute_time() - now) > 500) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+932,src/drivers/barometer/invensense/icp101xx/ICP101XX.cpp,186,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+933,src/modules/vision_target_estimator/Position/VTEPosition.cpp,646,if (!_pos_rel_gnss.valid || !isMeasRecent(_pos_rel_gnss.timestamp),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+934,src/modules/mavlink/streams/OPEN_DRONE_ID_LOCATION.hpp,185,if (_vehicle_air_data_sub.copy(&vehicle_air_data) && (hrt_elapsed_time(&vehicle_air_data.timestamp) < 10_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+935,src/drivers/uavcan/libdronecan/libuavcan/src/transport/uc_can_io.cpp,206,if (p->isExpired(timestamp)),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+936,src/modules/ekf2/EKF2.cpp,2606,".time_us = (gnss_heading.timestamp_sample > 0) ? gnss_heading.timestamp_sample : gnss_heading.timestamp,",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+937,src/drivers/imu/invensense/icm40609d/ICM40609D.cpp,259,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+938,src/modules/mavlink/mavlink_receiver.cpp,3755,"if (_mavlink_statustext_handler.should_publish_current(statustext, hrt_absolute_time())) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+939,src/drivers/optical_flow/paw3902/PAW3902.cpp,252,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+940,src/modules/navigator/mission_route_geofence.cpp,165,if (!projection.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+941,src/modules/commander/gyro_calibration.cpp,195,if (gyro_sub.advertised() && (gyro_sub.get().device_id != 0) && (gyro_sub.get().timestamp > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+942,src/drivers/imu/invensense/icm42670p/ICM42670P.cpp,281,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+943,src/drivers/uavcan/uavcan_drivers/stm32/driver/src/uc_stm32_thread.cpp,32,"if (clock_gettime(CLOCK_REALTIME, &abstime) == 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+944,src/modules/replay/Replay.cpp,463,"if (orb_fields == ""uint64_t timestamp;float[3] gyro_rad;uint32_t gyro_integral_dt;""",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+945,src/modules/sensors/voted_sensors_update.cpp,90,if (imu.advertised() && (imu.get().timestamp != 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+946,src/drivers/vtx/protocol.h,169,if (hrt_elapsed_time(&start_time_us) > 200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+947,src/modules/sensors/voted_sensors_update.cpp,557,if (_last_accel_timestamp[_accel.last_best_vote]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+948,platforms/nuttx/src/canbootloader/arch/stm/stm32f7/drivers/can/driver.c,468,if (timeout < 1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+949,src/modules/mavlink/streams/POSITION_TARGET_GLOBAL_INT.hpp,75,if (pos_sp_triplet.timestamp > 0 && pos_sp_triplet.current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+950,src/lib/ringbuffer/TimestampedRingBuffer.hpp,250,if (timestamp >= _buffer[index].time_us && timestamp < _buffer[index].time_us + (uint64_t)1e5) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+951,src/modules/ekf2/EKF2.cpp,2584,if (_last_geoid_height_update_us == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+952,src/lib/collision_prevention/CollisionPrevention.cpp,163,if (getTime() > _data_timestamps[i] + RANGE_STREAM_TIMEOUT_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+953,platforms/nuttx/src/px4/common/SerialImpl.cpp,56,if (validatePort(port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+954,src/systemcmds/serial_test/serial_test.c,929,"if (diff_ms(&current, &last_timeout) > 1000) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+955,platforms/nuttx/src/canbootloader/arch/stm/stm32f4/drivers/can/driver.c,483,if (timeout < 1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+956,src/modules/navigator/mission_base.cpp,984,if (!forced && (!_navigator->home_global_position_valid() || _navigator->get_global_position()->timestamp == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+957,src/modules/vision_target_estimator/tasks/PrecLandTask.cpp,116,if (_pos_sp_triplet_buffer.next.valid && _pos_sp_triplet_buffer.next.type == position_setpoint_s::SETPOINT_TYPE_LAND) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+958,src/lib/parameters/flashparams/flashfs.c,486,if (!valid_magic(pmagic)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+959,src/drivers/imu/invensense/mpu9250/MPU9250.cpp,215,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+960,src/modules/commander/HomePosition.cpp,70,} else if (_home_position_pub.get().valid_hpos && _home_position_pub.get().valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+961,src/modules/fw_mode_manager/FixedWingModeManager.cpp,492,} else if (hrt_elapsed_time(&_time_in_fixed_bank_loiter) < (_param_fw_gpsf_lt.get() * 1_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+962,src/drivers/magnetometer/rm3100/rm3100.cpp,103,while ((hrt_absolute_time() - t_start) < BIST_DUR_USEC) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+963,src/modules/vision_target_estimator/tasks/PrecTakeoffTask.cpp,84,if (_home_ref.valid || updateHomeReference(home_aid_enabled)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+964,src/drivers/magnetometer/akm/ak09940a/AK09940A.cpp,175,if (hrt_elapsed_time(&_reset_timestamp) > 30_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+965,src/drivers/rc_input/RCInput.cpp,829,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+966,src/modules/spacecraft/SpacecraftPositionControl/SpacecraftPositionControl.cpp,208,if ((_setpoint.timestamp != 0) && (_setpoint.timestamp < vehicle_local_position.timestamp)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+967,src/drivers/rc/ghst_rc/GhstRc.cpp,252,if (!rc_updated && (hrt_elapsed_time(&_timestamp_last_signal) > 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+968,src/modules/uxrce_dds_client/vehicle_command_srv.cpp,71,if (cmd_ack.command == last_command_sent_ && cmd_ack.timestamp > last_command_sent_timestamp_) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+969,src/modules/commander/HealthAndArmingChecks/checks/loggerCheck.cpp,53,if (hrt_elapsed_time(&status.timestamp) < 3_s && status.is_logging) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+970,src/drivers/osd/msp_osd/uorb_to_msp.cpp,466,if (home_position.valid_hpos,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+971,src/drivers/uavcan/uavcan_drivers/stm32h7/driver/src/uc_stm32h7_thread.cpp,32,"if (clock_gettime(CLOCK_REALTIME, &abstime) == 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+972,src/modules/commander/ModeManagement.cpp,195,"if (valid(nav_state) && strncmp(name, _modes[nav_state - FIRST_EXTERNAL_NAV_STATE].name, sizeof(Mode::name)) == 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+973,src/modules/navigator/precland.cpp,409,if (_target_acquired_time && (hrt_absolute_time() > _target_acquired_time + 1000000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+974,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,1915,"if (Time_CheckTimeoutUSec(&start, timeout_us)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+975,src/drivers/px4io/px4io.cpp,406,} while (protocol == _io_reg_get_error && (hrt_elapsed_time(&start_try_time) < 700U * 1000U));,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+976,src/drivers/osd/msp_osd/uorb_to_msp.cpp,78,if (now > vehicle_status.timestamp + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+977,src/modules/spacecraft/SpacecraftPositionControl/PositionControl/PositionControl.cpp,103,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+978,src/modules/vision_target_estimator/Position/VTEPosition.cpp,1005,"if (!getOffsetUavVel(_uav_gps_vel.timestamp, vel_uav_ned)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+979,src/modules/commander/failsafe/framework.cpp,155,if (_current_delay < elapsed_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+980,src/modules/mavlink/open_drone_id_translations.cpp,208,} else if (elapsed < 200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+981,src/modules/ekf2/EKF2.cpp,2038,status.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+982,src/modules/commander/Commander.cpp,3206,if (manual_control_updated && manual_control_setpoint.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+983,src/drivers/distance_sensor/broadcom/afbrs50/AFBRS50.cpp,923,if (_last_error_status != STATUS_OK) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+984,src/modules/mavlink/mavlink_main.cpp,913,if (_last_write_try_time != 0 &&,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+985,src/modules/commander/HealthAndArmingChecks/escChecksTest.cpp,121,if (_esc_time == 0) { _esc_time = hrt_absolute_time(); },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+986,src/modules/temperature_compensation/temperature_calibration/gyro.cpp,98,if (hrt_absolute_time() > 10E6) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+987,src/drivers/rc_input/RCInput.cpp,775,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+988,src/lib/perf/perf_counter.cpp,358,if (tm < (uint32_t)elapsed) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+989,src/modules/commander/ModeManagement.cpp,69,if (valid(id)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+990,src/drivers/uavcan/libdronecan/libuavcan/src/transport/uc_can_io.cpp,462,if (masks.write == 0 || timed_out),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+991,src/modules/control_allocator/ControlAllocator.cpp,751,const float ice_shedding_output = elapsed_in_period < ICE_SHEDDING_ON_SEC ? ICE_SHEDDING_OUTPUT : 0.0f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+992,src/modules/commander/accelerometer_calibration.cpp,314,if (accel_sub.advertised() && (accel_sub.get().device_id != 0) && (accel_sub.get().timestamp > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+993,src/drivers/magnetometer/vtrantech/vcm1193l/VCM1193L.cpp,134,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+994,src/drivers/imu/invensense/icm20948/ICM20948_AK09916.cpp,112,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+995,src/drivers/magnetometer/bosch/bmm150/BMM150.cpp,356,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+996,src/modules/ekf2/EKF/estimator_interface.cpp,251,if (_baro_buffer == nullptr || !_baro_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+997,src/modules/navigator/takeoff.cpp,282,if (_navigator->get_loiter_min_alt() > FLT_EPSILON && _navigator->get_home_position()->valid_alt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+998,src/drivers/distance_sensor/ptgl100/PTGL100.cpp,284,if ((_last_start_command == 0 || hrt_elapsed_time(&_last_start_command) >= RETRY_INTERVAL),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+999,src/modules/navigator/mission_base.cpp,1775,if (_navigator->get_position_setpoint_triplet()->previous.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1000,src/drivers/adc/board_adc/ADC.cpp,285,system_power.brick_valid |=  valid_chan[b] ? 1 << b : 0;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1001,src/modules/navigator/mission_base.cpp,960,if (mission_changed && result.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1002,src/modules/mc_pos_control/MulticopterPositionControl.cpp,615,if (now < _last_valid_setpoint.timestamp + 200_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1003,boards/tustin/mach/src/led.c,102,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1004,platforms/nuttx/src/px4/nxp/s32k3xx/io_pins/io_timer.c,258,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1005,src/modules/navigator/rtl_mission_fast_reverse.cpp,209,if (pos_sp_triplet->current.valid && pos_sp_triplet->current.type == position_setpoint_s::SETPOINT_TYPE_POSITION) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1006,src/modules/navigator/mission_route_geofence.cpp,139,if (reference.candidate_buffer.count == 0 || !anchor.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1007,src/drivers/uavcan/uavcan_drivers/kinetis/driver/src/uc_kinetis_thread.cpp,30,"if (clock_gettime(CLOCK_REALTIME, &abstime) == 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1008,boards/corvon/743v2/src/led.c,107,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1009,src/drivers/dshot/DShotTelemetry.cpp,225,if (hrt_elapsed_time(&_command_response_start) > COMMAND_RESPONSE_TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1010,src/drivers/imu/invensense/icm20948/ICM20948.cpp,333,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1011,src/modules/navigator/mission_base.cpp,887,if (!_route_join_position.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1012,src/drivers/camera_capture/camera_capture.cpp,167,} else if (_trigger.edge_state == 0 && _last_trig_begin_time > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1013,src/modules/mavlink/streams/VFR_HUD.hpp,127,if (air_data.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1014,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,233,if (!mag_bias_est.valid[mag_index] || !mag_bias_est.stable[mag_index]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1015,src/lib/drivers/iim4265x/IIM4265X.cpp,837,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1016,platforms/nuttx/src/px4/common/cpuload.cpp,123,if (!task.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1017,src/drivers/distance_sensor/ll40ls/LidarLiteI2C.cpp,420,if (hrt_elapsed_time(&_acquire_time_usec) > LL40LS_CONVERSION_TIMEOUT) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1018,src/drivers/imu/invensense/icm20948/ICM20948.cpp,314,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1019,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,190,if (_epv.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1020,platforms/nuttx/src/px4/nxp/kinetis/adc/adc.cpp,165,if ((hrt_absolute_time() - now) > 10) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1021,platforms/common/uORB/uORB.cpp,391,"if (strcmp(c_type, ""uint64_t"") == 0 && strcmp(field_name, ""timestamp"") == 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1022,src/modules/commander/HealthAndArmingChecks/checks/externalChecks.cpp,291,if (!timed_out && valid && _current_request_id == reply.request_id) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1023,src/drivers/gnss/septentrio/septentrio.cpp,1451,_sensor_gnss_relative.position[2] = valid ? -static_cast<float>(aux.delta_up) : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1024,src/modules/px4iofirmware/controls.cpp,380,if (!rc_input_lost && hrt_elapsed_time(&system_state.rc_channels_timestamp_received) > 200000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1025,src/drivers/uavcan/libdronecan/libuavcan/include/uavcan/protocol/dynamic_node_id_server/node_discoverer.hpp,288,if (msg.uptime_sec < data->last_seen_uptime),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1026,platforms/posix/src/px4/common/SerialImpl.cpp,357,if (elapsed_time_us > timeout_us) { break; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1027,platforms/nuttx/src/px4/nxp/imxrt/io_pins/io_timer.c,231,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1028,src/systemcmds/failure/failure.cpp,155,while (hrt_elapsed_time(&command.timestamp) < 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1029,src/modules/mavlink/mavlink_main.cpp,3643,if (_tstatus.timestamp > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1030,platforms/nuttx/src/px4/nxp/kinetis/io_pins/io_timer.c,318,if (validate_timer_index(timer) < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1031,src/modules/commander/HomePosition.cpp,62,if (_home_position_pub.get().valid_lpos && _local_position_sub.get().xy_valid && _local_position_sub.get().z_valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1032,src/drivers/imu/invensense/icm20948/ICM20948.cpp,227,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1033,src/drivers/rc_input/RCInput.cpp,671,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1034,src/modules/mavlink/mavlink_receiver.cpp,3770,if ((t >= _last_heartbeat_check + (TIMEOUT / 2)) || force) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1035,platforms/nuttx/src/px4/common/print_load.cpp,152,if (system_load.tasks[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1036,src/modules/commander/Commander.cpp,2098,"if (_failure_detector.update(_vehicle_status, _vehicle_control_mode, _vehicle_land_detected, hrt_absolute_time())) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1037,src/drivers/imu/invensense/mpu6000/MPU6000.cpp,265,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1038,src/modules/vision_target_estimator/Position/VTEPosition.cpp,660,if (_local_velocity.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1039,src/modules/commander/HomePosition.cpp,208,if (home.manual_home || (home.valid_lpos && home.valid_hpos && home.valid_alt)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1040,src/modules/flight_mode_manager/tasks/Takeoff/FlightTaskTakeoff.cpp,124,if (current.valid && (current.type != position_setpoint_s::SETPOINT_TYPE_IDLE) && setpoint_altitude_is_amsl(current),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1041,src/modules/replay/ReplayEkf2.cpp,291,if (sub.orb_meta && sub.next_timestamp == timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1042,src/modules/mavlink/streams/SCALED_IMU3.hpp,113,if (msg.time_boot_ms == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1043,src/drivers/imu/invensense/icm42605/ICM42605.cpp,154,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1044,src/modules/sensors/vehicle_imu/VehicleIMU.cpp,322,if (accel.timestamp < accel.timestamp_sample) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1045,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,315,"if (_debug) { PX4_INFO(""Successful write of actuator back to the simulator: %d at %llu"", writeRetval, hrt_absolute_time()); }",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1046,src/modules/sensors/vehicle_magnetometer/VehicleMagnetometer.cpp,676,"((flags & DataValidator::ERROR_FLAG_STALE_DATA) ? "" STALE"" : """"),",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1047,src/modules/navigator/mission_route_cache.cpp,264,if (!state.ready && hrt_absolute_time() >= state.retry.retry_at) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1048,platforms/nuttx/src/px4/nxp/kinetis/io_pins/io_timer.c,300,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1049,platforms/nuttx/src/px4/stm/stm32_common/adc/adc.cpp,217,if ((hrt_absolute_time() - now) > 50) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1050,src/modules/commander/ModeManagement.cpp,492,if (_modes.valid(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1051,src/drivers/uavcan/actuators/servo.cpp,57,if ((timestamp - _prev_cmd_pub).toUSec() < (1000000 / _max_rate_hz)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1052,src/modules/ekf2/EKF2.cpp,2721,if (ekf2_timestamps.timestamp > _last_range_sensor_update + 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1053,src/modules/mavlink/mavlink_receiver.cpp,4179,if ((stime != 0 && (hrt_elapsed_time(&stime) > 3_s)),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1054,src/drivers/uavcan/uavcan_main.cpp,1219,if (now - _last_can_status_pub >= status_pub_interval) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1055,src/modules/commander/HealthAndArmingChecks/checks/batteryCheck.cpp,150,if (!stale) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1056,src/modules/mavlink/streams/TIME_ESTIMATE_TO_TARGET.hpp,68,msg.safe_return = rtl_estimate.valid ? static_cast<int32_t>(rtl_estimate.safe_time_estimate) : -1;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1057,src/modules/ekf2/EKF/estimator_interface.cpp,138,if (_mag_buffer == nullptr || !_mag_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1058,src/modules/navigator/DetectAndAvoid/detect_and_avoid.cpp,472,if (local_position.timestamp == 0 || hrt_elapsed_time(&local_position.timestamp) > kOwnshipPositionTimeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1059,src/modules/navigator/loiter.cpp,202,if (rep->current.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1060,src/drivers/imu/nxp/fxas21002c/FXAS21002C.cpp,384,if (hrt_elapsed_time(&_last_temperature_update) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1061,src/modules/sensors/voted_sensors_update.cpp,365,"((flags & DataValidator::ERROR_FLAG_TIMEOUT) ? "" TIMEOUT"" : """"),",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1062,platforms/nuttx/src/px4/stm/stm32h7/adc/adc.cpp,303,if ((hrt_absolute_time() - now) > 15000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1063,src/drivers/transponder/sagetech_mxs/sg_sdk/sgDecodeSVR.c,211,if (svr->validity.baroVRate || svr->validity.geoVRate) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1064,src/modules/vision_target_estimator/Position/VTEPosition.cpp,603,if (_target_gps_vel.valid && isMeasRecent(_target_gps_vel.timestamp)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1065,src/modules/fw_rate_control/FixedwingRateControl.cpp,306,if (hrt_elapsed_time(&launch_detection_status.timestamp) < 100_ms,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1066,src/drivers/uavcannode/Publishers/StaticTemperature.hpp,76,if ((hrt_elapsed_time(&_last_static_temperature_publish) > 1_s) && uORB::SubscriptionCallbackWorkItem::update(&baro)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1067,src/drivers/test_ppm/test_ppm.cpp,227,"if (ch > 18 || ch < 1) {warnx(""channel is not valid."");}",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1068,src/modules/logger/logger.cpp,1088,if (hrt_elapsed_time(&_logger_status_last) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1069,src/modules/navigator/rtl_mission_safe_point_follow.cpp,523,if (active ? _route_join_position.valid() : !_plan.skipsRoute()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1070,src/lib/parameters/flashparams/flashfs.c,591,if (valid_entry(pf) && pf->file_token.t == token.t) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1071,src/drivers/voxl2_io/voxl2_io.cpp,284,if (hrt_elapsed_time(&_last_uart_passthru) > 50_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1072,src/drivers/imu/bosch/bmi055/BMI055_Accelerometer.cpp,249,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1073,src/modules/sensors/vehicle_acceleration/VehicleAcceleration.cpp,96,if (imu_status.advertised() && (imu_status.get().timestamp != 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1074,src/drivers/imu/invensense/icm42688p/ICM42688P.cpp,680,"if (ProcessTemperature(buffer.f, valid_samples)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1075,src/modules/vision_target_estimator/Position/VTEPosition.cpp,1142,if (!_gps_pos_offset_ned.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1076,src/drivers/tap_esc/TAP_ESC.cpp,138,if (!valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1077,src/drivers/imu/invensense/icm42605/ICM42605.cpp,573,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1078,src/modules/events/set_leds.cpp,65,if (hrt_absolute_time() < 10_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1079,platforms/common/uORB/SubscriptionBlocking.hpp,135,if (updatedBlocking(timeout_us)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1080,src/modules/mc_pos_control/PositionControl/PositionControl.cpp,115,if (valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1081,src/modules/mavlink/streams/SCALED_PRESSURE3.hpp,82,if (msg.time_boot_ms == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1082,platforms/nuttx/src/bootloader/common/bl.c,717,if (timeout && !timer[TIMER_BL_WAIT]) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1083,src/modules/ekf2/EKF2.cpp,1247,att.timestamp = _replay_mode ? timestamp : hrt_absolute_time();,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1084,src/drivers/transponder/sagetech_mxs/sg_sdk/sgDecodeSVR.c,169,if (svr->validity.geoAlt) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1085,src/modules/control_allocator/VehicleActuatorEffectiveness/RotorWakeEffectivenessScale.cpp,78,if (_hover_thrust_estimate_sub.update(&hover_thrust_estimate) && hover_thrust_estimate.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1086,src/modules/navigator/mission_route_planner.cpp,346,if (!path.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1087,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,219,if (t > _last_reset_time + 60_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1088,src/modules/ekf2/EKF2Selector.cpp,756,if (_instance[_selected_instance].healthy.get_state()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1089,src/drivers/uavcan/uavcan_drivers/socketcan/driver/src/socketcan.cpp,592,if (timeout_usec < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1090,src/modules/muorb/apps/uORBAppsProtobufChannel.cpp,220,if (timeout == -1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1091,platforms/nuttx/src/bootloader/common/bl.c,697,if (timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1092,src/drivers/imu/bosch/bmi085/BMI085_Accelerometer.cpp,167,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1093,src/drivers/gnss/septentrio/septentrio.cpp,1450,_sensor_gnss_relative.position[1] = valid ? static_cast<float>(aux.delta_east) : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1094,platforms/nuttx/src/px4/nxp/s32k3xx/io_pins/io_timer.c,240,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1095,src/drivers/gnss/septentrio/septentrio.cpp,491,valid_chosen_baud_rate ? arguments.baud_rate_secondary : k_default_baud_rate);,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1096,src/drivers/imu/invensense/icm20602/ICM20602.cpp,226,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1097,src/drivers/actuators/voxl_esc/voxl_esc.cpp,185,while ((!got_response) && (hrt_elapsed_time(&t_request) < t_timeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1098,src/lib/battery/battery.cpp,129,if (!_connected || (_last_unconnected_timestamp == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1099,src/modules/sensors/vehicle_angular_velocity/VehicleAngularVelocity.cpp,624,if (esc_connected && (time_now_us < esc_report.timestamp + DYNAMIC_NOTCH_FITLER_TIMEOUT)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1100,src/modules/navigator/mission_route_geofence.cpp,112,"if (!route_start.valid() || !home.valid() || !isGoalInsideFence(_geofence, home, route_start.alt)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1101,src/modules/ekf2/EKF2Selector.cpp,97,} else if (!_instance[_selected_instance].healthy.get_state() && (_instance[_selected_instance].healthy_count > 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1102,src/drivers/imu/invensense/icm20948/ICM20948_I2C_Passthrough.cpp,201,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1103,src/modules/flight_mode_manager/tasks/Auto/FlightTaskAuto.cpp,476,} else if (position_setpoint_triplet.next.valid && setpoint_position_is_finite(position_setpoint_triplet.next),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1104,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,2206,"if (Time_CheckTimeoutMSec(&start, timeout_ms)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1105,src/drivers/cyphal/Cyphal.cpp,407,if (hrt_elapsed_time(&_uavcan_node_port_List_last) < 3_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1106,src/drivers/imu/invensense/icm45686/ICM45686.cpp,183,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1107,src/modules/vision_target_estimator/Position/VTEPosition.cpp,1323,if (timestamp == 0),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1108,src/lib/parameters/parameters_remote.cpp,288,if ((rsp.request_timestamp == req.timestamp) && (rsp.parameter_index == req.parameter_index)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1109,src/drivers/magnetometer/qmc5883l/QMC5883L.cpp,225,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1110,src/modules/load_mon/LoadMon.cpp,133,if (_last_total_time_stamp == 0 || _last_spent_time_stamp == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1111,platforms/nuttx/src/bootloader/common/lib/uart.c,113,while (timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1112,src/modules/mavlink/open_drone_id_translations.cpp,211,} else if (elapsed < 300_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1113,src/modules/navigator/mission.cpp,172,if (!_navigator->get_mission_result()->valid || (_mission.count == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1114,src/modules/commander/baro_calibration.cpp,88,while (hrt_elapsed_time(&time_start_us) < 3_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1115,src/drivers/imu/invensense/icm56686/ICM56686.cpp,202,} else if (hrt_elapsed_time(&_reset_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1116,src/modules/mavlink/open_drone_id_translations.cpp,241,} else if (elapsed < 1300_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1117,platforms/posix/src/px4/common/SerialImpl.cpp,483,if (validatePort(port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1118,src/lib/battery/battery.cpp,412,if (!_vehicle_status_is_fw || ((hrt_absolute_time() < _flight_phase_estimation_sub.get().timestamp + 2_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1119,src/drivers/imu/bosch/bmi088/BMI088_Gyroscope.cpp,242,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1120,boards/tustin/mach/src/led.c,90,if (!valid_led_index(led)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1121,platforms/posix/src/px4/common/SerialImpl.cpp,413,if (hrt_elapsed_time(&start_time_us) > timeout_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1122,src/modules/attitude_estimator_q/attitude_estimator_q_main.cpp,343,if (_param_att_acc_comp.get() && (hrt_elapsed_time(&lpos.timestamp) < 20_ms),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1123,src/drivers/telemetry/hott/hott_sensors/hott_sensors.cpp,108,"if (poll(&fds, 1, timeout_ms) > 0) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1124,src/lib/perf/perf_counter.cpp,352,if ((tl > (uint32_t)elapsed) || (tl == 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1125,src/modules/commander/HealthAndArmingChecks/checks/estimatorCheck.cpp,745,if ((vehicle_gnss.timestamp == 0) || (now > vehicle_gnss.timestamp + kGnssDataTimeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1126,platforms/nuttx/src/px4/stm/stm32_common/io_pins/io_timer.c,315,if (validate_timer_index(timer) == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1127,src/modules/mavlink/mavlink_mission.cpp,1593,"if (bad < 0) { PX4_DEBUG(""MAV_CMD %u not in param validation table; add entry to mavlink_command_params.hpp"", (unsigned)mavlink_mission_item->command); }",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1128,src/drivers/imu/analog_devices/adis16470/ADIS16470.cpp,151,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1129,src/drivers/imu/st/lsm6dsv/LSM6DSV.cpp,288,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1130,src/modules/ekf2/EKF2Selector.cpp,251,} else if (!_instance[i].timeout && (now > _instance[i].timestamp_last + status_timeout)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1131,src/drivers/imu/invensense/mpu6000/MPU6000.cpp,280,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1132,src/systemcmds/sd_bench/sd_bench.cpp,247,while ((int64_t)hrt_elapsed_time(&start) < (int64_t)cfg->run_duration * 1000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1133,src/modules/sensors/vehicle_air_data/VehicleAirData.cpp,455,if (flags & DataValidator::ERROR_FLAG_TIMEOUT) { failover_reason = failover_reason | events::px4::enums::sensor_failover_reason_t::timeout; },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1134,src/drivers/imu/invensense/icm20649/ICM20649.cpp,158,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1135,src/drivers/imu/invensense/icm42670p/ICM42670P.cpp,146,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1136,src/modules/control_allocator/ControlAllocator.cpp,482,if (now >= _last_status_pub + 5_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1137,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,198,if (_temperature.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1138,platforms/nuttx/src/px4/rpi/rpi_common/io_pins/io_timer.c,223,if (validate_timer_index(timer) < 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1139,src/modules/commander/ModeManagement.cpp,875,if (!_modes.valid(nav_state)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1140,src/drivers/imu/murata/sch16t/SCH16T.cpp,237,if (ValidateSensorStatus() && ValidateRegisterConfiguration()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1141,src/drivers/magnetometer/akm/ak8963/AK8963.cpp,130,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1142,src/drivers/rc_input/RCInput.cpp,857,} else if (!rc_updated && !_armed && (hrt_elapsed_time(&_input_rc.timestamp_last_signal) > 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1143,src/drivers/actuators/voxl_esc/voxl_esc.cpp,957,if (control.timestamp != _led_rsc.control.timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1144,src/drivers/imu/bosch/bmi085/BMI085_Accelerometer.cpp,266,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1145,src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp,614,if (svr.validity.baroVRate || svr.validity.geoVRate) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1146,src/modules/px4iofirmware/px4io.cpp,389,if ((hrt_absolute_time() - last_heartbeat_time) > heartbeat_period_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1147,src/drivers/imu/bosch/bmi088_i2c/BMI088_Gyroscope.cpp,126,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1148,src/drivers/imu/invensense/icm42688p/ICM42688P.cpp,199,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1149,src/drivers/transponder/sagetech_mxs/SagetechMXS.cpp,597,if (svr.validity.position) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1150,platforms/nuttx/src/px4/nxp/imxrt/adc/adc.cpp,166,if ((hrt_absolute_time() - now) > 500) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1151,src/systemcmds/sd_bench/sd_bench.cpp,277,double speed_kbs = (elapsed > 0.) ? ((double)block_size * num_blocks / elapsed / 1024.) : 0.;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1152,src/drivers/rc_input/RCInput.cpp,619,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1153,platforms/nuttx/src/px4/stm/stm32_common/bitbang_uart/bitbang_uart.cpp,584,if (timeout_us > 0 && now >= deadline) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1154,src/drivers/rc/dsm_rc/DsmRc.cpp,294,if (valid_chans > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1155,src/modules/vision_target_estimator/VisionTargetEst.cpp,455,if (_position_estimator_running && _vte_position.timedOut()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1156,src/systemcmds/sd_bench/sd_bench.cpp,341,while ((int64_t)hrt_elapsed_time(&start) < (int64_t)cfg->run_duration * 1000,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1157,src/drivers/imu/analog_devices/adis16607/ADIS16607.cpp,98,if (hrt_absolute_time() < 50_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1158,src/drivers/optical_flow/paw3902/PAW3902.cpp,990,if (elapsed_last_write < TIME_TSWW_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1159,src/drivers/imu/invensense/icm20602/ICM20602.cpp,561,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1160,src/modules/commander/ModeManagement.cpp,134,if (!_modes[i].valid && first_invalid_idx == -1) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1161,platforms/nuttx/src/bootloader/stm/stm32h7/ecc_scrub.c,79,while ((ECC_DMA_S0CR & ECC_DMA_S0CR_EN) && --timeout) { },76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1162,src/modules/navigator/precland.cpp,138,if ((hrt_elapsed_time(&_target_pose.timestamp) / 1e6f) > _param_pld_btout.get()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1163,src/modules/vtol_att_control/vtol_type.cpp,605,if (_attc->get_pos_sp_triplet()->current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1164,platforms/nuttx/src/px4/stm/stm32_common/dshot/dshot.c,980,while (!_bdshot_cycle_complete[timer_index] && hrt_elapsed_time(&start) < BDSHOT_CYCLE_TIMEOUT_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1165,src/drivers/differential_pressure/ms4525do/MS4525DO.cpp,175,} else if ((status_1 == (uint8_t)STATUS::Normal_Operation) && (status_2 == (uint8_t)STATUS::Stale_Data),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1166,src/drivers/imu/invensense/iam20680hp/IAM20680HP.cpp,295,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1167,src/drivers/voxl2_io/voxl2_io.cpp,629,if (valid_port(atoi(myoptarg))) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1168,platforms/posix/src/px4/common/SerialImpl.cpp,54,if (validatePort(port)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1169,src/modules/replay/ReplayEkf2.cpp,283,while (sub.orb_meta && sub.next_timestamp < timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1170,src/modules/commander/Commander.cpp,3149,if ((hrt_elapsed_time(&_datalink_last_heartbeat_open_drone_id_system) > 3_s),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1171,src/drivers/magnetometer/lsm9ds1_mag/LSM9DS1_MAG.cpp,139,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1172,src/modules/mavlink/open_drone_id_translations.cpp,217,} else if (elapsed < 500_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1173,src/drivers/imu/invensense/mpu6000/MPU6000.cpp,186,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1174,src/modules/vision_target_estimator/Position/VTEPosition.cpp,1044,if (!_gps_pos_offset_ned.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1175,src/drivers/imu/invensense/mpu9250/MPU9250.cpp,345,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1176,src/drivers/dshot/DShotTelemetry.cpp,146,if (hrt_elapsed_time(&_settings_last_publish) < 10_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1177,src/modules/navigator/DetectAndAvoid/detect_and_avoid.cpp,289,"if (!transponder_data_valid(transponder_report, hrt_absolute_time(), traffic_timeout_us)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1178,src/lib/parameters/parameters_primary.cpp,252,if ((rsp.request_timestamp == req.timestamp) && (rsp.parameter_index == req.parameter_index)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1179,src/drivers/imu/invensense/iim20670/IIM20670.cpp,173,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1180,src/modules/vision_target_estimator/VisionTargetEst.cpp,724,"if (hasTimedOutAt(now, last_time, interval)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1181,src/drivers/imu/bosch/bmi270/BMI270.cpp,465,if (hrt_elapsed_time(&_temperature_update_timestamp) >= 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1182,src/modules/uxrce_dds_client/uxrce_dds_client.cpp,559,if (hrt_elapsed_time(&_last_ping) > 1_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1183,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,186,if (_eph.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1184,src/lib/clock_offset_estimator/clock_offset_estimator.cpp,52,const hrt_abstime dt = (local_us > _last_update_us) ? (local_us - _last_update_us) : 0;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1185,src/drivers/magnetometer/vtrantech/vcm1193l/VCM1193L.cpp,155,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1186,src/modules/navigator/loiter.cpp,62,if (_navigator->get_reposition_triplet()->current.valid,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1187,src/modules/mavlink/mavlink_parameters.cpp,553,if ((_param_update_time != 0) && ((_param_update_time + 5 * 1000) < hrt_absolute_time())) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1188,src/modules/commander/HealthAndArmingChecks/checks/airspeedCheck.cpp,53,if (_airspeed_validated_sub.copy(&airspeed_validated) && hrt_elapsed_time(&airspeed_validated.timestamp) < 2_s) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1189,src/modules/vtol_att_control/vtol_att_control_main.cpp,484,if ((_pos_sp_triplet.current.valid && _pos_sp_triplet.current.type == position_setpoint_s::SETPOINT_TYPE_LAND) ||,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1190,src/modules/gimbal/input_fixed.cpp,53,if (timeout_ms > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1191,src/drivers/imu/bosch/bmi085/BMI085_Gyroscope.cpp,119,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1192,src/modules/mavlink/streams/CAMERA_TRIGGER.hpp,83,if (camera_trigger.timestamp > 0 && !camera_trigger.feedback) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1193,src/modules/vtol_att_control/vtol_type.cpp,131,if ((!_tecs_running || (_tecs_running && _fw_virtual_att_sp->timestamp <= _tecs_running_ts)),76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1194,src/drivers/optical_flow/thoneflow/thoneflow.cpp,286,if (!valid || _parse_state != THONEFLOW_PARSE_STATE9_FOOTER) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1195,src/modules/mavlink/streams/GPS_RAW_INT.hpp,157,} else if (_last_send_ts != 0 && (now = hrt_absolute_time()) > _last_send_ts + kNoGpsSendInterval) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1196,src/modules/gimbal/output.cpp,93,if (timeout && type_angle) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1197,src/drivers/imu/bosch/bmi085/BMI085_Accelerometer.cpp,252,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1198,src/modules/vtol_att_control/tailsitter.cpp,282,if (_common_vtol_mode != mode::TRANSITION_TO_FW && hrt_elapsed_time(&_transition_start_timestamp) < 50_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1199,src/modules/commander/HealthAndArmingChecks/checks/flightTimeCheck.cpp,65,const float remaining_flight_time_sec = (context.status().takeoff_time < hrt_absolute_time()) ?,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1200,boards/modalai/voxl2/src/drivers/qurt/dsp_hitl/dsp_hitl.cpp,577,if (hrt_elapsed_time(&start) > (duration * 1000000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1201,src/drivers/power_monitor/ina238/ina238.cpp,229,if (hrt_elapsed_time(&_trigger_time) + _trigger_write_min_us < CONVERSION_TIME_MAX_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1202,platforms/nuttx/src/px4/nxp/kinetis/io_pins/io_timer.c,556,if (validate_timer_index(timer) != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1203,src/modules/commander/mag_calibration.cpp,232,if (hrt_absolute_time() > detection_deadline) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1204,src/modules/px4iofirmware/px4io.cpp,422,if (hrt_absolute_time() - last_debug_time > (1000 * 1000)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1205,src/modules/ekf2/EKF2.cpp,1375,} else if ((_last_event_flags_publish != 0) && (timestamp >= _last_event_flags_publish + 1_s)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1206,src/modules/mavlink/streams/OPEN_DRONE_ID_SYSTEM.hpp,81,if (home_position.valid_alt && home_position.valid_hpos) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1207,src/drivers/power_monitor/ina226/ina226.cpp,236,if (hrt_elapsed_time(&_trigger_time) + _trigger_write_min_us < CONVERSION_TIME_MAX_US) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1208,src/modules/flight_mode_manager/tasks/Auto/FlightTaskAuto.cpp,381,if (!position_setpoint_triplet.current.valid || !setpoint_altitude_is_amsl(position_setpoint_triplet.current)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1209,src/modules/commander/ModeManagement.cpp,614,if (_modes.valid(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1210,src/modules/commander/airspeed_calibration.cpp,259,if (sub.advertised() && sub.get().timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1211,src/modules/ekf2/EKF/aid_sources/range_finder/range_finder_consistency_check.cpp,80,if (time_us > _time_last_horizontal_motion + timeout_us) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1212,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,153,if (_airspeed.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1213,src/drivers/cyphal/NodeClient.cpp,100,if (hrt_elapsed_time(&_nodealloc_request_last) >= hrt_abstime(2 *,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1214,src/modules/vision_target_estimator/VisionTargetEst.cpp,676,? vehicle_acceleration.timestamp_sample : vehicle_acceleration.timestamp;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1215,src/modules/ekf2/EKF/estimator_interface.cpp,334,if (_range_buffer == nullptr || !_range_buffer->valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1216,src/drivers/imu/invensense/mpu9250/MPU9250.cpp,253,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1217,src/modules/mavlink/mavlink_receiver.cpp,789,"if (command_invalid < 0) { PX4_DEBUG(""MAV_CMD %u not in param validation table; add entry to mavlink_command_params.hpp"", (unsigned)vehicle_command.command); }",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1218,src/drivers/imu/invensense/icm42670p/ICM42670P.cpp,264,if (!success || hrt_elapsed_time(&_last_config_check_timestamp) > 100_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1219,src/modules/mavlink/mavlink_receiver.cpp,455,if (hrt_elapsed_time(&_mavlink.get_first_start_time()) > boot_timeout) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1220,src/drivers/imu/invensense/icm56686/ICM56686.cpp,791,if (valid_samples == 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1221,src/modules/mavlink/streams/HOME_POSITION.hpp,75,msg.y = home.valid_lpos ? home.y : 0.f;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1222,src/modules/navigator/mission_block.cpp,366,if (dist_prev_to_curr > 1.0e-6f && _navigator->get_position_setpoint_triplet()->previous.valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1223,src/drivers/imu/analog_devices/adis16470/ADIS16470.cpp,204,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1224,src/modules/logger/watchdog.cpp,185,if (system_load.tasks[i].valid) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1225,src/drivers/imu/analog_devices/adis16507/ADIS16507.cpp,96,if (hrt_absolute_time() < 310_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1226,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,455,"if (Time_CheckTimeoutMSec(&start, timeout_ms)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1227,src/modules/commander/ModeManagement.cpp,207,if (valid(i)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1228,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,1075,"if (Time_CheckTimeoutMSec(&start, timeout_ms)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1229,src/modules/commander/ModeManagement.cpp,927,} else if (_last_setpoint_time != 0 && now > _last_setpoint_time + mode.setpoint_timeout_ms * 1_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1230,src/modules/navigator/mission_base.cpp,1727,if (_route_join_position.valid()) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1231,src/drivers/uavcannode/UavcanNode.cpp,1064,if (valid == 0 && shared.bus_speed >= 20000) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1232,src/drivers/imu/invensense/icm20649/ICM20649.cpp,191,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1233,src/modules/commander/mag_calibration.cpp,1074,if (mag_sub.advertised() && (mag.timestamp != 0) && (mag.device_id != 0)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1234,src/drivers/imu/invensense/icm45686/ICM45686.cpp,560,if (valid_samples > 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1235,src/modules/navigator/rtl.cpp,149,if (estimated_time.valid && PX4_ISFINITE(fallback_safe_time_estimate)) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1236,src/drivers/uavcan/uavcan_drivers/hrt_clock.hpp,68,return _set ? utcAt(hrt_absolute_time()) : 0;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1237,src/modules/navigator/navigator_main.cpp,1571,if (PX4_ISFINITE(pos_ctrl_status.acceptance_radius) && pos_ctrl_status.timestamp != 0) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1238,src/drivers/imu/invensense/mpu6500/MPU6500.cpp,185,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1239,src/modules/sensors/sensors.cpp,597,if (_sensor_combined.timestamp != _sensor_combined_prev_timestamp) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1240,src/drivers/magnetometer/lsm9ds1_mag/LSM9DS1_MAG.cpp,118,if (hrt_elapsed_time(&_reset_timestamp) > 1000_ms) {,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1241,src/modules/navigator/rtl_mission_safe_point_follow.cpp,96,request.home_altitude_amsl = home_position.valid_alt ? home_position.alt : NAN;,76481e5c621991640a3a2c09e56fd607ce8fc2b5
+1242,src/drivers/imu/invensense/icm20649/ICM20649.cpp,563,"if (ProcessAccel(timestamp_sample, buffer.f, valid_samples)) {",76481e5c621991640a3a2c09e56fd607ce8fc2b5

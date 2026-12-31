@@ -385,3 +385,66 @@ CASES.append(dict(
     use=None,         # ("main", op, key)
     notes="",
 ))
+
+# ---------------------------------------------------------------------------
+# 18. study7 #32  spiffe/go-spiffe  572d1631a833b798bee34ab52b284b0739aa2fc8
+#    Upgrade Golang 1.26 (#447): the "Resumed sessions" part
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-7-32", study="study7", order=32,
+    before=None,      # P("B-7-32", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 19. study7 #83  external-secrets/external-secrets  2053df7b7c40ee40f52f31731a1370d5783acae7
+#    fix(vault): Treat tokens expiring in <60s as expired (#3637)
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-7-83", study="study7", order=83,
+    before=None,      # P("B-7-83", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))
+
+# ---------------------------------------------------------------------------
+# 20. study7 #86  cert-manager/cert-manager  ba4923541555b01cbe6d479a34e8b9ec7dfcbb6b
+#    Fixed infinite re-issuance loop when issuer returns an already expired certificate
+# Functions read (parent commit):
+# Choices made (rule 12: where each bound and each wait comes from):
+# ---------------------------------------------------------------------------
+src = {}       # name -> Source(...)
+snk = {}       # name -> Sink(...)  (Sink3 in v0.3 forms)
+cells = {}     # name -> Cell(frozenset({...}))
+CASES.append(dict(
+    id="B-7-86", study="study7", order=86,
+    before=None,      # P("B-7-86", src, snk, cells, [ ...statements... ])
+    after=None,       # or None, with after_status explaining why it is not expressible
+    after_status="",
+    before_v03=None,  # same program as `before` unless rule 10 applies
+    after_v03=None,
+    faulty=None,      # ("main", op, key)
+    use=None,         # ("main", op, key)
+    notes="",
+))

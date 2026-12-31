@@ -50,3 +50,16 @@ If you do study 6 cases, please start with 11 and 12.
 
 For the advisory cases (14 to 17), read the advisory on github.com/advisories as well as the fix
 commit.
+
+## Study 7 cases (added 31 December 2026)
+
+Study 7 looked at code that obtains, caches and renews credentials. These three are its registered
+random sample (`random.Random(20261231)`, drawn before any conversion;
+`evaluation/study7/candidates.csv`, column `blind_sample`). Each needs a v0.1 form and a v0.3 form
+(the v0.2 form is the v0.1 program); rule 12 in INSTRUCTIONS.md applies.
+
+| # | Study | Case | Project | Fix commit | Commit subject |
+|---|---|---|---|---|---|
+| 18 | 7 | #32 | spiffe/go-spiffe | [572d1631a8](https://github.com/spiffe/go-spiffe/commit/572d1631a833) | Upgrade Golang 1.26 (#447); the case is the "Resumed sessions" part (peer verification on TLS session resumption) |
+| 19 | 7 | #83 | external-secrets/external-secrets | [2053df7b7c](https://github.com/external-secrets/external-secrets/commit/2053df7b7c40) | fix(vault): Treat tokens expiring in <60s as expired (#3637) |
+| 20 | 7 | #86 | cert-manager/cert-manager | [ba49235415](https://github.com/cert-manager/cert-manager/commit/ba4923541555) | Fixed infinite re-issuance loop when issuer returns an already expired certificate |

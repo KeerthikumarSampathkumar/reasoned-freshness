@@ -1,0 +1,62 @@
+{
+ "heads": {
+  "C1": "dabcc4e24717a8c090e1eec592b8bd892c35c0c3",
+  "C2": "110ecd311563634c928b3791895a6f39291d2de5",
+  "C3": "d2951911355fd1aa44e903a98802d7d100eeb586",
+  "C4": "452c3510511956523803f4947885c29e2665e7fd",
+  "C5": "80b4542966098c009db172e4993725c8ea914937",
+  "C6": "debd93e0ad53f02403dd8a83435aa809431ad733"
+ },
+ "info": {
+  "C1": {
+   "commits_searched": 661,
+   "matches": 7,
+   "excluded": [],
+   "seven_char_only": []
+  },
+  "C2": {
+   "commits_searched": 884,
+   "matches": 7,
+   "excluded": [],
+   "seven_char_only": []
+  },
+  "C3": {
+   "commits_searched": 360,
+   "matches": 12,
+   "excluded": [],
+   "seven_char_only": []
+  },
+  "C4": {
+   "commits_searched": 311,
+   "matches": 8,
+   "excluded": [],
+   "seven_char_only": []
+  },
+  "C5": {
+   "commits_searched": 4330,
+   "matches": 36,
+   "excluded": [],
+   "seven_char_only": []
+  },
+  "C6": {
+   "commits_searched": 8312,
+   "matches": 56,
+   "excluded": [],
+   "seven_char_only": []
+  }
+ },
+ "total": 126,
+ "within_cap": {
+  "C1": 7,
+  "C2": 7,
+  "C3": 12,
+  "C4": 8,
+  "C5": 36,
+  "C6": 56
+ },
+ "exclusion_tokens": {
+  "keyed-values": 2547,
+  "witness-testing-review": 19043,
+  "reasoned-freshness/evaluation": 5252
+ }
+}

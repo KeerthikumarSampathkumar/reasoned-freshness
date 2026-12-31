@@ -1,0 +1,127 @@
+order,project_id,repository,commit,date,subject
+1,C1,aws/aws-sdk-go-v2,3e8440707c3bc7ad0f51656d0f7fef5addba8608,2026-12-14T11:05:11-05:00,Cred refresh (#3588)
+2,C1,aws/aws-sdk-go-v2,fccb71f906ddd40bcb370793a47c91bae8e83e9b,2026-11-16T10:36:06-05:00,Refresh login tokens in the token's signInRegion (#3639)
+3,C1,aws/aws-sdk-go-v2,3d79564f49870ccdce722ed337245265b237872b,2022-11-10T17:22:07-08:00,Add token refresh support to SSOCredentialProvider (#1903)
+4,C1,aws/aws-sdk-go-v2,cbd1bab25397591da5983f6a598df23a8daa67c6,2022-03-23T09:33:19-07:00,Update IMDS credential provider to handle credentials fail to refresh (#1634)
+5,C1,aws/aws-sdk-go-v2,1898f5bfe4fe292c0929508fe76fff4a927fd114,2021-09-02T15:28:46-07:00,Adds support for S3 Multi-region Access Point ARNs (#1402)
+6,C1,aws/aws-sdk-go-v2,1d868df6b055dd64c023bbe2a13648e97ee7d161,2021-06-17T13:04:08-07:00,Endpoint discovery support (#1263)
+7,C1,aws/aws-sdk-go-v2,b82e0642098e9789604d3500daa3f114dffe0088,2018-06-06T14:27:13-07:00,aws/credentials: Update Credentials cache to have less overhead (#184)
+8,C2,Azure/azure-sdk-for-go,64a8cbcc7dd779c1fecce575df788e2ecd0e5bfb,2025-04-01T12:18:10-07:00,BearerTokenPolicy observes issuer's suggested token refresh time (#24323)
+9,C2,Azure/azure-sdk-for-go,0dd2599e17189164b044629fd7b55e349c26f1a3,2023-03-15T15:46:05-07:00,Use underlying error when checking for context errors (#20404)
+10,C2,Azure/azure-sdk-for-go,5210814ee9f60844d42249552c76ab7a5dcacde9,2023-01-06T08:53:29-08:00,AzureCLICredential reports token expiration time in UTC (#19761)
+11,C2,Azure/azure-sdk-for-go,0cf20e37b0e0e95b2a7eb3ca4a0d39b1d7717cb5,2022-03-28T17:19:34-07:00,Feature/generics (#17381)
+12,C2,Azure/azure-sdk-for-go,84308db09c9d24417ef18de3c5000a6865005806,2021-10-21T12:50:35-07:00,Add ARM-specific bearer token policy (#15885)
+13,C2,Azure/azure-sdk-for-go,6e11aba782f7afacf4607657a4a5e4ea084f961d,2021-07-28T10:17:47-07:00,[azidentity] Expiring resource rework w/ multi-tenant support (#15138)
+14,C2,Azure/azure-sdk-for-go,e772e081454d5d28a5154c8ec62600e01277d93d,2020-11-11T10:23:49-08:00,Fix deadlock in bearer token refresh (#13494)
+15,C3,googleapis/google-cloud-go,8fe9ce5f2c48535e8a7d4c7145c53dd56b8037e0,2026-11-10T11:24:39-08:00,chore: release main (#20861)
+16,C3,googleapis/google-cloud-go,726bdb377849a63250a7b1e6aa329a173c265b3f,2026-11-05T11:00:14-08:00,fix(auth): use JWT exp claim for ID token expiry (#20859)
+17,C3,googleapis/google-cloud-go,1cdb61a25ffb7ac5d0c859191d485621c4f7aed7,2026-10-02T20:23:48+00:00,fix(auth): return empty tls.Certificate on secureconnect helper failure (#20632)
+18,C3,googleapis/google-cloud-go,39f0ea51dcbcae2bef1e8c900bdf2e675a19199c,2026-09-23T22:22:13+07:00,fix(auth): honor DisableAsyncRefresh and EarlyTokenRefresh consistently (#20564)
+19,C3,googleapis/google-cloud-go,fadb6c764dbe869fca736d9f0446b5010f21d2f2,2026-05-11T10:58:23-07:00,feat(auth): Implement updated design for regional access boundary (#13417)
+20,C3,googleapis/google-cloud-go,e5bec20f4af80d878a5458607d7a6e06b68ad2fd,2024-10-25T15:48:24-05:00,chore(auth): fixup some docs (#11023)
+21,C3,googleapis/google-cloud-go,cf7102d33a21be1e5a9d47a49456b3a57c43b350,2024-09-25T15:15:31-06:00,fix(auth): use new context for non-blocking token refresh (#10919)
+22,C3,googleapis/google-cloud-go,9ac350da11a49b8e2174d3fc5b1a5070fec78b4e,2024-06-24T15:51:25-06:00,feat(auth): add non-blocking token refresh for compute MDS (#10263)
+23,C3,googleapis/google-cloud-go,bcb5568c07a54dd3d2e869d15f502b0741a609e8,2024-05-10T11:22:16-07:00,fix(auth): have refresh time match docs (#10147)
+24,C3,googleapis/google-cloud-go,7bec97b2f51ed3ac4f9b88bf100d301da3f5d1bd,2024-03-20T15:54:18-05:00,fix(auth): port sts expires fix (#9618)
+25,C4,spiffe/go-spiffe,8728fffb58991bf7e6f66e879b8746504c4af395,2026-12-26T14:57:30+00:00,Don't report a canceled request as a replay cache failure (#480)
+26,C4,spiffe/go-spiffe,ebb649b4d0809267d166469c7299afbbc35048ac,2026-12-16T13:44:43+00:00,federation: don't call OnError when WatchBundle's context deadline passes (#476)
+27,C4,spiffe/go-spiffe,20cabdd2b0742d83b348ae65728986feed632e22,2026-12-15T14:53:27+00:00,federation: close idle connections after FetchBundle (#469)
+28,C4,spiffe/go-spiffe,3cf7aaed6b7cd150ada7aaceb613c473edf2268b,2026-12-15T14:47:27+00:00,spiffetls: honor the context when dialing (#467)
+29,C4,spiffe/go-spiffe,020dec0082086c32ff45bff094f4ee0693a4cdfd,2026-12-07T15:23:43+00:00,bundle: guard Equal against concurrent bundle modification (#465)
+30,C4,spiffe/go-spiffe,cc621bba027579188882ab7982ecc144275d2451,2026-12-07T14:05:21+00:00,workloadapi: return an error from WaitUntilUpdated once the source is closed (#464)
+31,C4,spiffe/go-spiffe,5978d44e46661ca8653283c9f5a9fbe6c82ca751,2026-11-27T14:39:31+00:00,Add exp/witwpt with WPT minting (#415)
+32,C4,spiffe/go-spiffe,572d1631a833b798bee34ab52b284b0739aa2fc8,2026-11-25T14:52:44+00:00,Upgrade Golang 1.26 (#447)
+33,C5,external-secrets/external-secrets,7dc53bf963ffdf0c7f978e43c720743559e160bc,2026-12-18T15:52:26+05:30,perf: delete stale ExternalSecret condition series by exact labels instead of scanning the metric (#7428)
+34,C5,external-secrets/external-secrets,660a3d9f06d1ecb8e3ad2fdb573869b3f627162c,2026-12-18T13:25:17+01:00,fix(performance): Remove DeletePartialMatch in all controllers (#7474)
+35,C5,external-secrets/external-secrets,5531961ebc9325b7c9abc1842be93f58a687277c,2026-12-16T10:11:59+01:00,ref: remove the finalizers (#7432)
+36,C5,external-secrets/external-secrets,075b65a3ee8d85e07a02029ecca5db33874b1985,2026-12-15T20:03:20+03:00,feat: support Yandex WLIF (#7388)
+37,C5,external-secrets/external-secrets,09ac10e7eb24d7d555019af544827c20f3fb30b6,2026-12-10T03:16:18-05:00,feat(dvls): add an opt-in client cache to reuse DVLS sessions (#7321)
+38,C5,external-secrets/external-secrets,d1aa1070c9b7b3249a4356a56faffdc39615f673,2026-12-01T14:34:41+01:00,"fix!: harden target rendering, ownership checks, and deletion (#7218)"
+39,C5,external-secrets/external-secrets,99d0ba9f89d6cf5e8b489606544118bfb24c436f,2026-11-26T13:59:52+00:00,"test(e2e): cover Infisical push with property, whole secret, update, cluster store and IfNotExists (#7327)"
+40,C5,external-secrets/external-secrets,9f8b5837188cf1e394b8e1f2dc0e9d63afe2aa68,2026-11-23T13:43:38+02:00,feat(akeyless): cache Kubernetes auth tokens and item types (#7091)
+41,C5,external-secrets/external-secrets,96634cd3c5949acb12dcd7cea7302b28527c5676,2026-11-20T17:31:15+05:30,fix(beyondtrust): close idle connections via SignOut on Close (#7204)
+42,C5,external-secrets/external-secrets,f7867f324a41ed4a304126aae00d608dbe1eec18,2026-11-12T19:37:31+02:00,feat(akeyless): add OAuth2.0/JWT authentication (#7182)
+43,C6,cert-manager/cert-manager,2ef90aace064e3301df2a00001d15742057240cc,2026-12-10T06:56:38+00:00,Fix nil pointer panic on renewal-window errors in the trigger controller (#9109)
+44,C6,cert-manager/cert-manager,eaef171728ec4215ecf3f9f7a4d327077c93f6cb,2026-12-09T23:25:39-08:00,ingress-shim: trim whitespace around alt-names annotation entries (#9306)
+45,C6,cert-manager/cert-manager,908feb2674f13244467b8f7ae1fb0dac680da111,2026-11-23T05:42:50-08:00,fix: guard nil Status.RenewalTime in trigger Issuing message (#9643)
+46,C6,cert-manager/cert-manager,a53fe6df7e8ae0056b36167458935da4e64e7549,2026-11-22T02:14:30-08:00,Use upstream x/crypto ACME profiles support in the forked acme package (#9431)
+47,C6,cert-manager/cert-manager,31f0c21c86ae0957c4c15e55e59fdc14b154e943,2026-11-14T12:15:51+05:30,Address review: handle processing orders on a repeated finalize
+48,C6,cert-manager/cert-manager,f69b76750adc124089e1e981291f4fd8e603b0f3,2026-10-27T16:53:54+00:00,Add ML-DSA private key support (#9469)
+49,C6,cert-manager/cert-manager,33c45b80ae40cdbdac756a8cf2dbda4aab11a1d1,2026-10-12T23:56:05+05:30,Bound the ACME finalize wait and requeue processing Orders
+50,C6,cert-manager/cert-manager,7e4ff4d93d6efe3a4152c697be77f7cc84d434cf,2026-09-17T03:22:16+01:00,Only consume next private key Secrets owned by the Certificate (#9224)
+51,C6,cert-manager/cert-manager,c62a39d371969f8cdfaefaadef862ecfc776f06b,2026-09-03T09:31:31+01:00,Re-check certificate readiness at expiry time
+52,C6,cert-manager/cert-manager,0db2de95d03685d9c0ad7ab2edc90362a778e1e6,2026-09-01T14:41:51+01:00,Address review comments from maelvls
+53,C3,googleapis/google-cloud-go,99568fa87b199159257290202a2a47bf3ac83c68,2023-12-12T15:32:40-08:00,feat: Modify token refresh window (#9139)
+54,C3,googleapis/google-cloud-go,a8c842f6c751e532ffb30633de4cb7bab46f55b2,2023-10-16T08:19:38-05:00,chore(auth): add a bunch of missing validation logic (#8718)
+55,C5,external-secrets/external-secrets,c35186fe70e18491402c5220dda8e51305ff4ac7,2026-10-23T14:50:35+02:00,chore: bump all dockerfiles (#7158)
+56,C5,external-secrets/external-secrets,7d9dbece2600b74555080c1526f1b4ae179f5cf1,2026-10-23T09:04:30+02:00,chore: bump to 1.27.3 and a few required deps (#7169)
+57,C5,external-secrets/external-secrets,0fdd598e4ec6cbe8be4a55befcf22a1f46b32479,2026-08-10T11:49:41+02:00,fix(gcp): preserve workload identity token expiry (#6772)
+58,C5,external-secrets/external-secrets,69d1f6d7bbad8a7cd26b9733e4ffb7235195a192,2026-07-17T13:55:33+05:30,feat(secretserver): support authentication via access token (#6597)
+59,C5,external-secrets/external-secrets,12449681060b6db53232aa69c35e1907304534ac,2026-07-16T06:27:27-05:00,feat: configurable leader election lease timings (#6644)
+60,C5,external-secrets/external-secrets,fcc5c437511ff431c6f2d37cfa4fb8f807f3abcd,2026-07-08T16:27:11+03:00,feat(akeyless): support azure_ad Workload Identity via serviceAccountRef (#6530)
+61,C5,external-secrets/external-secrets,78875c18fd988d5d891bc4d57c7783b7612ba2b5,2026-06-30T11:14:45+01:00,feat(generators): add GitLab deploy token generator (#6493)
+62,C5,external-secrets/external-secrets,8cfe1a44b5bcff473088c8fe0c2025b2a44aaca0,2026-06-26T12:26:29+02:00,feat(openbao): add support for OpenBao Namespaces (#6527)
+63,C5,external-secrets/external-secrets,bbc9b97b9c451a5c933a7044413a45d1d9f218fd,2026-06-25T08:58:38+01:00,feat(externalsecret): add SyncWindows to gate periodic refresh (#6452)
+64,C5,external-secrets/external-secrets,999a26d9beed0053231065f8988f24714f234a82,2026-06-10T12:56:11-07:00,feat: Add BeyondTrust WorkloadCredentials provider (#5999)
+65,C6,cert-manager/cert-manager,5485eeb0c62226e7c43e394e8e75ff4b2a1d0a1c,2026-08-31T07:49:24-06:00,adding stale check and revision info
+66,C6,cert-manager/cert-manager,e7c1783d26ed1a3cf988170ccd96419045de5150,2026-08-21T01:00:01-05:00,Add Expiration print column to Certificate CRD (#9080)
+67,C6,cert-manager/cert-manager,1e3f9c364df4bf14be6005ba233f4dba80033d01,2026-08-16T06:44:27+01:00,Lower Cloudflare DNS01 challenge record TTL from 120 to 60 seconds
+68,C6,cert-manager/cert-manager,4fdcee294870fbcac8455566531bdb91739fb8ed,2026-08-10T16:16:17+01:00,Fix nil pointer panic placeholders in readiness controller debug log
+69,C6,cert-manager/cert-manager,ce16c202561e03b38722dcee5d5f47610fd0e97e,2026-08-09T13:44:22-07:00,docs: caveat solver-omission wording per review
+70,C6,cert-manager/cert-manager,db5b254e0971c7b390f9306113364b3c53154898,2026-06-29T11:00:22+00:00,Renew webhook serving certificate after system suspend
+71,C6,cert-manager/cert-manager,1cc2c44a0632bd62b16339290afc9ed4040a3a1d,2026-05-01T14:03:41+00:00,feat: add annotation to use parent Gateway as HTTP-01 parentRef for ListenerSets (#8749)
+72,C6,cert-manager/cert-manager,7051d2a5a48f6cc25d2dce9959d718eed22c128c,2026-03-25T21:15:44-04:00,fix(webhook): only cache negative discovery results when group is registered
+73,C6,cert-manager/cert-manager,6372d908e6543934d503ab320dcaf9667d1f70b8,2026-03-25T20:53:48-04:00,test(e2e): wait for CRD to be discoverable before approval tests
+74,C6,cert-manager/cert-manager,2ff4c7ba4cf2ba94bf099df86f492e0989dedb4a,2026-03-25T20:31:37-04:00,test(e2e): wait for CRD establishment before approval tests
+75,C5,external-secrets/external-secrets,8eb3e21eb4ec42c1b85fd8b79c60088d1c5e7fff,2026-04-27T06:22:43+12:00,feat(azure): add contentType support for PushSecret (#6249)
+76,C5,external-secrets/external-secrets,e325bced502e08d6ba447526834500e7630a1c6b,2026-04-07T17:21:51-04:00,feat: move experimental-enable-vault-token-cache out of experimental and add expiry to validation (#5397)
+77,C5,external-secrets/external-secrets,0b4e1f9afb0987a6fdffcd3e18d8ca7b75ec0484,2026-03-19T04:55:15-04:00,feat(azurekv): add expiration time to azure kv secret (#5935)
+78,C5,external-secrets/external-secrets,b3492fa0ba398c1b8451826b1862d8563e0609be,2025-10-17T00:01:08+02:00,fix: put back the expires into the github generator (#5472)
+79,C5,external-secrets/external-secrets,818fc37ee799f46162de147a10296828b8f788e6,2025-04-12T19:54:31+08:00,feat: ​add refreshPolicy field to ExternalSecret for enhanced synchronization control​ (#4594)
+80,C5,external-secrets/external-secrets,a0386badf80fb27f4958697c443b81920356d3be,2025-01-09T10:44:59-06:00,feat(generators): add Quay generator support (#4252)
+81,C5,external-secrets/external-secrets,4dfa4d2622b52fc23498c302d90b34e959538da5,2024-11-26T15:54:58-05:00,feat: Add API key auth support on BeyondTrust provider (#4101)
+82,C5,external-secrets/external-secrets,40a698dafd7c1488baf9f0209c1db1d6b68dda02,2024-11-26T10:15:40+01:00,feat: add ability to push expiration date to secret in azure key vault (#4149)
+83,C5,external-secrets/external-secrets,2053df7b7c40ee40f52f31731a1370d5783acae7,2024-07-03T19:56:38-04:00,fix(vault): Treat tokens expiring in <60s as expired (#3637)
+84,C5,external-secrets/external-secrets,c7fc730019b8624800c00b26959baef5021ec982,2024-06-18T03:28:41-04:00,fix(vault): Fix crash when caching is enabled and a token expires (#3598)
+85,C6,cert-manager/cert-manager,589d82d69316bfddca5c74e44b206db4789b0f9a,2026-03-25T20:07:10-04:00,fix(webhook): evict expired negative cache entries in isNegativelyCached
+86,C6,cert-manager/cert-manager,ba4923541555b01cbe6d479a34e8b9ec7dfcbb6b,2026-03-13T15:11:42+01:00,Fixed infinite re-issuance loop when issuer returns an already expired certificate
+87,C6,cert-manager/cert-manager,e41d1b7c7c54654f6bb7410f2b2fee3d1f293fbb,2025-12-28T11:12:22-07:00,feat(controller): adding labels to lease (#8043)
+88,C6,cert-manager/cert-manager,cc5aaec2dec589f04d0cf0db35bd19689d5e057d,2025-03-17T21:20:18+00:00,Add not_after metric (matching expiration time)
+89,C6,cert-manager/cert-manager,1c5185bcc077c1a75c4ad5056cd8466c3ee21161,2025-03-03T15:31:19+02:00,fix: cache full DNS response and handle TTL expiration in FindZoneByFqdn
+90,C6,cert-manager/cert-manager,18cc490a7150dd26bebbd9938a5067eb28986d90,2024-11-15T07:36:25+00:00,Fix renewBeforePercentage to comply with its spec
+91,C6,cert-manager/cert-manager,de3469451639f73dc523bd17a1d22e97867c5280,2023-03-24T15:39:25+00:00,Makes some updates to CertificateRequests design
+92,C6,cert-manager/cert-manager,bfce5436402c63330be49e2c22703802b6e44900,2023-01-27T17:19:56+01:00,"serviceAccountRef: remove aud and exp, secretRef now a pointer"
+93,C6,cert-manager/cert-manager,f4f72c16e64a217479c7785c0391c6cc46fc97e3,2022-11-25T13:47:24+01:00,e2e: use Vault 1.12.1 instead of the outdated 1.2.3
+94,C6,cert-manager/cert-manager,4a4dd0324571c235a035416a4c99917e33b582eb,2022-03-10T12:11:24+00:00,Switch leader election to use Lease objects
+95,C5,external-secrets/external-secrets,52f66553453af22ea9590e4875259ac0b30dfe13,2024-02-29T21:28:17+01:00,Onboardbase (#2697)
+96,C5,external-secrets/external-secrets,0c76b1ffd3129b9b1c23e4e5d411a80a3e840ae5,2023-10-27T15:41:10-04:00,fix: requeue ExternalSecret based on delta to last refreshTime (#2815)
+97,C5,external-secrets/external-secrets,d9eaeb40dc8ec685b49dde124da542c3db37a195,2023-09-25T10:05:17+02:00,Conjur JWT support (#2591)
+98,C5,external-secrets/external-secrets,d424b6ff70339da81e9de8d740e54824a86aaf4a,2022-04-27T12:34:48+02:00,chore: improve external secret reconciliation sequence
+99,C5,external-secrets/external-secrets,56c69a106386d61730cf222c85945dd407026484,2022-03-24T17:09:32+01:00,feature: aws getallsecrets (#820)
+100,C5,external-secrets/external-secrets,a017255464f2174f53af1881e63930f9650441a7,2021-03-05T23:58:08+01:00,"fix: validate refresh interval, refresh externalsecret (#48)"
+101,C6,cert-manager/cert-manager,7739497f227dad8b6d213ceb81f0f78b4f0d7660,2021-11-23T15:34:35+00:00,Don't process Order CRs that have failed
+102,C6,cert-manager/cert-manager,76eef6873047e3b1f386ae9dfbea07d1d68d5e6d,2021-10-15T14:11:23+02:00,serviceAccountRef: the vault issuer can now use bound SA tokens
+103,C6,cert-manager/cert-manager,680c4f4a41304b3544a1ea86ea19e10dbabf8c1c,2021-06-21T11:00:20+01:00,Fix vault setup in e2e by reverting ttl duration
+104,C6,cert-manager/cert-manager,a6a394236b8a24931cceac51f3452b41adeaf217,2021-06-18T16:18:32+01:00,"Revert Vault e2e ttl setting, and make Ed keys an unsupported feature"
+105,C6,cert-manager/cert-manager,889e7b9c50495bd7f905ac79e5a7ab8da4652220,2021-06-15T17:08:34+01:00,"Revert e2e vault setup to use original max certificate TTL, and fix custom app role auth path in CSR tests"
+106,C6,cert-manager/cert-manager,b852e97ffb537e53c35e389ea84954bbffb8c863,2021-02-21T10:22:25+00:00,Removes the deprecated renew-before-expiry flag
+107,C6,cert-manager/cert-manager,f8fbea38b33d99698d3b1bd73cf9bbdd8a900890,2020-12-16T21:01:43+01:00,Add flags to configure cainjector leader election
+108,C6,cert-manager/cert-manager,cc1412b252c4d1e62566d0001e114bc57343178f,2020-11-19T12:20:04+00:00,Deprecate the --renew-before-expiry-duration flag
+109,C6,cert-manager/cert-manager,6484010f5c8bbd1605e896d316f950be0dc394d9,2020-11-15T18:02:44+01:00,fix(issuing): wait until req matches cert before setting failure
+110,C6,cert-manager/cert-manager,ff71b2976cf39da845991fa3580be7bfa57b1d16,2020-06-26T10:30:27+01:00,Handle non-set NotAfter in output
+111,C6,cert-manager/cert-manager,4dd70a6fe70370b34e6a1e0e6a6375b0a060ae7a,2020-05-18T17:43:18+01:00,Adds new metrics controller to reconcile over Certificates and its Status (Ready and Expiry)
+112,C6,cert-manager/cert-manager,48958036bf7e5e21579d8886077458e90510bc70,2020-04-16T23:37:43+01:00,Set NotAfter field in readiness controller
+113,C6,cert-manager/cert-manager,2f92e38955bb3c2532771f159889e4aee017614e,2020-03-06T18:46:14+00:00,Set a 10s deadline on calls to Setup on issuers
+114,C6,cert-manager/cert-manager,698e7a522acd3711ad68ba157761b8684d24f66f,2019-11-29T18:29:23+00:00,Fix certificate controller expiry metrics
+115,C6,cert-manager/cert-manager,7dda4d9ce41183f3925d356027e22361ad28a424,2019-08-15T15:37:25+01:00,Automatically renew webhook certificates 30d before expiry
+116,C6,cert-manager/cert-manager,1efd8c026140492631345ae11cb5b5d7d2044db4,2019-05-14T17:45:12+01:00,Add CleanUp function to refresh certificate metrics
+117,C6,cert-manager/cert-manager,bbf4012e12a95e00bd655bf7d1a7a28d3832e43c,2019-04-30T18:57:26+01:00,Handle expired challenge responses in acmechallenges controller
+118,C6,cert-manager/cert-manager,064b710f02397c34749c9d0ea5f7872e2933c0dd,2019-04-30T18:56:50+01:00,Fix update loop due to changing notAfter struct
+119,C6,cert-manager/cert-manager,acc0fa887b99a173106e5e0128f99ee47accbd27,2018-11-15T14:30:31+00:00,set the NotAfter time as soon as the cert is parsed successfully
+120,C6,cert-manager/cert-manager,ff3f198eca1918d1310dee043ebb32bde1206086,2018-11-15T14:07:34+00:00,make sure the expire time is set when the certificate is in an infinite renewal loop
+121,C6,cert-manager/cert-manager,aceb9970329b347e82eecc2781863b293156a7f0,2018-11-14T16:34:52+00:00,possible timing issue with the e2e test and the NotAfter status field
+122,C6,cert-manager/cert-manager,7e33256b6868d02e5e08e0281c5d4fc1b3089e32,2018-11-13T16:16:29+00:00,changes to add a NotAfter field to the cert status
+123,C6,cert-manager/cert-manager,cf872a9fc9dac136619e7b908f3d2f9451f12a96,2018-10-12T17:29:56+01:00,Add prometheus metrics
+124,C6,cert-manager/cert-manager,fe5e748170601ddafbec1bc41a21b03b27c74cf4,2018-06-25T10:46:10+01:00,Don't return invalid/expired orders in shouldAttemptValidation
+125,C6,cert-manager/cert-manager,e8e6785e9aa22ea10c0b054b6bfb0a531f0c2185,2018-04-09T20:08:18+01:00,Immediately create a new order if old one has expired
+126,C6,cert-manager/cert-manager,b67340b134b1e972bf6f884262c4be8c13a3eac7,2017-12-01T17:37:24+00:00,Fix checking for expired ACME authorizations

@@ -1,0 +1,43 @@
+{
+ "note": "Per-case review of results.json, written after the first scoring run (31 December 2026). It changes no verdict; it says what each verdict rests on.",
+ "S7-16": {
+  "review": "Caught at the faulty line by the re-stamping rule (the token dated at receipt), not by the time rule: removing the time rule leaves the verdict unchanged. v0.1 rejects the fix, for the default non-blocking path the fix does not change: a token is returned until its expiry and sent with a request of unbounded length (#18's subject).",
+  "time_rule": "not needed (re-stamping rule)",
+  "fix": "rejected by v0.1 and v0.3 for a path the fix leaves unchanged"
+ },
+ "S7-18": {
+  "review": "Caught at the stale use only with the time rule: the token is checked against its expiry, then a request of unbounded length runs before the receiver checks it. The fix's 225 s margin does not bound an unbounded request, so v0.1 rejects the fix as well; the library sets no request timeout, so await None was written as found (CONVERSION C4). The simulator found no violating run in 300 for the buggy version.",
+  "time_rule": "needed",
+  "fix": "rejected (margin shorter than an unbounded request)"
+ },
+ "S7-32": {
+  "review": "Caught by the storage rule: the session ticket is a cell, and the resumed session uses the loaded peer certificate without a check. The time rule is not needed. The fix re-checks after the load and is accepted; the simulator finds violations in the buggy version (34/300) and none after the fix.",
+  "time_rule": "not needed (storage rule)",
+  "fix": "accepted"
+ },
+ "S7-70": {
+  "review": "Caught by the storage rule (the cached serving certificate is used without a check). The fix, a renewal timer on the wall clock, is not expressible (CONVERSION C7).",
+  "time_rule": "not needed (storage rule)",
+  "fix": "not expressible"
+ },
+ "S7-83": {
+  "review": "Caught at the stale use only with the time rule: the cached token is checked (LookupSelf), then the read request runs (up to 60 s) before Vault checks the token. The fix's 60 s margin equals the request bound, so v0.1 accepts it. The catch rests on two bounds from Vault's documented defaults rather than the project's code (768 h token TTL, 60 s request timeout; CONVERSION C3): at 10x bounds it is missed, and the simulator found no violating run in 300 for the buggy version. This case is in the blind sample.",
+  "time_rule": "needed (depends on Vault's default bounds)",
+  "fix": "accepted"
+ },
+ "S7-86": {
+  "review": "The never-checked shape: caught because the certificate is stored without a check; the time rule is not involved. The fix adds the check and is accepted; the simulator finds violations before (264/300) and none after.",
+  "time_rule": "not needed",
+  "fix": "accepted"
+ },
+ "S7-96": {
+  "review": "Caught at the faulty line by the re-stamping rule (the refresh time taken after the fetch); the time rule is not needed. The fix keeps the observation time and is accepted.",
+  "time_rule": "not needed (re-stamping rule)",
+  "fix": "accepted"
+ },
+ "S7-100": {
+  "review": "Caught by the storage rule; the use is by the Secret's consumers (CONVERSION C8). The fix, a periodic refresh, is not expressible.",
+  "time_rule": "not needed (storage rule)",
+  "fix": "not expressible"
+ }
+}

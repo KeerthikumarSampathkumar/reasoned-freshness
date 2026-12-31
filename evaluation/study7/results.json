@@ -1,0 +1,603 @@
+{
+ "summary": {
+  "cases": 8,
+  "Q1 T-M1 (time rule needed)": 2,
+  "Q1 cases": [
+   "S7-18",
+   "S7-83"
+  ],
+  "Q1 reading (METHOD section 2)": "such bugs exist here but are rare; no rate is claimed from fewer than 3 cases",
+  "Q1 without cases whose wait is a conversion choice": {
+   "removed": [],
+   "T-M1": 2,
+   "reading": "such bugs exist here but are rare; no rate is claimed from fewer than 3 cases"
+  },
+  "Q1 counting shared buggy code once": {
+   "cases": [
+    "S7-18",
+    "S7-83"
+   ],
+   "T-M1": 2
+  },
+  "Q1 among CW cases": {
+   "CW cases": [
+    "S7-18",
+    "S7-32",
+    "S7-83"
+   ],
+   "time rule needed": [
+    "S7-18",
+    "S7-83"
+   ]
+  },
+  "Q2 fix class": {
+   "E3": 3,
+   "E1": 5
+  },
+  "Q2 check pattern": {
+   "OT": 3,
+   "CW": 3,
+   "NC": 2
+  },
+  "v0.1 verdicts (before)": {
+   "caught at faulty line": 6,
+   "caught at stale use": 2
+  },
+  "v0.1 weakenings (before), verdicts with no_time": {
+   "caught at faulty line": 6,
+   "missed": 2
+  },
+  "v0.1 verdicts at 10x": {
+   "caught at faulty line": 6,
+   "caught at stale use": 1,
+   "missed": 1
+  },
+  "buggy versions missed": {
+   "v0.1": [],
+   "v0.3": []
+  },
+  "fixes": {
+   "v0.1": {
+    "accepted": 4,
+    "rejected": 2,
+    "not expressible": 2
+   },
+   "v0.3": {
+    "accepted": 4,
+    "rejected": 2,
+    "not expressible": 2
+   }
+  },
+  "v0.3 differs from v0.1 (N-M1 style)": {},
+  "B0 flags (before)": 4,
+  "Q3 buggy versions B0 does not flag": [
+   "S7-16",
+   "S7-18",
+   "S7-83",
+   "S7-96"
+  ],
+  "Q3 buggy versions v0.1 misses": [],
+  "B0 flags (after), expressible fixes": "0 of 6",
+  "simulator, v0.3-accepted fixes (violating runs of 300)": {
+   "S7-32": "0/300",
+   "S7-83": "0/300",
+   "S7-86": "0/300",
+   "S7-96": "0/300"
+  }
+ },
+ "cases": [
+  {
+   "id": "S7-16",
+   "order": 16,
+   "part": "C",
+   "project": "googleapis/google-cloud-go",
+   "commit": "https://github.com/googleapis/google-cloud-go/commit/726bdb377849a63250a7b1e6aa329a173c265b3f",
+   "title": "ID tokens cached for one hour from receipt instead of until their exp",
+   "fix technique": "other: use the issuer's expiry",
+   "fix_class": "E3",
+   "check_pattern": "OT",
+   "bound_note": "ID token lifetime 3600 s (exp = iat + 3600)",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] re-stamping 't' with the current time hides how old it is (from id_token_issuer@0); keep its observation time",
+    "[main:5.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] re-stamping 't' with the current time hides how old it is (from id_token_issuer@0); keep its observation time"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:5.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "rejected",
+   "v0.1 fix errors": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1] re-stamping 't' with the current time hides how old it is (from id_token_issuer@0); keep its observation time",
+    "[main:5.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, stamp@1~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (age)",
+   "v0.2 fix errors": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, id_token_issuer@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 verdict (before)": "caught at faulty line",
+   "v0.3 errors (before)": [
+    "[main:1] re-stamping 't' with the current time hides how old it is (from id_token_issuer@0); keep its observation time",
+    "[main:5.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, stamp@1~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "rejected (age)",
+   "v0.3 fix errors": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, id_token_issuer@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": null,
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "0/300",
+   "simulator before v0.3 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": "0/3000",
+   "B0 flagged sinks (before)": [],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S7-18",
+   "order": 18,
+   "part": "C",
+   "project": "googleapis/google-cloud-go",
+   "commit": "https://github.com/googleapis/google-cloud-go/commit/39f0ea51dcbcae2bef1e8c900bdf2e675a19199c",
+   "title": "a token inside the early-refresh window is returned and expires in flight",
+   "fix technique": "check tightened (refresh before expiry)",
+   "fix_class": "E1",
+   "check_pattern": "CW",
+   "bound_note": "access token lifetime 3600 s; early refresh 225 s (defaults)",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": true,
+   "v0.1 weakenings": {
+    "no_time": "missed",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "v0.1 verdict at 10x": "caught at stale use",
+   "v0.1 fix": "rejected",
+   "v0.1 fix errors": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at stale use",
+   "v0.2 verdict without time rule": "missed",
+   "v0.2 errors (before)": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, token_endpoint@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "rejected (age)",
+   "v0.2 fix errors": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, token_endpoint@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 verdict (before)": "caught at stale use",
+   "v0.3 errors (before)": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, token_endpoint@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "rejected (age)",
+   "v0.3 fix errors": [
+    "[main:4.fresh.1] sink api_request needs data at most 3.6e+06 ms old, but 'c' (from cell token_cache, token_endpoint@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": null,
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "0/300",
+   "simulator before v0.3 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": "0/3000",
+   "B0 flagged sinks (before)": [],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S7-32",
+   "order": 32,
+   "part": "C",
+   "project": "spiffe/go-spiffe",
+   "commit": "https://github.com/spiffe/go-spiffe/commit/572d1631a833b798bee34ab52b284b0739aa2fc8",
+   "title": "resumed TLS sessions accept a peer whose certificate expired since the handshake",
+   "fix technique": "re-check after the wait",
+   "fix_class": "E1",
+   "check_pattern": "CW",
+   "bound_note": "certificate NotAfter per certificate: default 0",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1.fresh.4] sink accept_peer needs data at most 0 ms old, but 'q' (from cell session_ticket) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1.fresh.4] sink accept_peer needs data at most 0 ms old, but 'q' (from cell session_ticket) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:1.fresh.4] sink accept_peer needs data at most 0 ms old, but 'q' (from cell session_ticket) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1.fresh.4] sink accept_peer needs data at most 0 ms old, but 'q' (from cell session_ticket, peer@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "v0.3 verdict (before)": "caught at faulty line",
+   "v0.3 errors (before)": [
+    "[main:1.fresh.4] sink accept_peer needs data at most 0 ms old, but 'q' (from cell session_ticket, peer@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "accepted",
+   "v0.3 fix errors": [],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": "0/300",
+   "simulator before v0.1 (violating runs)": "34/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "34/300",
+   "simulator before v0.3 (violating runs)": "34/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "1.fresh.4"
+   ],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S7-70",
+   "order": 70,
+   "part": "C",
+   "project": "cert-manager/cert-manager",
+   "commit": "https://github.com/cert-manager/cert-manager/commit/db5b254e0971c7b390f9306113364b3c53154898",
+   "title": "webhook serving certificate kept past its renewal after system suspend",
+   "fix technique": "other: renewal timer on the wall clock",
+   "fix_class": "E3",
+   "check_pattern": "OT",
+   "bound_note": "LeafDuration default 7 days",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:4] sink tls_serve needs data at most 6.048e+08 ms old, but 's' (from cell serving_cert) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:4] sink tls_serve needs data at most 6.048e+08 ms old, but 's' (from cell serving_cert) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:4] sink tls_serve needs data at most 6.048e+08 ms old, but 's' (from cell serving_cert) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "not expressible",
+   "v0.1 fix errors": [],
+   "after_status": "not expressible: the fix changes the clock the renewal timer follows (monotonic, which stops during suspend, to wall); the model's waits advance every clock together and it has no timers (CONVERSION.md C7)",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:4] sink tls_serve needs data at most 6.048e+08 ms old, but 's' (from authority@0~, cell serving_cert) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "not expressible",
+   "v0.2 fix errors": [],
+   "v0.3 verdict (before)": "caught at faulty line",
+   "v0.3 errors (before)": [
+    "[main:4] sink tls_serve needs data at most 6.048e+08 ms old, but 's' (from authority@0~, cell serving_cert) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "not expressible",
+   "v0.3 fix errors": [],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": null,
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": null,
+   "simulator before v0.2 (violating runs)": "0/300",
+   "simulator before v0.3 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "4"
+   ],
+   "B0 flagged sinks (after)": null
+  },
+  {
+   "id": "S7-83",
+   "order": 83,
+   "part": "C",
+   "project": "external-secrets/external-secrets",
+   "commit": "https://github.com/external-secrets/external-secrets/commit/2053df7b7c40ee40f52f31731a1370d5783acae7",
+   "title": "a cached Vault token checked as valid expires before the read",
+   "fix technique": "check tightened (margin before expiry)",
+   "fix_class": "E1",
+   "check_pattern": "CW",
+   "bound_note": "Vault default token TTL 768 h; vault/api request timeout 60 s",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at stale use",
+   "v0.1 errors (before)": [
+    "[main:4.fresh.1] sink vault_read needs data at most 2.7648e+09 ms old, but 'c' (from cell client_cache) is not proven fresh: it may be 2.76486e+09 ms old here"
+   ],
+   "v0.1 errors at faulty marker": [],
+   "v0.1 freshness errors at use marker": [
+    "[main:4.fresh.1] sink vault_read needs data at most 2.7648e+09 ms old, but 'c' (from cell client_cache) is not proven fresh: it may be 2.76486e+09 ms old here"
+   ],
+   "time rule needed": true,
+   "v0.1 weakenings": {
+    "no_time": "missed",
+    "no_pc": "caught at stale use",
+    "min_derive": "caught at stale use"
+   },
+   "v0.1 verdict at 10x": "missed",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at stale use",
+   "v0.2 verdict without time rule": "missed",
+   "v0.2 errors (before)": [
+    "[main:4.fresh.1] sink vault_read needs data at most 2.7648e+09 ms old, but 'c' (from cell client_cache, vault_login@0~) is not proven fresh: it may be 2.76486e+09 ms old here"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "v0.3 verdict (before)": "caught at stale use",
+   "v0.3 errors (before)": [
+    "[main:4.fresh.1] sink vault_read needs data at most 2.7648e+09 ms old, but 'c' (from cell client_cache, vault_login@0~) is not proven fresh: it may be 2.76486e+09 ms old here"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "accepted",
+   "v0.3 fix errors": [],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": "0/300",
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "0/300",
+   "simulator before v0.3 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S7-86",
+   "order": 86,
+   "part": "C",
+   "project": "cert-manager/cert-manager",
+   "commit": "https://github.com/cert-manager/cert-manager/commit/ba4923541555b01cbe6d479a34e8b9ec7dfcbb6b",
+   "title": "an already expired certificate from the issuer is stored",
+   "fix technique": "check added",
+   "fix_class": "E1",
+   "check_pattern": "NC",
+   "bound_note": "certificate NotAfter per certificate: default 0",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] sink store_certificate needs data at most 0 ms old, but 'c' (from issuer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] sink store_certificate needs data at most 0 ms old, but 'c' (from issuer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:1] sink store_certificate needs data at most 0 ms old, but 'c' (from issuer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1] sink store_certificate needs data at most 0 ms old, but 'c' (from issuer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "v0.3 verdict (before)": "caught at faulty line",
+   "v0.3 errors (before)": [
+    "[main:1] sink store_certificate needs data at most 0 ms old, but 'c' (from issuer@0) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "accepted",
+   "v0.3 fix errors": [],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": "0/300",
+   "simulator before v0.1 (violating runs)": "264/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "264/300",
+   "simulator before v0.3 (violating runs)": "264/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "1"
+   ],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S7-96",
+   "order": 96,
+   "part": "C",
+   "project": "external-secrets/external-secrets",
+   "commit": "https://github.com/external-secrets/external-secrets/commit/0c76b1ffd3129b9b1c23e4e5d411a80a3e840ae5",
+   "title": "refresh time stamped after a slow fetch lets the synced secret overrun its interval",
+   "fix technique": "other: stamp the observation time",
+   "fix_class": "E3",
+   "check_pattern": "OT",
+   "bound_note": "refreshInterval default 1 h",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:1] re-stamping 'v' with the current time hides how old it is (from provider@0); keep its observation time"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:1] re-stamping 'v' with the current time hides how old it is (from provider@0); keep its observation time"
+   ],
+   "v0.1 freshness errors at use marker": [],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "accepted",
+   "v0.1 fix errors": [],
+   "after_status": "written",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:1] re-stamping 'v' with the current time hides how old it is (from provider@0); keep its observation time"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "accepted",
+   "v0.2 fix errors": [],
+   "v0.3 verdict (before)": "caught at faulty line",
+   "v0.3 errors (before)": [
+    "[main:1] re-stamping 'v' with the current time hides how old it is (from provider@0); keep its observation time"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "accepted",
+   "v0.3 fix errors": [],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": "0/300",
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": "0/300",
+   "simulator before v0.2 (violating runs)": "0/300",
+   "simulator before v0.3 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [],
+   "B0 flagged sinks (after)": []
+  },
+  {
+   "id": "S7-100",
+   "order": 100,
+   "part": "C",
+   "project": "external-secrets/external-secrets",
+   "commit": "https://github.com/external-secrets/external-secrets/commit/a017255464f2174f53af1881e63930f9650441a7",
+   "title": "the synced secret is never refreshed after its interval",
+   "fix technique": "other: periodic refresh",
+   "fix_class": "E1",
+   "check_pattern": "NC",
+   "bound_note": "refreshInterval default 1 h",
+   "v0.2 form": "same program as v0.1 (study 7 scores v0.1 and v0.3; CONVERSION.md C1)",
+   "v0.3 form": "same program as v0.1 (no documented refusal is relied on)",
+   "v0.2 objects used": false,
+   "v0.1 verdict (before)": "caught at faulty line",
+   "v0.1 errors (before)": [
+    "[main:4] sink secret_in_use needs data at most 3.6e+06 ms old, but 'x' (from cell kubernetes_secret) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 errors at faulty marker": [
+    "[main:4] sink secret_in_use needs data at most 3.6e+06 ms old, but 'x' (from cell kubernetes_secret) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.1 freshness errors at use marker": [
+    "[main:4] sink secret_in_use needs data at most 3.6e+06 ms old, but 'x' (from cell kubernetes_secret) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "time rule needed": false,
+   "v0.1 weakenings": {
+    "no_time": "caught at faulty line",
+    "no_pc": "caught at faulty line",
+    "min_derive": "caught at faulty line"
+   },
+   "v0.1 verdict at 10x": "caught at faulty line",
+   "v0.1 fix": "not expressible",
+   "v0.1 fix errors": [],
+   "after_status": "not expressible: the fix bounds the stored secret's age by rewriting it on a schedule; the model has no periodic writer that bounds a cell's age (CONVERSION.md C8)",
+   "v0.2 verdict (before)": "caught at faulty line",
+   "v0.2 verdict without time rule": "caught at faulty line",
+   "v0.2 errors (before)": [
+    "[main:4] sink secret_in_use needs data at most 3.6e+06 ms old, but 'x' (from cell kubernetes_secret, provider@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.2 assumptions (before)": [],
+   "v0.2 fix": "not expressible",
+   "v0.2 fix errors": [],
+   "v0.3 verdict (before)": "caught at faulty line",
+   "v0.3 errors (before)": [
+    "[main:4] sink secret_in_use needs data at most 3.6e+06 ms old, but 'x' (from cell kubernetes_secret, provider@0~) is not proven fresh: its age is unbounded here (never checked, or an unbounded step such as an await, a slow call or a loop has happened since the check)"
+   ],
+   "v0.3 assumptions (before)": [],
+   "v0.3 fix": "not expressible",
+   "v0.3 fix errors": [],
+   "N-M1 differences (v0.3 vs v0.2)": [],
+   "N-M2 v0.3 rules (before)": [],
+   "N-M2 v0.3 rules (fix)": [],
+   "N-M4 fix rejected only for decisions under a branch (L4)": false,
+   "N-M5 simulator on v0.3-accepted fix (violating runs)": null,
+   "simulator before v0.1 (violating runs)": "0/300",
+   "simulator after v0.1 (violating runs)": null,
+   "simulator before v0.2 (violating runs)": "0/300",
+   "simulator before v0.3 (violating runs)": "0/300",
+   "V-M3 search on rejected v0.2 fix (violating runs)": null,
+   "B0 flagged sinks (before)": [
+    "4"
+   ],
+   "B0 flagged sinks (after)": null
+  }
+ ]
+}

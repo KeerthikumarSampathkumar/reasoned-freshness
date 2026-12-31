@@ -45,7 +45,13 @@ versions the checkers caught (14 of 23 flagged, against 23). Version 0.5.0 adds 
 pre-registered study, in code that obtains, caches and renews credentials (the credential code of
 the AWS, Azure and Google Go SDKs, go-spiffe, External Secrets, cert-manager): the rule was needed
 by 2 of 8 bugs, "rare" by the registered rule, both a credential checked as valid and then used
-after a network call; the baseline flagged 4 of 8 buggy versions.
+after a network call; the baseline flagged 4 of 8 buggy versions. Version 0.6.0 adds an eighth
+pre-registered study of a different kind, a feasibility reading study without the checker: in a
+mechanical sample from PX4, ArduPilot, NASA cFS, F Prime, Apollo and Betaflight, 17 of 41 decision
+points check the value's age against a stated bound (2 say why that bound), 18 cannot be stale by
+construction, 1 is unchecked and 5 could not be decided. The unchecked one, a gimbal laser distance
+still reported valid after the laser stops, was reproduced in ArduPilot's simulator and reported to
+ArduPilot; at the pinned commit only a log uses it.
 
 ## The problem
 
@@ -231,8 +237,8 @@ freshness, unlike presence, is not stable once checked.
 
 ## Next steps
 
-1. Done in 0.2.0 to 0.5.0: versions 0.2 and 0.3 and studies 3 to 7.
-2. A write-up of all seven studies. Their main finding is about real stale-state fixes (almost
+1. Done in 0.2.0 to 0.6.0: versions 0.2 and 0.3 and studies 3 to 8.
+2. A write-up of all eight studies. Their main finding is about real stale-state fixes (almost
    all re-reads or added version tests) and about what a checker must do to accept them, more than
    about the checkers themselves; whether the time rule is worth its cost: it was never needed in
    the general samples (studies 1 to 5), and needed by a few bugs where values have a lifetime

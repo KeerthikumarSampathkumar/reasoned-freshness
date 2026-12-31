@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.6.0 (31 December 2026)
+
+- **Study 8 (pre-registered 31 December 2026): do open-source flight and robotics programs check
+  how old a value is before they act on it?** A feasibility reading study, not a checker test.
+  41 decision points sampled mechanically from PX4, ArduPilot, NASA cFS, F Prime, Apollo and
+  Betaflight: 17 check the value's age against a stated bound (only 2 say why that bound), 18
+  cannot be stale by construction, 1 is unchecked and 5 could not be decided. The unchecked one,
+  in ArduPilot's Topotek gimbal driver, was reproduced in
+  ArduPilot's simulator (SITL) and reported as ArduPilot issue #35974; at the pinned commit only the
+  mount log uses the value. 4 of 10 written expectations held. Three amendments, one written after
+  the result (reporting followed ArduPilot's public-issue policy instead of a private contact).
+  `evaluation/study8/`.
+
 ## 0.5.0 (31 December 2026)
 
 - **Study 7 (pre-registered 31 December 2026): do credential consumers need the time rule?** 126

@@ -7,7 +7,7 @@ authors:
     family-names: Sampathkumar
     affiliation: "Independent Researcher, Chengalpattu, India"
     orcid: "https://orcid.org/0009-0005-5615-015X"
-version: 0.5.0
+version: 0.6.0
 date-released: 2026-12-31
 license: Apache-2.0
 doi: 10.5281/zenodo.25330422
@@ -55,3 +55,5 @@ keywords:
   - type systems
   - static analysis
   - time-of-check to time-of-use
+  - flight software
+  - robotics

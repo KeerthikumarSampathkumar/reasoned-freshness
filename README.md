@@ -46,6 +46,16 @@ iteration it may no longer hold, and the checker knows that.
 > by the registered rule), both a credential checked and then used after a network call; the
 > baseline missed 4 of 8 buggy versions. [Results](evaluation/study7/RESULTS.md).
 >
+> **Study 8 (31 December 2026)**, a pre-registered feasibility *reading* study, not a checker test:
+> do open-source flight and robotics programs check how old a value is before they act on it?
+> 41 decision points sampled mechanically from PX4, ArduPilot, NASA cFS, F Prime, Apollo and
+> Betaflight: 17 check the value's age against a stated bound (only 2 say why that bound), 18
+> cannot be stale by construction, 1 is unchecked and 5 could not be decided. The unchecked one (a
+> gimbal laser distance still reported valid after the laser
+> stops, in ArduPilot) was reproduced in ArduPilot's simulator and reported
+> ([issue #35974](https://github.com/ArduPilot/ardupilot/issues/35974)); at the pinned commit only
+> a log uses the value. [Results](evaluation/study8/RESULTS.md).
+>
 > **Parked since 25 December 2026** (not abandoned): see [docs/PARKED.md](docs/PARKED.md).
 
 > **Status: research prototype.** A model-language checker with a simulator, its test results,
@@ -75,6 +85,9 @@ iteration it may no longer hold, and the checker knows that.
   Google SDK credential code, go-spiffe, External Secrets, cert-manager); 126 commits screened, 8
   bugs scored; the time rule was needed by 2 (rare by the registered rule) and the baseline missed
   4 buggy versions (new in 0.5.0)
+- [Study 8](evaluation/study8/RESULTS.md): pre-registered feasibility reading study in PX4,
+  ArduPilot, NASA cFS, F Prime, Apollo and Betaflight; 41 decision points read, 1 unchecked stale
+  value found, reproduced in simulation and reported to ArduPilot (new in 0.6.0)
 
 ## Results at a glance
 
@@ -90,6 +103,7 @@ iteration it may no longer hold, and the checker knows that.
 | Study 5, pre-registered: 205 unscreened study-4 matches plus 395 from Argo CD, Istio, Temporal, Pulsar, HBase, Vitess | 23 bugs scored (8 check-then-wait, 15 identity/version): all 23 caught by v0.1, v0.2, v0.3 and the baseline; time rule needed **0 of 8** (a negative result); fixes accepted 8 of 20 expressible by v0.1, 7 by v0.2 and v0.3; **v0.3 changed no verdict**; 3 conversion errors found after the freeze and reported |
 | Study 6, pre-registered: 400 commits from CoreDNS, Caffeine, CockroachDB, Envoy, grpc-go, Cassandra and 124 expiry advisories | 23 bugs scored: time rule needed **5** by the registered rule (**falsifies** "never needed"; 2 to 4 distinct bugs read conservatively); all 23 caught by v0.1 and v0.3, **baseline 14**; fixes accepted 20 (v0.1), 21 (v0.3, first verdict changed by a v0.3 rule) |
 | Study 7, pre-registered: 126 commits from the credential code of the AWS, Azure and Google SDKs, go-spiffe, External Secrets, cert-manager | 8 bugs scored: time rule needed **2** (rare by the registered rule; both credentials checked and then used after a network call); all 8 caught by v0.1 and v0.3, **baseline 4**; fixes accepted 4 of 6 expressible |
+| Study 8, pre-registered reading study: 144 lines sampled from PX4, ArduPilot, NASA cFS, F Prime, Apollo, Betaflight (no checker used) | 41 decision points: **17** age checked against a stated bound (2 with a reason for the bound), **18** not stale by construction, **1** unchecked (reproduced in ArduPilot's simulator, logged value only; [issue #35974](https://github.com/ArduPilot/ardupilot/issues/35974)), **5** undecided |
 
 What the real-bug numbers do and do not show is spelled out in the
 [study](evaluation/real-bugs/RESULTS.md#headline): the catches come from the discipline
@@ -233,7 +247,7 @@ otherwise hide, and a checker makes code handle it) to three questions:
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
-(Version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
+(Version 0.6.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
 
 That DOI covers all versions. To cite one exact version, use its own DOI:
 0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1

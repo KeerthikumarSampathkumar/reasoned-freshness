@@ -254,7 +254,8 @@ That DOI covers all versions. To cite one exact version, use its own DOI:
 https://doi.org/10.5281/zenodo.25369931, 0.2.0 https://doi.org/10.5281/zenodo.25490572,
 0.2.1 https://doi.org/10.5281/zenodo.25522317, 0.3.0 https://doi.org/10.5281/zenodo.25527446,
 0.4.0 https://doi.org/10.5281/zenodo.25720717,
-0.5.0 https://doi.org/10.5281/zenodo.25831333.
+0.5.0 https://doi.org/10.5281/zenodo.25831333,
+0.6.0 https://doi.org/10.5281/zenodo.25841532.
 
 See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
 

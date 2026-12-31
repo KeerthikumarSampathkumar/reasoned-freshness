@@ -146,6 +146,26 @@ jobs:
                 and all(v == "0/300" for v in s["simulator, v0.3-accepted fixes (violating runs of 300)"].values()))
           sys.exit(0 if ok else 1)
           EOF
+      - name: "Study 7 plan and cases unchanged since registration"
+        run: |
+          (cd evaluation/study7 && sha256sum -c METHOD.sha256)
+          sha256sum -c evaluation/study7/CASES.sha256
+      - name: "Study 7 results match the report"
+        run: |
+          python3 evaluation/study7/evaluate.py
+          python3 - <<'EOF'
+          import json, sys
+          s = json.load(open("evaluation/study7/results.json"))["summary"]
+          ok = (s["cases"] == 8
+                and s["Q1 cases"] == ["S7-18", "S7-83"]
+                and s["Q1 counting shared buggy code once"]["T-M1"] == 2
+                and s["buggy versions missed"] == {"v0.1": [], "v0.3": []}
+                and s["fixes"]["v0.1"] == {"accepted": 4, "rejected": 2, "not expressible": 2}
+                and s["fixes"]["v0.3"] == {"accepted": 4, "rejected": 2, "not expressible": 2}
+                and s["Q3 buggy versions B0 does not flag"] == ["S7-16", "S7-18", "S7-83", "S7-96"]
+                and all(v == "0/300" for v in s["simulator, v0.3-accepted fixes (violating runs of 300)"].values()))
+          sys.exit(0 if ok else 1)
+          EOF
       - name: "v0.2 (in progress): example programs"
         run: python3 tests/run_corpus2.py
       - name: "v0.2: same verdicts as v0.1 for v0.1 programs"

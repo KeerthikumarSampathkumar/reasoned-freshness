@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (31 December 2026)
 
 - **Study 7 (pre-registered 31 December 2026): do credential consumers need the time rule?** 126
   commits from the credential code of the AWS, Azure and Google Go SDKs, go-spiffe, External Secrets

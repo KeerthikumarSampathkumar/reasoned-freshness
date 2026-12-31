@@ -74,7 +74,7 @@ iteration it may no longer hold, and the checker knows that.
 - [Study 7](evaluation/study7/RESULTS.md): pre-registered, in credential code (AWS, Azure and
   Google SDK credential code, go-spiffe, External Secrets, cert-manager); 126 commits screened, 8
   bugs scored; the time rule was needed by 2 (rare by the registered rule) and the baseline missed
-  4 buggy versions (unreleased)
+  4 buggy versions (new in 0.5.0)
 
 ## Results at a glance
 
@@ -233,7 +233,7 @@ otherwise hide, and a checker makes code handle it) to three questions:
 ## Citing
 
 Sampathkumar, K. (2026). *Reasoned Freshness: values that carry their age and origin*
-(Version 0.4.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
+(Version 0.5.0). Zenodo. https://doi.org/10.5281/zenodo.25330422
 
 That DOI covers all versions. To cite one exact version, use its own DOI:
 0.1.0 https://doi.org/10.5281/zenodo.25330423, 0.1.1

@@ -23,3 +23,19 @@ is affected: P5 (Apollo) keeps its third-party code in `third_party/`, already e
 
 **Effect on the registered plan:** the sample of P6 becomes Betaflight's own code, as METHOD intends
 for every project. It is a deviation from the letter of METHOD 4.1 and is reported as such.
+
+## Amendment 2 (31 December 2026): all ArduPilot rows are sealed, not only the U row
+
+**When:** written after the feasibility run, where it was first done (`sealed_feasibility_P2.csv`),
+and kept for the full read. Written after the U was found.
+
+**Why:** METHOD 5.6 makes F, N and X records public at once and seals only U records. But the
+candidate lists are public and the rows are in sample order, so publishing every ArduPilot row
+except one would point straight at the U. Sealing all ArduPilot rows keeps the seal meaningful.
+
+**Change:** ArduPilot's F, N and X records are published together with its U record when the seal
+ends (90 days, or earlier if the maintainers fix or decline the issue). Until then their counts and
+the sealed file's hash are public. Other projects are unaffected.
+
+**Effect:** a reader cannot check ArduPilot's F, N and X classes for up to 90 days. This is a
+deviation from the letter of METHOD 5.6, reported as such.

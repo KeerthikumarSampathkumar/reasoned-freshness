@@ -1,0 +1,207 @@
+project,order,path,line,commit,decision_site,class,reason_label,note,lines_read,date
+P1,1,src/modules/land_detector/LandDetector.cpp,85,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,condition on parameter updates and on the module's own first run (its own output timestamp); not a value produced by another component,LandDetector::Run,2026-12-31
+P1,2,src/modules/sensors/data_validator/DataValidatorGroup.cpp,292,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,a ?: inside a status print (logging),DataValidatorGroup print,2026-12-31
+P1,3,platforms/nuttx/src/px4/nxp/s32k3xx/io_pins/io_timer.c,497,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,argument check on a timer index,io_timer,2026-12-31
+P1,4,src/modules/ekf2/EKF2.cpp,1377,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,?: choosing a timestamp for publishing (replay mode flag),EKF2,2026-12-31
+P1,5,src/drivers/rc_input/RCInput.cpp,569,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,N,,valid_chans comes from the RC frame parsed in the same call (dsm_parse/sbus_parse just before); used to lock the protocol scan,RCInput::Run 520-570,2026-12-31
+P1,6,src/modules/ekf2/EKF2.cpp,2197,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,?: choosing a timestamp for publishing,EKF2,2026-12-31
+P1,7,src/drivers/gnss/septentrio/septentrio.cpp,1622,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,timeout of the driver's own wait loop (time since it started waiting),septentrio,2026-12-31
+P1,8,src/drivers/wind_sensor/ft_technologies/ft7_technologies.cpp,251,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,N,,valid is set while parsing the bytes read in this call; decides whether to report a measurement,Ft7Technologies::collect,2026-12-31
+P1,9,src/modules/ekf2/EKF2.cpp,1526,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,?: choosing a timestamp for publishing,EKF2,2026-12-31
+P1,10,platforms/nuttx/src/canbootloader/arch/nxp/s32k14x/drivers/can/driver.c,300,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,bootloader's own timer,canbootloader,2026-12-31
+P1,11,src/modules/mavlink/streams/ESC_STATUS.hpp,134,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,ESC values are sent only if their timestamp is within ESC_TIMEOUT (100 ms); no reason given for 100 ms,"ESC_STATUS.hpp 66, 95-140",2026-12-31
+P1,12,src/modules/commander/ModeManagement.cpp,330,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,iterating the module's own registration table,ModeManagement.cpp 310-340,2026-12-31
+P1,13,platforms/nuttx/src/px4/stm/stm32_common/dshot/dshot.c,432,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,boot delay against system uptime,dshot.c,2026-12-31
+P1,14,src/drivers/imu/murata/zeroone_sch16t/ZEROONE_SCH16T.cpp,472,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,driver's own loop counter,ZEROONE_SCH16T,2026-12-31
+P1,15,src/modules/commander/HealthAndArmingChecks/checks/gnssRedundancyCheck.cpp,60,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,GNSS status and receiver data used only if younger than 1 s (hrt_elapsed_time < 1_s); no reason given,gnssRedundancyCheck.cpp 40-70,2026-12-31
+P1,16,src/modules/navigator/navigator_main.cpp,1284,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,throttle of the navigator's own periodic geofence check,navigator_main,2026-12-31
+P1,17,src/drivers/optical_flow/paa3905/PAA3905.cpp,216,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,driver's own reset timer,PAA3905,2026-12-31
+P1,18,src/drivers/uavcan/sensors/gnss.cpp,653,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,"an RTCM correction instance is selected only if its last message is younger than 5 s; the comment explains switching away from a stale source, not why 5 s",uavcan/sensors/gnss.cpp 636-665,2026-12-31
+P1,19,src/modules/vtol_att_control/vtol_type.cpp,121,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-R,TECS output counts only if published after the transition finished; the comment says why (TECS has not published since the transition),"vtol_type.cpp 110-130, vtol_att_control_main 361",2026-12-31
+P1,20,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,945,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,test code (argus_hal_test.c; its directory is not excluded by name),argus_hal_test.c,2026-12-31
+P1,21,src/modules/vtol_att_control/standard.cpp,115,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,"virtual attitude setpoints used only if younger than 1 s, otherwise the previous setpoint stays active; the comment says recency is needed, not why 1 s",standard.cpp 100-125,2026-12-31
+P1,22,src/modules/commander/ModeManagement.cpp,756,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,module's own registration table,ModeManagement,2026-12-31
+P1,23,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,157,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,"the airspeed setpoint is reported only if a sample arrived since the analyser was last reset (each send); the bound is the stream interval, no reason given","HIGH_LATENCY2.hpp 110-160, 225-235, 548-553; mavlink_simple_analyzer",2026-12-31
+P3,1,osal/src/os/vxworks/src/os-impl-queues.c,128,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument of a queue call,os-impl-queues.c (vxworks),2026-12-31
+P3,2,cfe/modules/es/fsw/src/cfe_es_apps.c,257,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,N,,the task record is read under the shared-data lock in the same loop iteration that decides; another task registers it,cfe_es_apps.c 230-262,2026-12-31
+P3,3,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,128,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,parsing a configuration string,sbn_udp_if.c,2026-12-31
+P3,4,cfe/modules/time/fsw/src/cfe_time_api.c,255,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,building a status word for telemetry from a configuration direction flag,cfe_time_api.c 225-283,2026-12-31
+P3,5,cfe/modules/time/fsw/src/cfe_time_dispatch.c,157,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,N,,length of the command just received decides whether it is processed,cfe_time_dispatch.c 150-165,2026-12-31
+P3,6,osal/src/ut-stubs/utstub-helpers.c,135,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test stub (ut-stubs; directory not excluded by name),utstub-helpers.c,2026-12-31
+P3,7,osal/src/ut-stubs/utstub-helpers.c,97,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test stub,utstub-helpers.c,2026-12-31
+P3,8,cfe/modules/time/fsw/src/cfe_time_tone.c,1070,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status of a call made on the same line,cfe_time_tone.c 1060-1075,2026-12-31
+P3,9,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,310,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status of a call made on the same line (select with timeout),sbn_udp_if.c,2026-12-31
+P3,10,osal/src/os/posix/src/os-impl-queues.c,253,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (posix),2026-12-31
+P3,11,osal/src/os/rtems/src/os-impl-queues.c,169,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (rtems),2026-12-31
+P3,12,cfe/modules/time/fsw/src/cfe_time_api.c,277,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status word for telemetry,cfe_time_api.c 275-281,2026-12-31
+P3,13,cfe/modules/time/fsw/src/cfe_time_utils.c,620,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,X,,"time since the tone is computed from the clock latched at the last tone; whether its age is bounded (so the single-rollover test holds) is decided elsewhere, beyond the two-hop budget",cfe_time_utils.c 585-650,2026-12-31
+P3,14,osal/src/os/vxworks/src/os-impl-queues.c,132,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (vxworks),2026-12-31
+P3,15,cfe/modules/time/fsw/src/cfe_time_tone.c,236,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,F,F-noR,"external time at the tone is ignored if outside expected MET +/- MaxDelta while the clock is set; the comment states the rule, not why the bound",cfe_time_tone.c 205-245,2026-12-31
+P3,16,cfe/modules/time/fsw/src/cfe_time_tone.c,1237,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,F,F-R,"in flywheel, MET and latch at the tone are re-latched once the time since the tone reaches CFE_PLATFORM_TIME_CFG_LATCH_FLY; the comment explains why (keep the elapsed time small so the local clock cannot wrap around the latch)",cfe_time_tone.c 1230-1255,2026-12-31
+P3,17,cfe/modules/time/fsw/src/cfe_time_api.c,227,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status flags for telemetry,cfe_time_api.c 227,2026-12-31
+P3,18,cfe/modules/time/fsw/src/cfe_time_api.c,639,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,array index bounds,cfe_time_api.c 639,2026-12-31
+P3,19,osal/src/os/rtems/src/os-impl-queues.c,164,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (rtems),2026-12-31
+P3,20,cfe/modules/time/fsw/src/cfe_time_task.c,791,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,command selecting the tone source (configuration),cfe_time_task.c 791,2026-12-31
+P3,21,apps/sbn/modules/protocol/tcp/fsw/src/sbn_tcp_if.c,438,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status of a call made on the same line,sbn_tcp_if.c,2026-12-31
+P3,22,cfe/modules/time/ut-coverage/time_UT.c,2831,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test coverage code (ut-coverage; not excluded by name),time_UT.c,2026-12-31
+P3,23,osal/src/os/rtems/src/os-impl-queues.c,202,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (rtems),2026-12-31
+P3,24,cfe/modules/time/fsw/src/cfe_time_task.c,654,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,N,,clock-state argument of the command just received is checked before use,cfe_time_task.c 646-670,2026-12-31
+P3,25,cfe/modules/time/ut-coverage/time_UT.c,2814,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test coverage code,time_UT.c,2026-12-31
+P4,1,Os/FilePathUtils.cpp,180,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a path call made just before (error handling),Os/FilePathUtils.cpp 174-185,2026-12-31
+P4,2,Svc/FileWorker/FileWorker.cpp,353,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,the worker's own read time limit (own timer),FileWorker.cpp 340-360,2026-12-31
+P4,3,Svc/Ccsds/CfdpManager/Engine.cpp,453,ea3fc9362f008c31cad5bc398034f5c789ef207c,yes,N,,destination path of the metadata PDU just received is checked before anything is stored,CfdpManager/Engine.cpp 405-460,2026-12-31
+P4,4,Svc/CmdSequencer/Sequence.cpp,35,ea3fc9362f008c31cad5bc398034f5c789ef207c,yes,N,,time context in the header of the sequence file just read is compared with the current clock while the file is loaded,CmdSequencer/Sequence.cpp 24-43; FPrimeSequence.cpp 52,2026-12-31
+P4,5,Os/FilePathUtils.cpp,143,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a path call made just before,Os/FilePathUtils.cpp,2026-12-31
+P4,6,Svc/Ccsds/CfdpManager/Engine.cpp,417,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a path call made just before,Engine.cpp 415-420,2026-12-31
+P4,7,Svc/Ccsds/CfdpManager/Engine.cpp,427,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a path call made just before,Engine.cpp 425-430,2026-12-31
+P4,8,Svc/CmdSequencer/CmdSequencerImpl.cpp,381,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,the sequencer's own command timeout timer,CmdSequencerImpl.cpp 373-387,2026-12-31
+P4,9,Svc/FpySequencer/FpySequencerRunState.cpp,717,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,condition on a parameter alone (statement timeout setting),FpySequencerRunState.cpp 713-720,2026-12-31
+P4,10,Svc/FileManager/FileManager.cpp,88,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a path call made on the same line (command argument),FileManager.cpp 79-100,2026-12-31
+P4,11,Svc/FileWorker/FileWorker.cpp,576,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,the worker's own time limit,FileWorker.cpp,2026-12-31
+P4,12,Svc/FpySequencer/FpySequencerDirectives.cpp,590,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,condition on the parameter store lookup (parameters are configuration),FpySequencerDirectives.cpp 580-600,2026-12-31
+P4,13,Svc/FpySequencer/FpySequencerDirectives.cpp,555,ea3fc9362f008c31cad5bc398034f5c789ef207c,yes,X,,"telemetry value and its time tag read from the telemetry database (written earlier by other components) and pushed for the sequence; VALID only means the channel has been stored, not its age; the decision that uses the value is in a sequence file, outside the code read, so whether its age is checked cannot be decided",FpySequencerDirectives.cpp 544-578; TlmChan.cpp 170-201,2026-12-31
+P4,14,Svc/FpySequencer/FpySequencerRunState.cpp,754,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,the sequencer's own statement timeout (time since it dispatched the statement),FpySequencerRunState.cpp 713-770,2026-12-31
+P4,15,Svc/CmdSequencer/Sequence.cpp,29,ea3fc9362f008c31cad5bc398034f5c789ef207c,yes,N,,time base in the header of the sequence file just read is compared with the current clock while the file is loaded,CmdSequencer/Sequence.cpp 24-43,2026-12-31
+P4,16,Drv/Ip/SocketComponentHelper.cpp,351,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,own wait loop,SocketComponentHelper.cpp,2026-12-31
+P4,17,Svc/BufferLogger/BufferLoggerFile.cpp,190,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a file validation call made just before,BufferLoggerFile.cpp,2026-12-31
+P4,18,Os/SandboxedFile.cpp,55,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a path call made on the same line,SandboxedFile.cpp 45-60,2026-12-31
+P4,19,Svc/FileWorker/FileWorker.cpp,582,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,the worker's own time limit,FileWorker.cpp 576-585,2026-12-31
+P4,20,FppTestProject/FppTest/typed_tests/EnumTest.hpp,137,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,test project code (FppTestProject; not excluded by name),EnumTest.hpp,2026-12-31
+P4,21,Svc/FileWorker/FileWorker.cpp,358,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,the worker's own time limit,FileWorker.cpp 353-360,2026-12-31
+P4,22,Svc/FpySequencer/FpySequencerDirectives.cpp,530,ea3fc9362f008c31cad5bc398034f5c789ef207c,yes,X,,"as line 13, without the time tag: telemetry value pushed for the sequence; the decision that uses it is in a sequence file, outside the code read",FpySequencerDirectives.cpp 519-541; TlmChan.cpp 170-201,2026-12-31
+P4,23,Svc/ComLogger/ComLogger.cpp,218,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a file validation call made just before,ComLogger.cpp,2026-12-31
+P4,24,Svc/WasmSequencer/WasmSequencerInterpreter.cpp,640,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,condition on a parameter alone,WasmSequencerInterpreter.cpp,2026-12-31
+P4,25,Drv/Ip/IpSocket.cpp,64,ea3fc9362f008c31cad5bc398034f5c789ef207c,no,,,status of a call made on the same line,IpSocket.cpp,2026-12-31
+P5,1,modules/prediction/evaluator/vehicle/cruise_mlp_evaluator.cc,222,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,loop over the obstacle's history buffer (a window relative to its latest frame),cruise_mlp_evaluator.cc 200-240,2026-12-31
+P5,2,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,240,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,setting a bit in a radar configuration frame from an argument,conti_radar radar_config_200.cc,2026-12-31
+P5,3,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,240,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,setting a bit in a radar configuration frame from an argument,racobit_radar radar_config_200.cc,2026-12-31
+P5,4,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,253,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,loop over a track's history buffer,mlf_track_data.cc 235-280,2026-12-31
+P5,5,modules/drivers/gnss/parser/broadgnss_parser/broadgnss_text_parser.cc,104,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,N,,validity fields of the GNSS text message just parsed,broadgnss_text_parser.cc 95-110,2026-12-31
+P5,6,modules/perception/radar_detection/radar_detection_component.cc,155,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,F,F-noR,"vehicle speed for radar detection taken from the localisation message nearest the radar timestamp; refused if the newest localisation is older than the radar time by more than obs_buffer_match_precision (0.01 s); the flag text names it, no reason given; on refusal the speed stays zero","radar_detection_component.cc 140-160, 192-225; msg_buffer.h 90-130; msg_buffer.cc 21-24",2026-12-31
+P5,7,modules/perception/lane_detection/lane_detection_component.cc,282,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,N,,an image message just received is dropped if its time is more than ts_diff before the last one,lane_detection_component.cc 273-290,2026-12-31
+P5,8,modules/drivers/gnss/parser/huace_parser/huace_text_parser.cc,118,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,N,,validity fields of the GNSS text message just parsed,huace_text_parser.cc,2026-12-31
+P5,9,modules/canbus_vehicle/wey/wey_controller.cc,790,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,the controller loop's own period,wey_controller.cc 775-795,2026-12-31
+P5,10,modules/dreamview_plus/backend/hmi/hmi_worker.cc,136,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,own worker thread state,hmi_worker.cc,2026-12-31
+P5,11,modules/perception/pointcloud_semantics/parser/pointwise_unet/pointwise_unet.cc,264,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,buffer size bound,pointwise_unet.cc,2026-12-31
+P5,12,modules/perception/common/onboard/transform_wrapper/transform_wrapper.cc,251,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,F,F-noR,"sensor pose from the transform buffer; if the query fails, extrapolation from the cache is allowed only up to obs_max_local_pose_extrapolation_latency (0.15 s) after the cached transform; the flag text names it, no reason given","transform_wrapper.cc 34-38, 93-108, 247-300",2026-12-31
+P5,13,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,275,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,loop over a track's history buffer,mlf_track_data.cc,2026-12-31
+P5,14,modules/perception/lidar_detection/detector/cnn_segmentation/spp_engine/spp_cluster.h,116,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,index comparison,spp_cluster.h,2026-12-31
+P5,15,modules/dreamview_plus/backend/simulation_world/simulation_world_updater.cc,967,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,N,,coordinate of a routing request just received is validated,dreamview_plus simulation_world_updater.cc 957-975,2026-12-31
+P5,16,modules/perception/radar4d_detection/lib/tracker/common/mrf_track_data.cc,169,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,loop over a cache buffer,mrf_track_data.cc 163-178,2026-12-31
+P5,17,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,221,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,setting a bit in a radar configuration frame,nano_radar radar_config_200.cc,2026-12-31
+P5,18,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,222,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,setting a bit in a radar configuration frame,racobit_radar radar_config_200.cc,2026-12-31
+P5,19,cyber/io/session.cc,125,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,timeout argument of its own wait,cyber/io/session.cc,2026-12-31
+P5,20,modules/dreamview/backend/simulation_world/simulation_world_updater.cc,656,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,N,,coordinate of a request just received is validated,dreamview simulation_world_updater.cc 650-660,2026-12-31
+P5,21,modules/perception/camera_tracking/tracking/omt_obstacle_tracker.cc,193,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,sorting comparison,omt_obstacle_tracker.cc,2026-12-31
+P5,22,modules/drivers/lidar/velodyne/driver/input.cc,39,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,N,,GPS validity character in the lidar packet just read,velodyne/driver/input.cc 25-50,2026-12-31
+P5,23,modules/planning/tasks/lane_change_path/lane_change_path.cc,270,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,hold-off on the planner's own lane-change status (own timer),lane_change_path.cc 255-280,2026-12-31
+P5,24,modules/perception/radar4d_detection/radar4d_detection_component.cc,167,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,yes,F,F-noR,as line 6 for the 4D radar: localisation speed refused if older than the radar time by more than 0.01 s; no reason given,"radar4d_detection_component.cc 155-175, 230-240; msg_buffer.h 90-130",2026-12-31
+P5,25,modules/localization/msf/local_pyramid_map/base_map/base_map_pool.cc,46,706a47a971c1a8d6f671fe86c0bb58c4a35d014e,no,,,own worker state,base_map_pool.cc,2026-12-31
+P6,1,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,828,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,2,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_i2c.c,1102,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,3,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_i2s.c,837,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,4,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_adc.c,916,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,5,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_spi.c,1488,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,6,src/platform/STM32/startup/system_stm32h7xx.c,1130,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait loop (start-up),system_stm32h7xx.c,2026-12-31
+P6,7,lib/main/GD32F4/Drivers/GD32F4xx_standard_peripheral/Source/gd32f4xx_enet.c,2982,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,8,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c,5027,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,9,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma.c,1115,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,10,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpi2c.c,2491,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,11,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,1649,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,12,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp.c,896,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,13,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp_ex.c,1381,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,14,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_cryp.c,2964,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,15,src/main/io/serial_4way.c,490,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait loop,serial_4way.c,2026-12-31
+P6,16,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c,6285,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,17,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_ll_adc.h,2857,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,18,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp_ex.c,1347,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,19,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pssi.c,1731,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,20,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_dma.c,938,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,21,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_hash.c,1225,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,22,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cryp.c,4157,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,23,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_hash.c,1796,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,24,src/platform/STM32/bus_quadspi_hal.c,498,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait loop,bus_quadspi_hal.c,2026-12-31
+P6,25,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cryp.c,5897,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,26,src/main/rx/cyrf6936_spektrum.c,269,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,?: choosing the receiver's own timeout from the protocol configuration,cyrf6936_spektrum.c,2026-12-31
+P6,27,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c,3053,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,28,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cryp.c,4750,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,29,lib/main/GD32F4/Middlewares/GD32F4xx_usb_library/host/class/msc/Source/usbh_msc_core.c,112,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,30,src/platform/PICO/osd/osd_element_compassbar.c,125,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own render time budget,osd_element_compassbar.c,2026-12-31
+P6,31,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_sd.c,3803,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,32,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp_ex.c,928,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,33,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_i2c.c,6153,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,34,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_jpeg.c,1672,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,35,src/main/io/serial_4way.c,496,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait loop,serial_4way.c,2026-12-31
+P6,36,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp_ex.c,314,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,37,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_ospi.c,2745,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,38,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_i2c.c,5146,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,39,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_irda.c,840,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,40,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_i2c.c,5181,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,41,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_qspi.c,2607,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,42,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_adc.c,687,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,43,src/main/rx/cc2500_frsky_x.c,446,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,protocol's own telemetry slot timing after the last packet,cc2500_frsky_x.c 435-455,2026-12-31
+P6,44,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_hash.c,2200,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,45,src/main/io/gps.c,2519,851c83bf7cb854457f3a38afac178d6a1473de47,yes,N,,date/time validity bits of the GPS NAV-PVT message just received,io/gps.c 2515-2530,2026-12-31
+P6,46,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_usart.c,986,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,47,src/main/rx/a7105_flysky.c,177,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,?: setting the receiver's own next-packet timer,a7105_flysky.c,2026-12-31
+P6,48,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_spi.c,1147,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,49,src/main/io/serial_4way_avrootloader.c,85,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait,serial_4way_avrootloader.c,2026-12-31
+P6,50,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,905,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,51,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cordic.c,746,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,52,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spi.c,578,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,53,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,1829,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,54,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_i2c.c,1478,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,55,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cryp.c,5058,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,56,src/main/drivers/sdcard_spi.c,834,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own write operation timeout,sdcard_spi.c,2026-12-31
+P6,57,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_spi.c,3794,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,58,src/platform/X32/sdio_x32.c,570,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait loop,sdio_x32.c,2026-12-31
+P6,59,src/main/flight/failsafe.c,246,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,called as valid RX data arrives; a recovery hold-off measured from the failsafe's own failure record (own timer),flight/failsafe.c 235-255,2026-12-31
+P6,60,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_pssi.c,868,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,61,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp.c,2974,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,62,src/platform/GD32/startup/system_gd32f4xx.c,970,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait loop,system_gd32f4xx.c,2026-12-31
+P6,63,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c,981,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,64,src/platform/PICO/osd/osd_elements_pico.c,489,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own render time budget,osd_elements_pico.c,2026-12-31
+P6,65,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp.c,839,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,66,src/main/cli/cli.c,6449,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,CLI status print (formatting),cli.c 6449,2026-12-31
+P6,67,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dma2d.c,1083,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,68,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cryp.c,4935,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,69,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_dfsdm.c,770,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,70,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_i2c.c,1005,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,71,lib/main/GD32F4/Drivers/GD32F4xx_standard_peripheral/Source/gd32f4xx_fmc.c,1058,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,72,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_spi.c,3945,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,73,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cryp.c,6147,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,74,src/platform/X32/serial_usb_vcp.c,326,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait,serial_usb_vcp.c,2026-12-31
+P6,75,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,1541,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,76,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_smartcard.c,814,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,77,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_cryp.c,1132,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,78,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,1222,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,79,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cryp.c,5019,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,80,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpi2c.c,918,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,81,src/main/flight/failsafe.c,275,851c83bf7cb854457f3a38afac178d6a1473de47,yes,F,F-noR,"RX link set DOWN (stage 2 failsafe) if no valid RX data for rxDataFailurePeriod (failsafe_delay, at least 100 ms); the comment gives a reason for the 100 ms floor (avoid transients, reliable arming), not for the configured period","flight/failsafe.c 116-125, 270-280; failsafe.h 31",2026-12-31
+P6,82,src/main/telemetry/smartport.c,558,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own telemetry slot time limit,smartport.c 550-560,2026-12-31
+P6,83,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_uart.c,1152,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,84,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_ll_rtc.c,847,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,85,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpi2c.c,848,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,86,src/platform/STM32/bus_quadspi_hal.c,615,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait,bus_quadspi_hal.c,2026-12-31
+P6,87,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_swpmi.c,816,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,88,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_fmpi2c.c,4427,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,89,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_mmc.c,2655,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,90,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cryp.c,4386,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,91,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_rtc_ex.c,2301,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,92,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_spdifrx.c,1257,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,93,src/platform/STM32/vcpf4/usbd_cdc_vcp.c,247,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait,usbd_cdc_vcp.c,2026-12-31
+P6,94,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_cryp.c,4261,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,95,src/main/rx/a7105_flysky.c,463,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own bind time limit,a7105_flysky.c,2026-12-31
+P6,96,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,381,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,97,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_qspi.c,2250,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,98,lib/main/GD32F4/Drivers/GD32F4xx_standard_peripheral/Source/gd32f4xx_enet.c,2628,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,99,lib/main/AT32F43x/middlewares/i2c_application_library/i2c_application.c,1780,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,100,src/main/drivers/barometer/barometer_lps22df.c,295,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own reset wait,barometer_lps22df.c,2026-12-31
+P6,101,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_dma2d.c,1435,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,102,lib/main/STM32H7/Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_cryp.c,5112,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,103,lib/main/STM32F7/Drivers/STM32F7xx_HAL_Driver/Src/stm32f7xx_hal_i2c.c,5146,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,104,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_hash_ex.c,864,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,105,src/platform/STM32/bus_quadspi_hal.c,536,851c83bf7cb854457f3a38afac178d6a1473de47,no,,,own wait,bus_quadspi_hal.c,2026-12-31
+P6,106,lib/main/STM32G4/Drivers/STM32G4xx_HAL_Driver/Src/stm32g4xx_hal_fmac.c,2002,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,107,lib/main/STM32F4/Drivers/STM32F4xx_HAL_Driver/Src/stm32f4xx_hal_hash.c,1331,851c83bf7cb854457f3a38afac178d6a1473de47,excluded (Amendment 1),,,vendored code under lib/,,2026-12-31
+P6,108,src/main/flight/autopilot_multirotor.c,1146,851c83bf7cb854457f3a38afac178d6a1473de47,yes,F,F-noR,"braking ends on speed or reversal from the position estimate; position control runs only if isValidXY, which needs a measurement within MEASUREMENT_TIMEOUT_US (2 s); the comment states the rule, not why 2 s","autopilot_multirotor.c 1126-1150, 1225-1290, 1316; position_estimator.c 126-130, 1396-1402",2026-12-31

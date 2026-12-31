@@ -41,7 +41,11 @@ earlier checkers already handle. Version 0.4.0 adds a sixth pre-registered study
 falsify that negative result in the setting most favourable to the time rule (TTL caches,
 credentials, tokens). It succeeded: the rule was needed in 5 of 23 cases by the registered rule
 (2 to 4 distinct bugs read conservatively), and for the first time a simple baseline missed buggy
-versions the checkers caught (14 of 23 flagged, against 23).
+versions the checkers caught (14 of 23 flagged, against 23). Version 0.5.0 adds a seventh
+pre-registered study, in code that obtains, caches and renews credentials (the credential code of
+the AWS, Azure and Google Go SDKs, go-spiffe, External Secrets, cert-manager): the rule was needed
+by 2 of 8 bugs, "rare" by the registered rule, both a credential checked as valid and then used
+after a network call; the baseline flagged 4 of 8 buggy versions.
 
 ## The problem
 
@@ -179,7 +183,9 @@ that could be found.
 - **The time rule is needed by few real bugs.** Study 6 (pre-registered, in TTL caches,
   credentials and tokens) found it needed in 5 of 23 cases by the registered rule; read
   conservatively (one catch on an unchanged path, one relying on a wait added by conversion, two
-  fixes to the same code) that is 2 to 4 distinct bugs, in a sample chosen to find them. Before
+  fixes to the same code) that is 2 to 4 distinct bugs, in a sample chosen to find them. Study 7
+  (pre-registered, in credential code) found it needed by 2 of 8 more, one of them resting on
+  Vault's default bounds. Before
   that, removing it changed no verdict in any of the
   first five studies (73 real bugs in all). Study 5 was its first fair test (8 check-then-wait cases,
   at least the 5 the method requires): a negative result. In every one of the 73 bugs the code
@@ -225,12 +231,12 @@ freshness, unlike presence, is not stable once checked.
 
 ## Next steps
 
-1. Done in 0.2.0 to 0.4.0: versions 0.2 and 0.3 and studies 3 to 6.
-2. A write-up of all six studies. Their main finding is about real stale-state fixes (almost
+1. Done in 0.2.0 to 0.5.0: versions 0.2 and 0.3 and studies 3 to 7.
+2. A write-up of all seven studies. Their main finding is about real stale-state fixes (almost
    all re-reads or added version tests) and about what a checker must do to accept them, more than
    about the checkers themselves; whether the time rule is worth its cost: it was never needed in
    the general samples (studies 1 to 5), and needed by a few bugs where values have a lifetime
-   (study 6).
+   (studies 6 and 7), most of them a credential checked and then used after a network call.
 3. A static checker for TypeScript or Python on top of the run-time library, as was done for
    Reasoned Absence.
 4. An independent conversion of a sample of cases, by someone who has not seen the verdicts

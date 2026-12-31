@@ -1,0 +1,49 @@
+project,order,path,line,commit,decision_site,class,reason_label,note,lines_read,date
+P1,1,src/modules/land_detector/LandDetector.cpp,85,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,condition on parameter updates and on the module's own first run (its own output timestamp); not a value produced by another component,LandDetector::Run,2026-12-31
+P1,2,src/modules/sensors/data_validator/DataValidatorGroup.cpp,292,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,a ?: inside a status print (logging),DataValidatorGroup print,2026-12-31
+P1,3,platforms/nuttx/src/px4/nxp/s32k3xx/io_pins/io_timer.c,497,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,argument check on a timer index,io_timer,2026-12-31
+P1,4,src/modules/ekf2/EKF2.cpp,1377,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,?: choosing a timestamp for publishing (replay mode flag),EKF2,2026-12-31
+P1,5,src/drivers/rc_input/RCInput.cpp,569,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,N,,valid_chans comes from the RC frame parsed in the same call (dsm_parse/sbus_parse just before); used to lock the protocol scan,RCInput::Run 520-570,2026-12-31
+P1,6,src/modules/ekf2/EKF2.cpp,2197,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,?: choosing a timestamp for publishing,EKF2,2026-12-31
+P1,7,src/drivers/gnss/septentrio/septentrio.cpp,1622,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,timeout of the driver's own wait loop (time since it started waiting),septentrio,2026-12-31
+P1,8,src/drivers/wind_sensor/ft_technologies/ft7_technologies.cpp,251,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,N,,valid is set while parsing the bytes read in this call; decides whether to report a measurement,Ft7Technologies::collect,2026-12-31
+P1,9,src/modules/ekf2/EKF2.cpp,1526,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,?: choosing a timestamp for publishing,EKF2,2026-12-31
+P1,10,platforms/nuttx/src/canbootloader/arch/nxp/s32k14x/drivers/can/driver.c,300,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,bootloader's own timer,canbootloader,2026-12-31
+P1,11,src/modules/mavlink/streams/ESC_STATUS.hpp,134,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,ESC values are sent only if their timestamp is within ESC_TIMEOUT (100 ms); no reason given for 100 ms,"ESC_STATUS.hpp 66, 95-140",2026-12-31
+P1,12,src/modules/commander/ModeManagement.cpp,330,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,iterating the module's own registration table,ModeManagement.cpp 310-340,2026-12-31
+P1,13,platforms/nuttx/src/px4/stm/stm32_common/dshot/dshot.c,432,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,boot delay against system uptime,dshot.c,2026-12-31
+P1,14,src/drivers/imu/murata/zeroone_sch16t/ZEROONE_SCH16T.cpp,472,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,driver's own loop counter,ZEROONE_SCH16T,2026-12-31
+P1,15,src/modules/commander/HealthAndArmingChecks/checks/gnssRedundancyCheck.cpp,60,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,GNSS status and receiver data used only if younger than 1 s (hrt_elapsed_time < 1_s); no reason given,gnssRedundancyCheck.cpp 40-70,2026-12-31
+P1,16,src/modules/navigator/navigator_main.cpp,1284,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,throttle of the navigator's own periodic geofence check,navigator_main,2026-12-31
+P1,17,src/drivers/optical_flow/paa3905/PAA3905.cpp,216,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,driver's own reset timer,PAA3905,2026-12-31
+P1,18,src/drivers/uavcan/sensors/gnss.cpp,653,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,"an RTCM correction instance is selected only if its last message is younger than 5 s; the comment explains switching away from a stale source, not why 5 s",uavcan/sensors/gnss.cpp 636-665,2026-12-31
+P1,19,src/modules/vtol_att_control/vtol_type.cpp,121,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-R,TECS output counts only if published after the transition finished; the comment says why (TECS has not published since the transition),"vtol_type.cpp 110-130, vtol_att_control_main 361",2026-12-31
+P1,20,src/drivers/distance_sensor/broadcom/afbrs50/argus_hal_test.c,945,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,test code (argus_hal_test.c; its directory is not excluded by name),argus_hal_test.c,2026-12-31
+P1,21,src/modules/vtol_att_control/standard.cpp,115,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,"virtual attitude setpoints used only if younger than 1 s, otherwise the previous setpoint stays active; the comment says recency is needed, not why 1 s",standard.cpp 100-125,2026-12-31
+P1,22,src/modules/commander/ModeManagement.cpp,756,76481e5c621991640a3a2c09e56fd607ce8fc2b5,no,,,module's own registration table,ModeManagement,2026-12-31
+P1,23,src/modules/mavlink/streams/HIGH_LATENCY2.hpp,157,76481e5c621991640a3a2c09e56fd607ce8fc2b5,yes,F,F-noR,"the airspeed setpoint is reported only if a sample arrived since the analyser was last reset (each send); the bound is the stream interval, no reason given","HIGH_LATENCY2.hpp 110-160, 225-235, 548-553; mavlink_simple_analyzer",2026-12-31
+P3,1,osal/src/os/vxworks/src/os-impl-queues.c,128,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument of a queue call,os-impl-queues.c (vxworks),2026-12-31
+P3,2,cfe/modules/es/fsw/src/cfe_es_apps.c,257,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,N,,the task record is read under the shared-data lock in the same loop iteration that decides; another task registers it,cfe_es_apps.c 230-262,2026-12-31
+P3,3,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,128,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,parsing a configuration string,sbn_udp_if.c,2026-12-31
+P3,4,cfe/modules/time/fsw/src/cfe_time_api.c,255,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,building a status word for telemetry from a configuration direction flag,cfe_time_api.c 225-283,2026-12-31
+P3,5,cfe/modules/time/fsw/src/cfe_time_dispatch.c,157,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,N,,length of the command just received decides whether it is processed,cfe_time_dispatch.c 150-165,2026-12-31
+P3,6,osal/src/ut-stubs/utstub-helpers.c,135,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test stub (ut-stubs; directory not excluded by name),utstub-helpers.c,2026-12-31
+P3,7,osal/src/ut-stubs/utstub-helpers.c,97,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test stub,utstub-helpers.c,2026-12-31
+P3,8,cfe/modules/time/fsw/src/cfe_time_tone.c,1070,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status of a call made on the same line,cfe_time_tone.c 1060-1075,2026-12-31
+P3,9,apps/sbn/modules/protocol/udp/fsw/src/sbn_udp_if.c,310,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status of a call made on the same line (select with timeout),sbn_udp_if.c,2026-12-31
+P3,10,osal/src/os/posix/src/os-impl-queues.c,253,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (posix),2026-12-31
+P3,11,osal/src/os/rtems/src/os-impl-queues.c,169,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (rtems),2026-12-31
+P3,12,cfe/modules/time/fsw/src/cfe_time_api.c,277,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status word for telemetry,cfe_time_api.c 275-281,2026-12-31
+P3,13,cfe/modules/time/fsw/src/cfe_time_utils.c,620,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,X,,"time since the tone is computed from the clock latched at the last tone; whether its age is bounded (so the single-rollover test holds) is decided elsewhere, beyond the two-hop budget",cfe_time_utils.c 585-650,2026-12-31
+P3,14,osal/src/os/vxworks/src/os-impl-queues.c,132,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (vxworks),2026-12-31
+P3,15,cfe/modules/time/fsw/src/cfe_time_tone.c,236,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,F,F-noR,"external time at the tone is ignored if outside expected MET +/- MaxDelta while the clock is set; the comment states the rule, not why the bound",cfe_time_tone.c 205-245,2026-12-31
+P3,16,cfe/modules/time/fsw/src/cfe_time_tone.c,1237,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,F,F-R,"in flywheel, MET and latch at the tone are re-latched once the time since the tone reaches CFE_PLATFORM_TIME_CFG_LATCH_FLY; the comment explains why (keep the elapsed time small so the local clock cannot wrap around the latch)",cfe_time_tone.c 1230-1255,2026-12-31
+P3,17,cfe/modules/time/fsw/src/cfe_time_api.c,227,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status flags for telemetry,cfe_time_api.c 227,2026-12-31
+P3,18,cfe/modules/time/fsw/src/cfe_time_api.c,639,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,array index bounds,cfe_time_api.c 639,2026-12-31
+P3,19,osal/src/os/rtems/src/os-impl-queues.c,164,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (rtems),2026-12-31
+P3,20,cfe/modules/time/fsw/src/cfe_time_task.c,791,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,command selecting the tone source (configuration),cfe_time_task.c 791,2026-12-31
+P3,21,apps/sbn/modules/protocol/tcp/fsw/src/sbn_tcp_if.c,438,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,status of a call made on the same line,sbn_tcp_if.c,2026-12-31
+P3,22,cfe/modules/time/ut-coverage/time_UT.c,2831,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test coverage code (ut-coverage; not excluded by name),time_UT.c,2026-12-31
+P3,23,osal/src/os/rtems/src/os-impl-queues.c,202,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,timeout mode argument,os-impl-queues.c (rtems),2026-12-31
+P3,24,cfe/modules/time/fsw/src/cfe_time_task.c,654,015aaa342a14c4737b507d67cc16f94dc2cf5f68,yes,N,,clock-state argument of the command just received is checked before use,cfe_time_task.c 646-670,2026-12-31
+P3,25,cfe/modules/time/ut-coverage/time_UT.c,2814,015aaa342a14c4737b507d67cc16f94dc2cf5f68,no,,,unit-test coverage code,time_UT.c,2026-12-31

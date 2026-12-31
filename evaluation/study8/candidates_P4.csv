@@ -1,0 +1,28 @@
+order,path,line,code,commit
+1,Os/FilePathUtils.cpp,180,if (status != VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+2,Svc/FileWorker/FileWorker.cpp,353,if (timeoutUs > 0) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+3,Svc/Ccsds/CfdpManager/Engine.cpp,453,"if (!this->validateRxDestPath(txn->m_chan_num, dst, reason)) {",ea3fc9362f008c31cad5bc398034f5c789ef207c
+4,Svc/CmdSequencer/Sequence.cpp,35,if ((this->m_timeContext != validContext) and (this->m_timeContext != FW_CONTEXT_DONT_CARE)) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+5,Os/FilePathUtils.cpp,143,if (buildStatus != VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+6,Svc/Ccsds/CfdpManager/Engine.cpp,417,if (rootStatus != Os::FilePathUtils::VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+7,Svc/Ccsds/CfdpManager/Engine.cpp,427,if (resolveStatus != Os::FilePathUtils::VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+8,Svc/CmdSequencer/CmdSequencerImpl.cpp,381,} else if (this->m_cmdTimeoutTimer.isExpiredAt(this->getTime())) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+9,Svc/FpySequencer/FpySequencerRunState.cpp,717,if (!std::isfinite(timeoutSecs) || timeoutSecs <= 0 ||,ea3fc9362f008c31cad5bc398034f5c789ef207c
+10,Svc/FileManager/FileManager.cpp,88,if ((resolveStatus == Os::FilePathUtils::VALID) &&,ea3fc9362f008c31cad5bc398034f5c789ef207c
+11,Svc/FileWorker/FileWorker.cpp,576,if (timeoutUs > 0) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+12,Svc/FpySequencer/FpySequencerDirectives.cpp,590,if (valid != Fw::ParamValid::VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+13,Svc/FpySequencer/FpySequencerDirectives.cpp,555,if (valid != Fw::TlmValid::VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+14,Svc/FpySequencer/FpySequencerRunState.cpp,754,if (currentUSeconds - dispatchUSeconds < timeoutUSeconds) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+15,Svc/CmdSequencer/Sequence.cpp,29,if ((this->m_timeBase != validTimeBase) and (this->m_timeBase != TimeBase::TB_DONT_CARE)) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+16,Drv/Ip/SocketComponentHelper.cpp,351,while (elapsed < timeout) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+17,Svc/BufferLogger/BufferLoggerFile.cpp,190,if (status != Os::ValidateFile::VALIDATION_OK) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+18,Os/SandboxedFile.cpp,55,"if (FilePathUtils::checkContainment(resolvedPath, m_allowedDirectory.toChar()) != FilePathUtils::VALID) {",ea3fc9362f008c31cad5bc398034f5c789ef207c
+19,Svc/FileWorker/FileWorker.cpp,582,if (elapsed >= timeoutUs) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+20,FppTestProject/FppTest/typed_tests/EnumTest.hpp,137,while (validVal1 == validVal2) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+21,Svc/FileWorker/FileWorker.cpp,358,if (elapsed >= timeoutUs) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+22,Svc/FpySequencer/FpySequencerDirectives.cpp,530,if (valid != Fw::TlmValid::VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+23,Svc/ComLogger/ComLogger.cpp,218,if (Os::ValidateFile::VALIDATION_OK != validateStatus) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+24,Svc/WasmSequencer/WasmSequencerInterpreter.cpp,640,if (timeoutSecs <= 0.0f || timeoutSecs >= static_cast<F32>(std::numeric_limits<U32>::max())) {,ea3fc9362f008c31cad5bc398034f5c789ef207c
+25,Drv/Ip/IpSocket.cpp,64,"if (setsockopt(socketFd, SOL_SOCKET, SO_SNDTIMEO, reinterpret_cast<char*>(&timeout), sizeof(timeout)) < 0) {",ea3fc9362f008c31cad5bc398034f5c789ef207c
+26,Svc/Ccsds/CfdpManager/Engine.cpp,431,"if (Os::FilePathUtils::checkContainment(resolved, root) != Os::FilePathUtils::VALID) {",ea3fc9362f008c31cad5bc398034f5c789ef207c
+27,Os/SandboxedFile.cpp,51,if (resolveStatus != FilePathUtils::VALID) {,ea3fc9362f008c31cad5bc398034f5c789ef207c

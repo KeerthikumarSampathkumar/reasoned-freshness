@@ -1,0 +1,229 @@
+order,path,line,code,commit
+1,modules/prediction/evaluator/vehicle/cruise_mlp_evaluator.cc,222,if (feature.timestamp() < obs_feature_history_start_time) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+2,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,240,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+3,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,240,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+4,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,253,if (obj_it->second->timestamp >= time) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+5,modules/drivers/gnss/parser/broadgnss_parser/broadgnss_text_parser.cc,104,if (!valid_fields()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+6,modules/perception/radar_detection/radar_detection_component.cc,155,"if (!GetCarLocalizationSpeed(timestamp,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+7,modules/perception/lane_detection/lane_detection_component.cc,282,if (last_timestamp_ - msg_timestamp > ts_diff_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+8,modules/drivers/gnss/parser/huace_parser/huace_text_parser.cc,118,if (!valid_fields()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+9,modules/canbus_vehicle/wey/wey_controller.cc,790,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+10,modules/dreamview_plus/backend/hmi/hmi_worker.cc,136,if (thread_future_.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+11,modules/perception/pointcloud_semantics/parser/pointwise_unet/pointwise_unet.cc,264,if (valid_point_index_.size() >= max_point_number_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+12,modules/perception/common/onboard/transform_wrapper/transform_wrapper.cc,251,"if (!QueryTrans(timestamp, &transform, frame_id, child_frame_id)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+13,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,275,if (obj_it->second->timestamp >= time) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+14,modules/perception/lidar_detection/detector/cnn_segmentation/spp_engine/spp_cluster.h,116,if (valid != i) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+15,modules/dreamview_plus/backend/simulation_world/simulation_world_updater.cc,967,"if (!ValidateCoordinate(point) || !ContainsKey(point, ""id"")) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+16,modules/perception/radar4d_detection/lib/tracker/common/mrf_track_data.cc,169,if (timestamp <= latest_visible_time_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+17,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,221,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+18,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,222,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+19,cyber/io/session.cc,125,if (timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+20,modules/dreamview/backend/simulation_world/simulation_world_updater.cc,656,if (!ValidateCoordinate(end)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+21,modules/perception/camera_tracking/tracking/omt_obstacle_tracker.cc,193,if (p1->timestamp > p2->timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+22,modules/drivers/lidar/velodyne/driver/input.cc,39,if (bytes[validity_field_index] == 'V') {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+23,modules/planning/tasks/lane_change_path/lane_change_path.cc,270,if (now - prev_status->timestamp() >,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+24,modules/perception/radar4d_detection/radar4d_detection_component.cc,167,"if (!GetCarLocalizationSpeed(timestamp,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+25,modules/localization/msf/local_pyramid_map/base_map/base_map_pool.cc,46,if (node_reset_workers_.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+26,cyber/io/poller.cc,208,if (request->timeout_ms < 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+27,modules/perception/common/onboard/transform_wrapper/transform_wrapper.cc,176,"if (!QueryTrans(timestamp, &trans_sensor2novatel,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+28,cyber/io/poller.cc,213,if (request->timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+29,modules/localization/msf/local_tool/local_visualization/engine/visualization_manager.cc,268,if (during_time.total_milliseconds() >= timeout_ms) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+30,modules/prediction/container/obstacles/obstacles_container.cc,129,if (std::fabs(timestamp - timestamp_) > FLAGS_replay_timestamp_gap ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+31,modules/drivers/lidar/compensator/compensator.cc,134,if (timestamp > *timestamp_max) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+32,modules/localization/msf/local_map/base_map/base_map_pool.cc,64,if (node_reset_workers_.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+33,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,248,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+34,modules/prediction/prediction_component.cc,262,if (!ValidationChecker::ValidTrajectoryPoint(trajectory_point)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+35,modules/perception/common/algorithm/i_lib/pc/i_ground.cc,817,if (count + valid_count > param_.nr_z_comp_candis / 2 ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+36,modules/perception/camera_tracking/tracking/omt_obstacle_tracker.cc,177,if (std::abs(p1->timestamp - p2->timestamp) <,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+37,cyber/io/session.cc,108,"if (poll_handler_->Block(timeout_ms, true)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+38,modules/localization/msf/local_tool/local_visualization/offline_visual/offline_local_visualizer.cc,193,"while (fscanf(file, ""%u %lf\n"", &index, &timestamp) == 2) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+39,modules/canbus_vehicle/devkit/devkit_controller.cc,890,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+40,modules/localization/msf/local_pyramid_map/base_map/base_map.cc,156,if (future.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+41,modules/planning/tasks/lane_change_path_generic/lane_change_path_generic.cc,265,if (now - prev_status->timestamp() > config_.change_lane_success_freeze_time()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+42,modules/perception/radar4d_detection/lib/tracker/common/mrf_track_data.cc,84,if (cached_objects_.find(timestamp) == cached_objects_.end()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+43,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,88,if (cached_objects_.find(timestamp) == cached_objects_.end()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+44,modules/planning/tasks/lane_change_path_generic/lane_change_path_generic.cc,259,if (now - prev_status->timestamp() > config_.change_lane_fail_freeze_time()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+45,modules/transform/buffer.cc,233,while (Clock::Now().ToNanosecond() < start_time + timeout_ns &&,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+46,cyber/io/session.cc,168,if (timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+47,modules/planning/planning_interface_base/scenario_base/base_stage_creep.cc,90,if (distance < 0.0 || wait_time_sec >= timeout_sec) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+48,modules/drivers/gnss/parser/asensing_parser/asensing_can_parser.cc,326,if (timestamp != -1) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+49,modules/external_command/command_processor/action_command_processor/action_command_processor.cc,168,if (timestamp - command->header().timestamp_sec() > 2.0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+50,modules/drivers/gnss/stream/udp_stream.cc,94,if (timeout_usec_ != 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+51,modules/prediction/evaluator/vehicle/mlp_evaluator.cc,191,if (feature.timestamp() < duration) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+52,modules/perception/pointcloud_ground_detection/ground_detector/spatio_temporal_ground_detector/spatio_temporal_ground_detector.cc,330,"if (!valid_index(row, col)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+53,modules/v2x/v2x_proxy/app/utils.cc,224,if (last_msg_single_traffic_light.color() ==,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+54,modules/localization/msf/local_tool/local_visualization/engine/visualization_manager.cc,197,if (begin_iter->first > timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+55,cyber/io/session.cc,208,if (timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+56,modules/planning/tasks/lane_borrow_path_generic/lane_borrow_path_generic.cc,273,if (valid_path_data.size() > 1) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+57,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,204,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+58,cyber/service/client.h,231,if (!future.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+59,modules/planning/tasks/lane_change_path_generic/lane_change_path_generic.cc,220,if (valid_path_data.empty()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+60,modules/dreamview/backend/simulation_world/simulation_world_updater.cc,800,if (!ValidateCoordinate(point)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+61,cyber/io/session.cc,188,if (timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+62,modules/perception/pointcloud_motion/parser/pointwise_unet/pointwise_unet.cc,286,if (static_cast<int>(valid_point_index_.size()) >= max_point_number_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+63,modules/canbus_vehicle/neolix_edu/neolix_edu_controller.cc,621,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+64,modules/transform/buffer.cc,76,if (now.ToNanosecond() < last_update_.ToNanosecond()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+65,cyber/io/poll_handler.cc,67,if (timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+66,cyber/io/session.cc,111,if (timeout_ms > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+67,cyber/io/session.cc,145,if (timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+68,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,213,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+69,modules/perception/radar_detection/lib/preprocessor/conti_ars_preprocessor/conti_ars_preprocessor.cc,62,if (object_timestamp > timestamp &&,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+70,modules/localization/msf/local_tool/map_creation/poses_interpolation/poses_interpolation.cc,70,"while (fscanf(file, ""%u %lf\n"", &index, &timestamp) == kSize) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+71,modules/planning/tasks/lane_borrow_path/lane_borrow_path.cc,214,if (valid_path_data.empty()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+72,cyber/io/session.cc,173,"if (poll_handler_->Block(timeout_ms, false)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+73,modules/perception/common/algorithm/i_lib/pc/i_ground.cc,162,if (!param_.Validate()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+74,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,231,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+75,modules/perception/lane_detection/lib/postprocessor/denseline/denseline_lane_postprocessor.cc,342,if (static_cast<int>(pixels.size()) < valid_pixels_num) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+76,modules/perception/lidar_tracking/tracker/multi_lidar_fusion/mlf_motion_measurement.cc,415,if (valid == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+77,modules/canbus_vehicle/ge3/ge3_controller.cc,798,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+78,modules/planning/planners/lattice/lattice_planner.cc,249,if (result != ConstraintChecker::Result::VALID) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+79,modules/planning/tasks/lane_borrow_path/lane_borrow_path.cc,226,if (valid_path_data.size() > 1) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+80,modules/canbus_vehicle/zhongyun/zhongyun_controller.cc,647,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+81,modules/localization/ndt/ndt_localization.cc,413,if (time > timestamp_pose.timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+82,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,190,if (iter->first < timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+83,modules/planning/tasks/lane_borrow_path_generic/lane_borrow_path_generic.cc,266,if (valid_path_data.empty()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+84,modules/localization/msf/local_tool/local_visualization/engine/visualization_manager.cc,252,while (last_iter->first < timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+85,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,267,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+86,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,213,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+87,modules/planning/tasks/lane_change_path/lane_change_path.cc,262,if (now - prev_status->timestamp() >,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+88,modules/perception/traffic_light_region_proposal/traffic_light_region_proposal_component.cc,360,if (ts - last_signals_ts_ < valid_hdmap_interval_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+89,modules/prediction/container/obstacles/obstacle.cc,149,if (ReceivedOlderMessage(timestamp)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+90,modules/dreamview_plus/backend/simulation_world/simulation_world_updater.cc,1057,if (!ValidateCoordinate(end)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+91,cyber/io/session.cc,216,if (timeout_ms > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+92,modules/dreamview_plus/backend/hmi/hmi.cc,398,if (valid_progress) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+93,modules/perception/pointcloud_map_based_roi/roi_filter/hdmap_roi_filter/polygon_mask.h,135,if (valid_y_range.first > valid_y_range.second) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+94,modules/planning/pnc_map/lane_follow_map/lane_follow_map.cc,559,if (valid_way_points.empty()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+95,modules/planning/planners/navi/navi_planner.cc,225,if (ConstraintChecker::ValidTrajectory(trajectory) !=,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+96,modules/perception/lane_detection/lib/postprocessor/denseline/denseline_lane_postprocessor.cc,349,if (valid_ccs_num == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+97,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,249,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+98,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,258,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+99,modules/perception/radar4d_detection/radar4d_detection_component.cc,151,"if (!radar2novatel_trans_.GetTrans(timestamp, &radar2novatel_trans, ""novatel"",",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+100,modules/external_command/command_processor/speed_command_processor/speed_command_processor.cc,76,if (timestamp - command->header().timestamp_sec() > 2.0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+101,modules/perception/lidar_tracking/tracker/multi_lidar_fusion/mlf_engine.cc,163,double timestamp = use_frame_timestamp_ ? frame_timestamp : tracked_time;,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+102,modules/perception/radar4d_detection/lib/tracker/common/mrf_track_data.cc,50,if (history_objects_.find(timestamp) == history_objects_.end()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+103,modules/localization/msf/local_map/base_map/base_map.cc,163,if (future.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+104,modules/monitor/software/channel_monitor.cc,209,"if (!ValidateFields(*message, absl::StrSplit(field, field_sepr), 0)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+105,modules/perception/common/algorithm/i_lib/pc/i_ground.cc,864,if (count + valid_count > param_.nr_z_comp_candis / 2 ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+106,modules/perception/pointcloud_motion/parser/pointwise_unet/pointwise_unet.h,95,if (static_cast<int>(valid_point_index_.size()) >= max_point_number_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+107,modules/drivers/gnss/parser/broadgnss_parser/broadgnss_text_parser.cc,94,if (!valid_fields()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+108,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,267,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+109,modules/localization/msf/local_tool/local_visualization/engine/visualization_manager.cc,248,if (last_iter->first < timestamp && timeout_ms < 5000) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+110,modules/drivers/lidar/velodyne/compensator/compensator.cc,116,if (timestamp < *timestamp_min) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+111,modules/localization/msf/local_tool/local_visualization/engine/visualization_manager.cc,185,"if (!WaitMessageBufferOk(timestamp, &msg_map_tem, &msg_list_tem,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+112,modules/planning/planning_component/navi_planning.cc,167,if (start_timestamp - vehicle_state.timestamp() <,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+113,modules/planning/planning_base/reference_line/reference_line_provider.cc,566,if (valid_lanes.empty()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+114,cyber/io/session.cc,133,if (timeout_ms > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+115,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,285,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+116,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,239,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+117,cyber/logger/async_logger.cc,76,if (force_flush && timestamp == 0 && message && message_len == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+118,modules/dreamview/backend/simulation_world/simulation_world_updater.cc,576,"if (!ValidateCoordinate(point) || !ContainsKey(point, ""id"")) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+119,modules/perception/radar_detection/radar_detection_component.cc,138,"if (!radar2world_trans_.GetSensor2worldTrans(timestamp, &radar_trans)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+120,modules/planning/planning_open_space/coarse_trajectory_generator/hybrid_a_star.cc,764,if (!ValidityCheck(start_node_)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+121,cyber/transport/shm/condition_notifier.cc,98,if (timeout_us > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+122,cyber/io/poller.cc,288,if (req->timeout_ms >= 0 && req->timeout_ms < timeout_ms) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+123,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,204,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+124,modules/v2x/fusion/apps/common/trans_tools.cc,483,if (timestamp > object.timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+125,modules/localization/msf/local_tool/local_visualization/engine/visualization_manager.cc,107,if (iter->first <= timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+126,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,276,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+127,modules/perception/radar_detection/radar_detection_component.cc,207,"if (!localization_subscriber_.LookupNearest(timestamp, &loct_ptr)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+128,modules/perception/lidar_tracking/tracker/multi_lidar_fusion/mlf_engine.cc,307,"} else if (JudgeBlindTrafficCone(track_data, frame->timestamp,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+129,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,240,if (obj_it->second->timestamp >= time) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+130,modules/localization/msf/local_tool/local_visualization/engine/visualization_manager.cc,205,if (iter->first > timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+131,modules/prediction/common/semantic_map.cc,403,"if (!ValidFeatureHistory(obstacle_history, curr_base_x_, curr_base_y_)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+132,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,249,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+133,modules/canbus/canbus_component.cc,223,if (current_timestamp - last_timestamp_controlcmd_ <,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+134,modules/perception/lidar_tracking/classifier/fused_classifier/fused_classifier.cc,64,if (enable_temporal_fusion_ && frame->timestamp > 0.0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+135,modules/statistics/process/process_statistic_component.cc,140,if (it->second->timestamp < threshold) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+136,modules/drivers/radar/nano_radar/protocol/region_config_401.cc,127,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+137,modules/perception/barrier_recognition/barrier_recognition_component.cc,118,"if (!status_tracker_.Track(timestamp, open_percent, status_id)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+138,cyber/io/session.cc,196,if (timeout_ms > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+139,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,177,} else if (timestamp <= latest_cached_time_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+140,modules/planning/planning_open_space/coarse_trajectory_generator/hybrid_a_star.cc,844,if (!ValidityCheck(next_node)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+141,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,285,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+142,modules/external_command/command_processor/command_processor_base/motion_command_processor_base.h,215,if (timestamp - command->header().timestamp_sec() > 2.0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+143,modules/dreamview/backend/hmi/hmi_worker.cc,115,if (thread_future_.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+144,modules/drivers/gnss/stream/tcp_stream.cc,65,if (timeout_usec_ != 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+145,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,194,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+146,cyber/io/poll_handler.cc,34,if (!Check(timeout_ms)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+147,modules/drivers/lidar_fusion_and_compensator/fusion_and_compensator_component.cc,114,if (point.timestamp() < *timestamp_min) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+148,cyber/io/session.cc,103,if (timeout_ms == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+149,modules/drivers/lidar/velodyne/compensator/compensator.cc,120,if (timestamp > *timestamp_max) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+150,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,54,if (history_objects_.find(timestamp) == history_objects_.end()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+151,modules/perception/motion_service/motion/plane_motion.cc,146,if (std::abs(rit->time_ts - timestamp) <,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+152,modules/transform/buffer.cc,202,while (Clock::Now().ToNanosecond() < start_time + timeout_ns &&,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+153,modules/prediction/container/obstacles/obstacle.cc,1411,"if (!ptr_obstacle->Insert(perception_obstacle, timestamp, prediction_id)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+154,modules/perception/common/onboard/transform_wrapper/transform_wrapper.cc,191,"if (!QueryTrans(timestamp, &trans_novatel2world, novatel2world_tf2_frame_id_,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+155,modules/prediction/container/obstacles/obstacles_container.cc,114,if (std::fabs(timestamp - timestamp_) > FLAGS_replay_timestamp_gap ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+156,modules/canbus_vehicle/lexus/lexus_controller.cc,633,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+157,modules/perception/multi_sensor_fusion/multi_sensor_fusion_component.cc,190,"if (!onboard::MsgSerializer::SerializeMsg(timestamp, lidar_timestamp,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+158,modules/localization/msf/local_pyramid_map/base_map/base_map_pool.cc,64,if (node_reset_workers_.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+159,modules/external_command/command_processor/chassis_command_processor/chassis_command_processor.cc,121,if (timestamp - command->header().timestamp_sec() > 2.0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+160,cyber/io/session.cc,193,"if (poll_handler_->Block(timeout_ms, true)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+161,cyber/io/session.cc,130,"if (poll_handler_->Block(timeout_ms, true)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+162,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,203,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+163,modules/perception/radar4d_detection/lib/tracker/multi_radar_fusion/mrf_engine.cc,256,"if (!track_data->ToObject(-global_to_local_offset_, frame->timestamp,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+164,modules/drivers/lidar/compensator/compensator.cc,130,if (timestamp < *timestamp_min) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+165,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,230,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+166,modules/perception/common/algorithm/i_lib/pc/i_ground.cc,756,if (valid_count > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+167,modules/planning/planning_open_space/coarse_trajectory_generator/hybrid_a_star.cc,770,if (!ValidityCheck(end_node_)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+168,modules/perception/traffic_light_region_proposal/traffic_light_region_proposal_component.cc,422,"if (!QueryPoseAndSignals(timestamp, &pose, &signals)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+169,modules/perception/radar4d_detection/radar4d_detection_component.cc,235,"if (!localization_subscriber_.LookupNearest(timestamp, &loct_ptr)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+170,modules/perception/traffic_light_region_proposal/traffic_light_region_proposal_component.cc,491,"if (!GetPoseFromTF(timestamp, tf2_frame_id_, tf2_child_frame_id_,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+171,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,266,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+172,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,265,if (obj_it->second->timestamp >= time) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+173,modules/dreamview_plus/backend/simulation_world/simulation_world_updater.cc,1223,if (!ValidateCoordinate(point)) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+174,cyber/io/session.cc,153,if (timeout_ms > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+175,modules/v2x/fusion/apps/common/trans_tools.cc,427,if (timestamp > object.timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+176,modules/perception/traffic_light_region_proposal/traffic_light_region_proposal_component.cc,458,if (last_sub_camera_ts < 1.0 || timestamp - last_sub_camera_ts > interval) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+177,cyber/io/session.cc,150,"if (poll_handler_->Block(timeout_ms, false)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+178,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,258,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+179,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,212,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+180,modules/canbus_vehicle/lincoln/lincoln_controller.cc,829,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+181,cyber/io/poller.cc,206,if (request->timeout_ms > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+182,modules/prediction/container/obstacles/obstacles_container.cc,88,if (std::fabs(timestamp - timestamp_) > FLAGS_replay_timestamp_gap) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+183,modules/prediction/container/obstacles/obstacles_container.cc,122,if (std::fabs(timestamp - timestamp_) > FLAGS_replay_timestamp_gap ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+184,modules/drivers/lidar/velodyne/driver/input.cc,37,} else if (field_count == 2 && validity_field_index == 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+185,modules/perception/lidar_tracking/tracker/common/mlf_track_data.cc,175,if (timestamp <= latest_visible_time_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+186,modules/perception/lidar_detection_filter/object_filter_bank/strategy_filter/strategy_filter.cc,195,if (i != valid_pos) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+187,modules/localization/ndt/ndt_localization.cc,421,if (iter->timestamp < time) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+188,modules/canbus_vehicle/demo/demo_controller.cc,702,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+189,modules/drivers/radar/racobit_radar/protocol/radar_config_200.cc,276,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+190,modules/perception/multi_sensor_fusion/fusion/data_association/hm_data_association/projection_cache.h,176,"if (!frames_[i].VerifyKey(sensor_id, timestamp)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+191,modules/drivers/gnss/parser/huace_parser/huace_text_parser.cc,128,if (!valid_fields()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+192,modules/prediction/container/obstacles/obstacle.cc,1436,while (latest_ts - feature_history_.back().timestamp() >=,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+193,modules/canbus_vehicle/gem/gem_controller.cc,561,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+194,modules/perception/camera_detection_single_stage/detector/smoke/postprocess.cc,37,if (valid_index != cur_index),706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+195,modules/perception/radar4d_detection/lib/tracker/common/mrf_track_data.cc,171,} else if (timestamp <= latest_cached_time_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+196,modules/perception/lidar_tracking/tracker/multi_lidar_fusion/mlf_engine.cc,351,if (tracks->at(i)->latest_visible_time_ + reserve_time >= timestamp ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+197,modules/perception/radar4d_detection/lib/classifier/fused_classifier.cc,64,if (enable_temporal_fusion_ && frame->timestamp > 0.0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+198,modules/canbus_vehicle/ch/ch_controller.cc,685,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+199,modules/perception/common/algorithm/i_lib/pc/i_ground.cc,964,if (valid_c > param_.nr_z_comp_candis / 2 ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+200,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,350,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+201,modules/planning/scenarios/lane_follow_park/lane_follow_park_stage.cc,258,if (ConstraintChecker::ValidTrajectory(trajectory) != ConstraintChecker::Result::VALID) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+202,modules/planning/tasks/lane_borrow_path/lane_borrow_path.cc,227,"if (ComparePathData(valid_path_data[0], valid_path_data[1],",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+203,modules/drivers/radar/nano_radar/protocol/region_config_401.cc,137,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+204,cyber/io/session.cc,213,"if (poll_handler_->Block(timeout_ms, false)) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+205,modules/prediction/container/obstacles/obstacles_container.cc,106,if (std::fabs(timestamp - timestamp_) > FLAGS_replay_timestamp_gap ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+206,modules/canbus/canbus_component.cc,324,if (current_timestamp - last_timestamp_chassiscmd_ <,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+207,modules/canbus_vehicle/transit/transit_controller.cc,595,if (elapsed < default_period) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+208,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,222,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+209,modules/perception/common/onboard/transform_wrapper/transform_wrapper.cc,229,"if (!QueryTrans(timestamp, &trans_sensor2novatel,",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+210,modules/perception/radar4d_detection/lib/tracker/common/mrf_track_data.cc,184,if (iter->first < timestamp) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+211,modules/perception/pointcloud_semantics/parser/pointwise_unet/pointwise_unet.h,94,if (valid_point_index_.size() >= max_point_number_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+212,modules/perception/radar_detection/radar_detection_component.cc,144,"if (!radar2novatel_trans_.GetTrans(timestamp, &radar2novatel_trans, ""novatel"",",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+213,modules/drivers/gnss/stream/ntrip_stream.cc,203,if ((cyber::Time::Now().ToSecond() - data_active_s_) > timeout_s_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+214,modules/planning/pnc_map/lane_follow_map/lane_follow_map.cc,575,if (std::fabs(valid_way_points[i].l) < distance) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+215,modules/perception/barrier_recognition/barrier_recognition_component.cc,146,if (ts - last_gates_ts_ < valid_hdmap_interval_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+216,modules/prediction/container/obstacles/obstacles_container.cc,99,if (std::fabs(timestamp - timestamp_) > FLAGS_replay_timestamp_gap ||,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+217,cyber/base/wait_strategy.h,100,"if (cv_.wait_for(lock, time_out_) == std::cv_status::timeout) {",706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+218,modules/localization/msf/local_map/base_map/base_map_pool.cc,46,if (node_reset_workers_.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+219,cyber/io/session.cc,176,if (timeout_ms > 0) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+220,modules/perception/pointcloud_map_based_roi/roi_filter/hdmap_roi_filter/polygon_mask.h,92,if (valid_range.second < valid_range.first + cell_size[major_dir]) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+221,modules/prediction/container/obstacles/obstacles_container.cc,91,} else if (timestamp <= timestamp_) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+222,modules/planning/tasks/lane_change_path/lane_change_path.cc,219,if (valid_path_data.empty()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+223,modules/drivers/lidar_fusion_and_compensator/fusion_and_compensator_component.cc,118,if (point.timestamp() > *timestamp_max) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+224,modules/drivers/lidar/livox/component/livox_component.cpp,251,if (p->timestamp() < custom_integral_min_timestamp &&,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+225,modules/prediction/common/prediction_thread_pool.h,50,if (future.valid()) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+226,modules/drivers/radar/nano_radar/protocol/radar_config_200.cc,257,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+227,modules/planning/scenarios/lane_follow/lane_follow_stage.cc,245,if (ConstraintChecker::ValidTrajectory(trajectory) !=,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
+228,modules/drivers/radar/conti_radar/protocol/radar_config_200.cc,231,if (valid) {,706a47a971c1a8d6f671fe86c0bb58c4a35d014e
